@@ -299,8 +299,10 @@ details.faq p{margin:6px 0}
 .chatwho b{color:var(--brand)}
 .chatwho button{margin-left:auto;border:1.5px solid var(--line);background:var(--chip);
  color:var(--ink);border-radius:9px;padding:4px 11px;cursor:pointer;font-weight:600}
-.chatmsgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;
+.chatmsgs{flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;
  overscroll-behavior:contain}
+.chathead,.chatname,.chatbar{flex:0 1 auto;min-height:0}
+.chathead{overflow-y:auto;overscroll-behavior:contain}
 .chatmsg{max-width:84%;align-self:flex-start}
 .chatmsg .cmeta{font-size:.78rem;color:var(--mut);margin:0 2px 3px;display:flex;gap:6px;flex-wrap:wrap}
 .chatmsg .cmeta b{color:var(--brand)}
@@ -318,7 +320,8 @@ details.faq p{margin:6px 0}
  border-radius:9px;padding:6px 14px;font-weight:700;cursor:pointer}
 .chatwarn{margin:0 14px;font-size:.88rem;color:var(--accent);font-weight:600;min-height:1.2em}
 .chatbar{border-top:1px solid var(--line);padding:10px 12px
- calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card)}
+ calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card);
+ max-height:58dvh;overflow-y:auto;overscroll-behavior:contain}
 .chatbarrow{display:flex;gap:8px;align-items:flex-end}
 .chatbar textarea{flex:1;min-width:0;resize:none;padding:9px 12px;border:1.5px solid var(--line);
  border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;max-height:110px}
@@ -326,12 +329,57 @@ details.faq p{margin:6px 0}
  padding:10px 16px;font-weight:700;cursor:pointer}
 .chatsend:disabled{opacity:.55;cursor:wait}
 .chatbar .ccount{font-size:.78rem;color:var(--mut);text-align:right;margin-top:4px}
+/* ---- chat: reply quote, reactions, emoji picker, notifications ---- */
+.chatmsg .cquote{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--brand);
+ background:var(--bg);color:var(--mut);border-radius:8px;padding:5px 9px;margin:0 0 6px;
+ font:inherit;font-size:.83rem;line-height:1.35;cursor:pointer;word-break:break-word}
+.chatmsg .cquote b{color:var(--brand);display:block;font-size:.8rem}
+.chatmsg.own .cquote{background:rgba(255,255,255,.16);color:inherit;border-left-color:#fff}
+.chatmsg.own .cquote b{color:#fff}
+@keyframes chatflash{0%,60%{outline:3px solid var(--amber);outline-offset:2px}100%{outline:3px solid transparent;outline-offset:2px}}
+.chatmsg.flash .cbody{animation:chatflash 1.6s ease}
+.cactions{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}
+.chatmsg.own .cactions{justify-content:flex-end}
+.cactbtn{border:1px solid var(--line);background:var(--card);color:var(--mut);
+ border-radius:999px;padding:2px 10px;font-size:.82rem;cursor:pointer;line-height:1.5}
+.cactbtn:hover{color:var(--brand);border-color:var(--brand)}
+.rchip{border:1px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:999px;padding:1px 9px;font-size:.88rem;cursor:pointer;line-height:1.55}
+.rchip.mine{border-color:var(--brand);background:var(--greenbg);color:var(--brand);font-weight:700}
+.reactrow{display:flex;gap:2px;margin-top:5px;background:var(--card);border:1px solid var(--line);
+ border-radius:999px;padding:4px 8px;box-shadow:0 6px 20px rgba(0,0,0,.18);width:max-content;max-width:100%}
+.chatmsg.own .reactrow{margin-left:auto}
+.reactrow button{border:0;background:none;font-size:1.35rem;cursor:pointer;padding:2px 4px;
+ border-radius:50%;line-height:1.25}
+.reactrow button:hover{background:var(--chip)}
+.chatnotify{margin-top:9px}
+.chatnotify button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);
+ border-radius:999px;padding:5px 13px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.chatnotify button:disabled{opacity:.65;cursor:default}
+.chatnotify p{margin:5px 0 0;font-size:.78rem;opacity:.88;line-height:1.4}
+.replybar{display:none;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);
+ border-left:3px solid var(--brand);border-radius:10px;padding:7px 10px;margin-bottom:8px;
+ font-size:.88rem;color:var(--ink)}
+.replybar.show{display:flex}
+.replybar .rtext{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replybar .rtext b{color:var(--brand)}
+.replybar button{flex:0 0 auto;border:0;background:none;color:var(--mut);font-size:1rem;
+ cursor:pointer;padding:2px 6px;border-radius:50%}
+.emojipick{display:none;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:8px;
+ background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;
+ max-height:172px;overflow-y:auto;overscroll-behavior:contain}
+.emojipick.show{display:grid}
+.emojipick button{border:0;background:none;font-size:1.4rem;cursor:pointer;padding:5px 0;
+ border-radius:10px;line-height:1.3}
+.emojipick button:hover{background:var(--chip)}
+.chatemoji{flex:0 0 auto;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;
+ padding:8px 11px;font-size:1.15rem;cursor:pointer;line-height:1.2}
 @media(max-width:640px){
  .chatpanel{right:0;left:0;width:100%;bottom:0;height:86dvh;
   border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
  .chatmsg{max-width:88%}
 }
-@media(prefers-reduced-motion:reduce){.abtn:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.abtn:active{transform:none}.chatmsg.flash .cbody{animation:none;outline:3px solid var(--amber);outline-offset:2px}}
 @media print{
  body{background:#fff;color:#000;padding:0}
  header.hero,.wrap,.calcbar,.newsbar,.actionbar,.newspanel,.newsbackdrop,.chatpanel,.chatbackdrop{display:none!important}
@@ -559,6 +607,10 @@ details.faq p{margin:6px 0}
 <div>
 <h2 id="chatTitle">💬 ভর্তি আড্ডা</h2>
 <p>সবার জন্য খোলা চ্যাট — ভদ্রভাবে কথা বলুন, ব্যক্তিগত তথ্য (ফোন নম্বর, পাসওয়ার্ড) বা গালাগালি নয়।</p>
+<div class="chatnotify">
+<button type="button" id="chatNotifyBtn">🔔 নোটিফিকেশন চালু করুন</button>
+<p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম লিখে মেনশন করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
+</div>
 </div>
 <button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট বন্ধ করুন">✕</button>
 </div>
@@ -583,7 +635,13 @@ details.faq p{margin:6px 0}
 </div>
 <p class="chatwarn" id="chatWarn" role="status"></p>
 <form class="chatbar" id="chatForm">
+<div class="replybar" id="chatReplyBar">
+<span class="rtext" id="chatReplyText"></span>
+<button type="button" id="chatReplyCancel" aria-label="রিপ্লাই বাতিল করুন">✕</button>
+</div>
+<div class="emojipick" id="chatEmojiPick" aria-label="ইমোজি বাছুন"></div>
 <div class="chatbarrow">
+<button type="button" class="chatemoji" id="chatEmojiBtn" aria-label="ইমোজি যোগ করুন" aria-expanded="false">😀</button>
 <textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন… (Enter চাপলে পাঠাবে)" aria-label="বার্তা লিখুন"></textarea>
 <button type="submit" class="chatsend" id="chatSend">পাঠান ➤</button>
 </div>
@@ -1542,7 +1600,15 @@ document.getElementById("openOnly").onclick=function(){
    Publishable (anon) key client code-e rakha nirapod: table-e
    RLS chalu, anon shudhu SELECT + INSERT korte pare.
    Live update: panel khola thakle proti 5 second-e REST poll,
-   bondho thakle unread badge-er jonno proti 30 second-e halka poll.
+   bondho thakle unread badge + notification-er jonno proti
+   15 second-e halka poll (background tab-eo chole, browser
+   timer throttle kore).
+   Reply: messages.reply_to. Reactions: public.reactions
+   (anon SELECT+INSERT, delete nai — reaction add-only,
+   duplicate-e 409 ashe, seta "agei diyechen" hishebe dhora hoy).
+   Notification: nijer pathano message id localStorage-e thake;
+   keu segulote reply dile ba @name mention korle browser
+   Notification (tab khola/background-e thaklei kaj kore).
    ============================================================ */
 (function(){
  var CHAT_CONFIG={
@@ -1556,9 +1622,19 @@ document.getElementById("openOnly").onclick=function(){
      nameBox=document.getElementById("chatNameBox"),whoBox=document.getElementById("chatWhoBox"),
      nameInput=document.getElementById("chatNameInput"),whoName=document.getElementById("chatWhoName"),
      input=document.getElementById("chatInput"),sendBtn=document.getElementById("chatSend"),
-     countEl=document.getElementById("chatCount");
+     countEl=document.getElementById("chatCount"),
+     notifyBtn=document.getElementById("chatNotifyBtn"),
+     replyBar=document.getElementById("chatReplyBar"),
+     replyText=document.getElementById("chatReplyText"),
+     emojiBtn=document.getElementById("chatEmojiBtn"),
+     emojiPick=document.getElementById("chatEmojiPick");
  var isOpen=false,pollTimer=null,bgTimer=null,sending=false,lastSendAt=0,
-     baselineDone=false,unread=0,current=[],lastSig=null,lastBody="",lastBodyAt=0;
+     baselineDone=false,unread=0,current=[],lastSig=null,lastBody="",lastBodyAt=0,
+     replyTarget=null,reactOpenFor=null,reactions={};
+ var REACT_EMOJIS=["❤️","😂","😮","👍","🔥","😢","🙏"];
+ var PICK_EMOJIS=["😀","😂","🤣","😊","😍","😎","🤔","😮","😢","😭","🥳","😇",
+  "🙏","👍","👎","👏","🙌","💪","👀","💡","❤️","💔","🔥","💯",
+  "🎓","📚","✍️","⏰","📅","🏫","🧑‍🎓","✅","❌","⭐","🎉","☕","🌙","😴","🤲","🇧🇩"];
  var seenIds=new Set();
  var ownIds=new Set(load("admission-chat-own-v1").map(String));
  var myName="";
@@ -1590,11 +1666,172 @@ document.getElementById("openOnly").onclick=function(){
   if(sameDay)return time;
   return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" · "+time;
  }
+ function snippet(t,n){
+  t=String(t||"").replace(/\s+/g," ").trim();
+  return t.length>n?t.slice(0,n)+"…":t;
+ }
+ /* ---- browser notifications (reply / @mention) ---- */
+ var notifyOn=false;
+ try{notifyOn=localStorage.getItem("admission-chat-notify-v1")==="1";}catch(e){}
+ function notifySupported(){return "Notification" in window;}
+ function updateNotifyUI(){
+  if(!notifySupported()){
+   notifyBtn.disabled=true;
+   notifyBtn.textContent="🔕 নোটিফিকেশন এই ব্রাউজারে চলবে না";
+   return;
+  }
+  notifyBtn.disabled=false;
+  if(Notification.permission==="denied")
+   notifyBtn.textContent="🔕 নোটিফিকেশন বন্ধ — ব্রাউজার সেটিং থেকে চালু করুন";
+  else if(Notification.permission==="granted"&&notifyOn)
+   notifyBtn.textContent="🔔 নোটিফিকেশন চালু আছে — বন্ধ করতে চাপুন";
+  else if(Notification.permission==="granted")
+   notifyBtn.textContent="🔕 নোটিফিকেশন বন্ধ আছে — চালু করতে চাপুন";
+  else
+   notifyBtn.textContent="🔔 নোটিফিকেশন চালু করুন";
+ }
+ function setNotifyOn(v){
+  notifyOn=v;
+  try{localStorage.setItem("admission-chat-notify-v1",v?"1":"0");}catch(e){}
+  updateNotifyUI();
+ }
+ notifyBtn.onclick=function(){
+  if(!notifySupported())return;
+  if(Notification.permission==="denied"){
+   warn("ব্রাউজার নোটিফিকেশন আটকে রেখেছে — সাইটের সেটিং থেকে Notification Allow করুন।");
+   return;
+  }
+  if(Notification.permission==="granted"){setNotifyOn(!notifyOn);return;}
+  Notification.requestPermission().then(function(p){
+   if(p==="granted"){
+    setNotifyOn(true);
+    try{
+     var n=new Notification("💬 ভর্তি আড্ডা",{
+      body:"নোটিফিকেশন চালু হয়েছে — কেউ আপনার বার্তায় রিপ্লাই দিলে জানতে পারবেন।",
+      tag:"adda-notify-on"});
+     n.onclick=function(){window.focus();openChat();n.close();};
+    }catch(e){}
+   }else updateNotifyUI();
+  }).catch(function(){updateNotifyUI();});
+ };
+ function mentionsMe(body){
+  if(!myName||!body)return false;
+  var b=String(body).toLowerCase();
+  if(b.indexOf("@"+myName.toLowerCase())>=0)return true;
+  var first=myName.split(/\s+/)[0].replace(/[,।]+$/,"");
+  return first.length>=3&&b.indexOf("@"+first.toLowerCase())>=0;
+ }
+ function maybeNotify(m){
+  if(!notifyOn||!notifySupported()||Notification.permission!=="granted")return;
+  if(ownIds.has(String(m.id)))return;
+  /* panel open and page focused: user is already looking at it */
+  if(isOpen&&!document.hidden&&document.hasFocus())return;
+  var isReply=m.reply_to!=null&&ownIds.has(String(m.reply_to));
+  var isMention=!isReply&&mentionsMe(m.body);
+  if(!isReply&&!isMention)return;
+  var title=(m.name||"কেউ")+(isReply?" আপনার বার্তায় রিপ্লাই দিয়েছেন":" আপনাকে মেনশন করেছেন");
+  try{
+   var n=new Notification("💬 "+title,{
+    body:snippet(m.body,90),tag:"adda-msg-"+m.id});
+   n.onclick=function(){window.focus();openChat();n.close();};
+  }catch(e){/* some mobile browsers need a service worker; stay silent */}
+ }
+ /* ---- reply target ---- */
+ function setReplyTarget(m){
+  replyTarget=m?{id:m.id,name:m.name||"অজানা",body:m.body||""}:null;
+  if(replyTarget){
+   replyText.innerHTML="";
+   var b=document.createElement("b");
+   b.textContent="↩ "+replyTarget.name+"-কে রিপ্লাই দিচ্ছেন: ";
+   replyText.appendChild(b);
+   replyText.appendChild(document.createTextNode(snippet(replyTarget.body,60)));
+   replyBar.classList.add("show");
+   input.focus();
+  }else{
+   replyBar.classList.remove("show");
+   replyText.textContent="";
+  }
+ }
+ document.getElementById("chatReplyCancel").onclick=function(){
+  setReplyTarget(null);input.focus();
+ };
+ function jumpToMessage(id){
+  var el=msgsEl.querySelector('[data-mid="'+id+'"]');
+  if(!el){warn("মূল বার্তাটা এখনকার তালিকায় নেই (পুরোনো বার্তা)।");return;}
+  el.scrollIntoView({block:"center",behavior:"smooth"});
+  el.classList.remove("flash");
+  void el.offsetWidth; /* restart the flash animation */
+  el.classList.add("flash");
+  setTimeout(function(){el.classList.remove("flash");},1700);
+ }
+ /* ---- reactions ---- */
+ function myReaction(mid,emoji){
+  var r=reactions[mid]&&reactions[mid][emoji];
+  return !!(r&&r.mine);
+ }
+ function addReaction(m,emoji){
+  if(!myName){
+   warn("রিঅ্যাকশন দিতে আগে উপরে আপনার নামটা দিন।");
+   nameInput.focus();return;
+  }
+  var mid=String(m.id);
+  if(myReaction(mid,emoji)){
+   warn("এই রিঅ্যাকশনটা আপনি আগেই দিয়েছেন।");return;
+  }
+  if(!reactions[mid])reactions[mid]={};
+  if(!reactions[mid][emoji])reactions[mid][emoji]={count:0,mine:false,names:[]};
+  var slot=reactions[mid][emoji];
+  slot.count++;slot.mine=true;slot.names.push(myName);
+  reactOpenFor=null;warn("");
+  renderMessages(current,false);
+  fetch(CHAT_CONFIG.url+"/rest/v1/reactions",{
+   method:"POST",
+   headers:headers({"Content-Type":"application/json","Prefer":"return=minimal"}),
+   body:JSON.stringify({message_id:m.id,emoji:emoji,name:myName})
+  }).then(function(r){
+   if(r.ok||r.status===409)return; /* 409 = already reacted, keep optimistic */
+   throw new Error("http "+r.status);
+  }).catch(function(){
+   slot.count--;slot.mine=false;
+   slot.names=slot.names.filter(function(n){return n!==myName;});
+   if(slot.count<=0)delete reactions[mid][emoji];
+   renderMessages(current,false);
+   warn("রিঅ্যাকশনটা পাঠানো যায়নি — সংযোগ দেখে আবার চেষ্টা করুন।");
+  });
+ }
+ function fetchReactions(){
+  var ids=current.map(function(m){return m.id;});
+  if(!ids.length)return Promise.resolve();
+  return fetch(CHAT_CONFIG.url+"/rest/v1/reactions?select=message_id,emoji,name"+
+    "&message_id=in.("+ids.join(",")+")&limit=1000",
+   {headers:headers()})
+   .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+   .then(function(rows){
+    var next={};
+    (rows||[]).forEach(function(r){
+     var mid=String(r.message_id);
+     if(!next[mid])next[mid]={};
+     if(!next[mid][r.emoji])next[mid][r.emoji]={count:0,mine:false,names:[]};
+     var s=next[mid][r.emoji];
+     s.count++;s.names.push(r.name||"");
+     if(myName&&r.name===myName)s.mine=true;
+    });
+    if(JSON.stringify(next)!==JSON.stringify(reactions)){
+     reactions=next;
+     renderMessages(current,false);
+    }
+   })
+   .catch(function(){/* reactions are decoration; never block the chat */});
+ }
  function renderMessages(list,forceScroll){
-  var sig=list.map(function(m){return m.id;}).join(",");
+  var sig=list.map(function(m){return m.id+":"+(m.reply_to||"");}).join(",")+
+   "|"+JSON.stringify(reactions)+"|"+(reactOpenFor||"");
   if(sig===lastSig&&!forceScroll)return;
   var nearBottom=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight<90;
+  var keepTop=msgsEl.scrollTop;
   lastSig=sig;current=list;
+  var byId={};
+  list.forEach(function(m){byId[String(m.id)]=m;});
   msgsEl.innerHTML="";
   if(!list.length){
    var p=document.createElement("p");p.className="chatempty";
@@ -1604,16 +1841,78 @@ document.getElementById("openOnly").onclick=function(){
   list.forEach(function(m){
    var wrap=document.createElement("div");
    wrap.className="chatmsg"+(ownIds.has(String(m.id))?" own":"");
+   wrap.setAttribute("data-mid",String(m.id));
    var meta=document.createElement("p");meta.className="cmeta";
    var nm=document.createElement("b");nm.textContent=m.name||"অজানা";
    var tm=document.createElement("span");tm.textContent=fmtChatTime(m.created_at);
    meta.appendChild(nm);meta.appendChild(tm);
    var body=document.createElement("div");body.className="cbody";
-   body.textContent=m.body||"";
+   if(m.reply_to!=null){
+    var orig=byId[String(m.reply_to)];
+    var q=document.createElement("button");
+    q.type="button";q.className="cquote";
+    var qn=document.createElement("b");
+    qn.textContent="↩ "+(orig?(orig.name||"অজানা"):"আগের বার্তা");
+    q.appendChild(qn);
+    q.appendChild(document.createTextNode(
+     orig?snippet(orig.body,80):"আগের একটি বার্তার রিপ্লাই"));
+    q.setAttribute("aria-label","মূল বার্তাটা দেখুন");
+    (function(targetId){
+     q.onclick=function(){jumpToMessage(targetId);};
+    })(String(m.reply_to));
+    body.appendChild(q);
+   }
+   var btext=document.createElement("span");
+   btext.textContent=m.body||"";
+   body.appendChild(btext);
    wrap.appendChild(meta);wrap.appendChild(body);
+   /* actions: reaction chips + react + reply */
+   var actions=document.createElement("div");actions.className="cactions";
+   var mine=reactions[String(m.id)]||{};
+   Object.keys(mine).sort(function(a,b){return mine[b].count-mine[a].count;})
+   .forEach(function(emoji){
+    var chip=document.createElement("button");
+    chip.type="button";
+    chip.className="rchip"+(mine[emoji].mine?" mine":"");
+    chip.textContent=emoji+" "+bn(mine[emoji].count);
+    chip.title=mine[emoji].names.filter(Boolean).join(", ");
+    chip.setAttribute("aria-label",emoji+" রিঅ্যাকশন "+bn(mine[emoji].count)+"টি"+
+     (mine[emoji].mine?" (আপনি দিয়েছেন)":" — দিতে চাপুন"));
+    chip.onclick=function(){addReaction(m,emoji);};
+    actions.appendChild(chip);
+   });
+   var reactBtn=document.createElement("button");
+   reactBtn.type="button";reactBtn.className="cactbtn";
+   reactBtn.textContent="😊+";
+   reactBtn.setAttribute("aria-label","রিঅ্যাকশন দিন");
+   reactBtn.setAttribute("aria-expanded",reactOpenFor===String(m.id)?"true":"false");
+   reactBtn.onclick=function(){
+    reactOpenFor=reactOpenFor===String(m.id)?null:String(m.id);
+    renderMessages(current,false);
+   };
+   actions.appendChild(reactBtn);
+   var replyBtn=document.createElement("button");
+   replyBtn.type="button";replyBtn.className="cactbtn";
+   replyBtn.textContent="↩ রিপ্লাই";
+   replyBtn.setAttribute("aria-label",(m.name||"")+"-এর বার্তায় রিপ্লাই দিন");
+   replyBtn.onclick=function(){setReplyTarget(m);};
+   actions.appendChild(replyBtn);
+   wrap.appendChild(actions);
+   if(reactOpenFor===String(m.id)){
+    var row=document.createElement("div");row.className="reactrow";
+    REACT_EMOJIS.forEach(function(emoji){
+     var eb=document.createElement("button");
+     eb.type="button";eb.textContent=emoji;
+     eb.setAttribute("aria-label",emoji+" রিঅ্যাকশন দিন");
+     eb.onclick=function(){addReaction(m,emoji);};
+     row.appendChild(eb);
+    });
+    wrap.appendChild(row);
+   }
    msgsEl.appendChild(wrap);
   });
   if(forceScroll||nearBottom)msgsEl.scrollTop=msgsEl.scrollHeight;
+  else msgsEl.scrollTop=keepTop;
  }
  function handleList(list,forceScroll){
   if(!baselineDone){
@@ -1623,7 +1922,10 @@ document.getElementById("openOnly").onclick=function(){
    var fresh=0;
    list.forEach(function(m){
     var id=String(m.id);
-    if(!seenIds.has(id)){seenIds.add(id);if(!ownIds.has(id))fresh++;}
+    if(!seenIds.has(id)){
+     seenIds.add(id);
+     if(!ownIds.has(id)){fresh++;maybeNotify(m);}
+    }
    });
    if(fresh&&!isOpen){unread+=fresh;updateBadge();}
   }
@@ -1631,13 +1933,14 @@ document.getElementById("openOnly").onclick=function(){
   renderMessages(list,forceScroll);
  }
  function fetchMessages(forceScroll){
-  return fetch(CHAT_CONFIG.url+"/rest/v1/messages?select=id,name,body,created_at&order=created_at.desc&limit=50",
+  return fetch(CHAT_CONFIG.url+"/rest/v1/messages?select=id,name,body,created_at,reply_to&order=created_at.desc&limit=50",
    {headers:headers()})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
    .then(function(rows){
     hideError();
     if(warnEl.textContent.indexOf("সংযোগে")===0)warn("");
     handleList((rows||[]).slice().reverse(),forceScroll);
+    return fetchReactions();
    });
  }
  function refresh(forceScroll,quiet){
@@ -1649,14 +1952,16 @@ document.getElementById("openOnly").onclick=function(){
  }
  function startPolling(){
   stopPolling();
-  pollTimer=setInterval(function(){if(isOpen&&!document.hidden)refresh(false,true);},5000);
+  /* keep polling in a background tab too, so reply notifications
+     still arrive; the browser throttles timers there by itself */
+  pollTimer=setInterval(function(){if(isOpen)refresh(false,true);},5000);
  }
  function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
  function startBg(){
   if(bgTimer)return;
   bgTimer=setInterval(function(){
-   if(!isOpen&&!document.hidden)refresh(false,true);
-  },30000);
+   if(!isOpen)refresh(false,true);
+  },15000);
  }
  function syncNameUI(){
   if(myName){
@@ -1673,6 +1978,7 @@ document.getElementById("openOnly").onclick=function(){
   myName=n;
   try{localStorage.setItem("admission-chat-name-v1",n);}catch(e){}
   warn("");syncNameUI();input.focus();
+  refresh(false,true); /* re-mark which reactions are mine under this name */
   return true;
  }
  document.getElementById("chatNameSave").onclick=saveName;
@@ -1705,7 +2011,7 @@ document.getElementById("openOnly").onclick=function(){
   isOpen=true;unread=0;updateBadge();
   panel.hidden=false;panel.classList.add("show");backdrop.classList.add("show");
   fab.setAttribute("aria-expanded","true");
-  syncNameUI();warn("");
+  syncNameUI();warn("");updateNotifyUI();
   if(!current.length){
    msgsEl.innerHTML='<p class="chatloading">বার্তা লোড হচ্ছে…</p>';lastSig=null;
   }
@@ -1714,6 +2020,9 @@ document.getElementById("openOnly").onclick=function(){
  }
  function closeChat(){
   isOpen=false;
+  emojiPick.classList.remove("show");
+  emojiBtn.setAttribute("aria-expanded","false");
+  if(reactOpenFor){reactOpenFor=null;renderMessages(current,false);}
   panel.classList.remove("show");panel.hidden=true;backdrop.classList.remove("show");
   fab.setAttribute("aria-expanded","false");
   stopPolling();updateBadge();
@@ -1738,6 +2047,36 @@ document.getElementById("openOnly").onclick=function(){
     :sendMessage();
   }
  });
+ /* ---- emoji picker: insert at cursor ---- */
+ function syncInputMeta(){
+  countEl.textContent=bn(input.value.length);
+  input.style.height="auto";
+  input.style.height=Math.min(input.scrollHeight,110)+"px";
+ }
+ PICK_EMOJIS.forEach(function(emoji){
+  var b=document.createElement("button");
+  b.type="button";b.textContent=emoji;
+  b.setAttribute("aria-label",emoji+" যোগ করুন");
+  b.onclick=function(){
+   if(input.value.length+emoji.length>500){
+    warn("বার্তা ৫০০ অক্ষরের মধ্যে রাখুন।");return;
+   }
+   var s=input.selectionStart==null?input.value.length:input.selectionStart;
+   var e=input.selectionEnd==null?s:input.selectionEnd;
+   input.value=input.value.slice(0,s)+emoji+input.value.slice(e);
+   var pos=s+emoji.length;
+   input.focus();
+   try{input.setSelectionRange(pos,pos);}catch(err){}
+   syncInputMeta();
+  };
+  emojiPick.appendChild(b);
+ });
+ emojiBtn.onclick=function(){
+  var show=!emojiPick.classList.contains("show");
+  emojiPick.classList.toggle("show",show);
+  emojiBtn.setAttribute("aria-expanded",show?"true":"false");
+  if(show)input.focus();
+ };
  function sendMessage(){
   if(sending)return;
   if(!myName){warn("বার্তা পাঠানোর আগে উপরে আপনার নামটা দিন।");nameInput.focus();return;}
@@ -1751,16 +2090,21 @@ document.getElementById("openOnly").onclick=function(){
   if(body===lastBody&&now-lastBodyAt<30000){
    warn("একই বার্তা বারবার পাঠানো যাবে না।");return;}
   sending=true;sendBtn.disabled=true;warn("");
+  var payload={name:myName,body:body};
+  if(replyTarget)payload.reply_to=replyTarget.id;
   fetch(CHAT_CONFIG.url+"/rest/v1/messages",{
    method:"POST",
    headers:headers({"Content-Type":"application/json","Prefer":"return=representation"}),
-   body:JSON.stringify({name:myName,body:body})
+   body:JSON.stringify(payload)
   }).then(function(r){
    if(!r.ok)throw new Error("http "+r.status);
    return r.json();
   }).then(function(rows){
    lastSendAt=Date.now();lastBody=body;lastBodyAt=Date.now();
    input.value="";countEl.textContent="০";input.style.height="auto";
+   setReplyTarget(null);
+   emojiPick.classList.remove("show");
+   emojiBtn.setAttribute("aria-expanded","false");
    hideError();
    var row=rows&&rows[0];
    if(row){
@@ -1781,7 +2125,7 @@ document.getElementById("openOnly").onclick=function(){
  document.addEventListener("visibilitychange",function(){
   if(!document.hidden)refresh(false,true);
  });
- syncNameUI();updateBadge();
+ syncNameUI();updateBadge();updateNotifyUI();
  /* baseline fetch so old messages do not count as unread */
  refresh(false,true);startBg();
 })();
