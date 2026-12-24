@@ -62,10 +62,35 @@ section.block>h2{margin:0 0 10px;font-size:1.2rem}
  border-radius:999px;padding:5px 13px;cursor:pointer;font-weight:600;font-size:.92rem}
 .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
 select{border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:12px}
+/* Mobile: the sticky toolbar must stay one row tall, otherwise the
+   filter chips cover most of the screen and the university cards
+   below are squeezed into a slit. Filters live behind a toggle. */
+.filterbtn,.filterdone{display:none}
+@media(max-width:760px){
+ .toolbar{padding:8px 0}
+ .searchrow{flex-wrap:wrap}
+ .searchrow input[type=search]{flex:1 1 150px;min-width:0}
+ .filterbtn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  border:1.5px solid var(--brand);background:var(--brand);color:var(--onbrand);
+  border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+ .filterbtn .fcount{background:#fff;color:var(--brand);border-radius:999px;
+  min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:.82rem}
+ .filterbtn .fcount[hidden]{display:none}
+ .toolbar:not(.open) .searchrow select,.toolbar:not(.open) .chips,
+ .toolbar:not(.open) .filterdone{display:none}
+ .toolbar.open{max-height:calc(100dvh - 96px);overflow-y:auto;
+  overscroll-behavior:contain;border-bottom:1.5px solid var(--line);
+  border-radius:0 0 14px 14px}
+ .searchrow select{flex:1 1 44%;min-width:0}
+ .filterdone{display:block;width:100%;margin-top:10px;border:0;
+  background:var(--brand);color:var(--onbrand);border-radius:12px;
+  padding:11px;font-weight:700;cursor:pointer}
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-top:12px}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;
- box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+ box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0}
 .card.done{outline:2px solid var(--brand2)}
 .card h3{margin:0;font-size:1.08rem;line-height:1.35}
 .unit{font-weight:700;color:var(--brand)}
@@ -80,7 +105,7 @@ select{border:1.5px solid var(--line);border-radius:12px;background:var(--card);
 .rows{font-size:.94rem;display:grid;gap:3px}
 .rows div{display:flex;gap:8px}
 .rows dt{flex:0 0 108px;color:var(--mut);font-weight:600}
-.rows dd{margin:0;flex:1}
+.rows dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
 .fee{font-weight:700}
 .note{font-size:.88rem;color:var(--mut)}
 .cardfoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
@@ -249,7 +274,7 @@ details.faq p{margin:6px 0}
   border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
 }
 #roadmapSec{scroll-margin-top:170px}
-@media(max-width:760px){#roadmapSec{scroll-margin-top:460px}}
+@media(max-width:760px){#roadmapSec{scroll-margin-top:84px}}
 /* ---- Adda chat (Supabase) ---- */
 .chatbackdrop{position:fixed;inset:0;background:rgba(6,25,17,.45);z-index:39;display:none}
 .chatbackdrop.show{display:block}
@@ -359,6 +384,7 @@ details.faq p{margin:6px 0}
 <div class="toolbar" role="search">
 <div class="searchrow">
 <input type="search" id="q" placeholder="খুঁজুন — বিশ্ববিদ্যালয়, ইউনিট বা বিষয় (যেমন: BUET, CSE, Pharmacy, Law, আইন)" aria-label="খুঁজুন">
+<button type="button" class="filterbtn" id="filterBtn" aria-expanded="false">⚙️ ফিল্টার<span class="fcount" id="filterCount" hidden></span></button>
 <select id="sort" aria-label="সাজানোর ধরন">
 <option value="deadline">আবেদনের শেষ তারিখ অনুযায়ী</option>
 <option value="exam">পরীক্ষার তারিখ অনুযায়ী</option>
@@ -380,6 +406,7 @@ details.faq p{margin:6px 0}
 <div class="chips" id="catChips" role="group" aria-label="ধরন ফিল্টার"></div>
 <div class="chips" id="statusChips" role="group" aria-label="অবস্থা ফিল্টার"></div>
 <div class="chips"><button type="button" class="chip" id="openOnly" aria-pressed="false">⚡ শুধু খোলা গুলো (ফিসহ, ডেডলাইন অনুযায়ী)</button></div>
+<button type="button" class="filterdone" id="filterDone">ফলাফল দেখুন</button>
 </div>
 
 <p class="count" id="count"></p>
@@ -1033,6 +1060,9 @@ function renderCalc(){
  document.getElementById("clashOut").textContent=clashes.length?"⚠ পরীক্ষার সংঘর্ষ! "+clashes.join(" | "):"";
 }
 function render(){
+ var fc=(state.group!=="all")+(state.cat!=="all")+(state.status!=="all")+(state.centre!=="all");
+ var fcb=document.getElementById("filterCount");
+ fcb.textContent=fc?bn(fc):"";fcb.hidden=fc===0;
  chips(document.getElementById("groupChips"),GROUPS,"group");
  chips(document.getElementById("catChips"),CATS,"cat");
  chips(document.getElementById("statusChips"),STATS,"status");
@@ -1483,6 +1513,28 @@ document.getElementById("openOnly").onclick=function(){
  this.setAttribute("aria-pressed",on?"true":"false");
  state.day=null;render();
 };
+/* ---- mobile filter toggle: keep the sticky toolbar one row tall ---- */
+(function(){
+ var bar=document.querySelector(".toolbar"),btn=document.getElementById("filterBtn");
+ function setOpen(open){
+  bar.classList.toggle("open",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+ }
+ btn.onclick=function(){setOpen(!bar.classList.contains("open"));};
+ document.getElementById("filterDone").onclick=function(){
+  setOpen(false);
+  document.getElementById("count").scrollIntoView({block:"start"});
+ };
+ document.addEventListener("click",function(e){
+  /* composedPath: chip clicks re-render the chips, detaching e.target,
+     so bar.contains(e.target) would wrongly read as an outside click */
+  var path=e.composedPath?e.composedPath():[e.target];
+  if(bar.classList.contains("open")&&path.indexOf(bar)===-1)setOpen(false);
+ });
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")setOpen(false);
+ });
+})();
 /* ============================================================
    ADDA CHAT — site-er bhitore public chat (Supabase).
    CHAT CONFIG: daily news/data updates-e ei config-ta obosshoi
