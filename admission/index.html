@@ -374,6 +374,38 @@ details.faq p{margin:6px 0}
 .emojipick button:hover{background:var(--chip)}
 .chatemoji{flex:0 0 auto;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;
  padding:8px 11px;font-size:1.15rem;cursor:pointer;line-height:1.2}
+/* ---- chat: user ID chip, @tag / mention ---- */
+.chatmyid{margin:8px 0 0;font-size:.86rem}
+.chatmyid b{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);
+ border-radius:999px;padding:1px 9px;letter-spacing:.06em;white-space:nowrap;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chatwho .uidchip{cursor:default}
+.cmeta .cnamebtn{background:none;border:0;padding:0;font:inherit;font-weight:700;
+ color:var(--brand);cursor:pointer;text-align:left}
+.cmeta .cnamebtn:hover,.cmeta .cnamebtn:focus-visible{text-decoration:underline}
+.uidchip{border:1px solid var(--line);background:var(--bg);color:var(--mut);
+ border-radius:999px;padding:0 7px;font-size:.72rem;font-weight:700;letter-spacing:.05em;
+ line-height:1.65;white-space:nowrap;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button.uidchip{cursor:pointer}
+button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-color:var(--brand)}
+.mention{background:var(--greenbg);color:var(--brand);font-weight:700;
+ border-radius:6px;padding:0 4px;white-space:nowrap}
+.mention-me{background:var(--amber);color:#fff}
+.chatmsg.own .mention{background:rgba(255,255,255,.28);color:#fff}
+.chatmsg.mentioned .cbody{background:var(--amberbg);border-color:var(--amber);
+ box-shadow:0 0 0 1.5px var(--amber)}
+.mentionpick{display:none;margin-bottom:8px;background:var(--bg);
+ border:1px solid var(--line);border-radius:14px;padding:6px;
+ max-height:196px;overflow-y:auto;overscroll-behavior:contain}
+.mentionpick.show{display:block}
+.mentionpick .mphead{font-size:.8rem;color:var(--mut);font-weight:700;padding:4px 9px 6px}
+.mentionpick button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+ border:0;background:none;color:var(--ink);font:inherit;font-size:.94rem;
+ padding:8px 9px;border-radius:10px;cursor:pointer;min-height:40px}
+.mentionpick button:hover,.mentionpick button.active{background:var(--chip)}
+.mentionpick button b{color:var(--brand);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mentionpick .mpempty{font-size:.88rem;color:var(--mut);padding:6px 9px 8px}
 @media(max-width:640px){
  .chatpanel{right:0;left:0;width:100%;bottom:0;height:86dvh;
   border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
@@ -609,8 +641,9 @@ details.faq p{margin:6px 0}
 <p>সবার জন্য খোলা চ্যাট — ভদ্রভাবে কথা বলুন, ব্যক্তিগত তথ্য (ফোন নম্বর, পাসওয়ার্ড) বা গালাগালি নয়।</p>
 <div class="chatnotify">
 <button type="button" id="chatNotifyBtn">🔔 নোটিফিকেশন চালু করুন</button>
-<p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম লিখে মেনশন করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
+<p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম#ID লিখে ট্যাগ করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
 </div>
+<p class="chatmyid">আপনার ID: <b id="chatMyId">#------</b> — ট্যাগ করতে কারও নামে চাপুন বা @ লিখুন।</p>
 </div>
 <button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট বন্ধ করুন">✕</button>
 </div>
@@ -623,7 +656,7 @@ details.faq p{margin:6px 0}
 <p class="note" style="margin:7px 0 0">নামটা শুধু আপনার ব্রাউজারে থাকবে; পরের বার আবার লিখতে হবে না।</p>
 </div>
 <div class="chatname" id="chatWhoBox" hidden>
-<div class="chatwho"><span>আপনি লিখছেন <b id="chatWhoName"></b> নামে</span>
+<div class="chatwho"><span>আপনি লিখছেন <b id="chatWhoName"></b> <span class="uidchip" id="chatWhoId"></span> নামে</span>
 <button type="button" id="chatChangeName">নাম বদলান</button></div>
 </div>
 <div class="chaterror" id="chatError" role="alert">
@@ -640,9 +673,10 @@ details.faq p{margin:6px 0}
 <button type="button" id="chatReplyCancel" aria-label="রিপ্লাই বাতিল করুন">✕</button>
 </div>
 <div class="emojipick" id="chatEmojiPick" aria-label="ইমোজি বাছুন"></div>
+<div class="mentionpick" id="chatMentionPick" role="listbox" aria-label="ট্যাগ করার জন্য একজনকে বাছুন"></div>
 <div class="chatbarrow">
 <button type="button" class="chatemoji" id="chatEmojiBtn" aria-label="ইমোজি যোগ করুন" aria-expanded="false">😀</button>
-<textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন… (Enter চাপলে পাঠাবে)" aria-label="বার্তা লিখুন"></textarea>
+<textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন… (@ লিখলে ট্যাগ, Enter চাপলে পাঠাবে)" aria-label="বার্তা লিখুন" aria-controls="chatMentionPick" aria-expanded="false"></textarea>
 <button type="submit" class="chatsend" id="chatSend">পাঠান ➤</button>
 </div>
 <div class="ccount"><span id="chatCount">০</span>/৫০০</div>
@@ -1609,6 +1643,13 @@ document.getElementById("openOnly").onclick=function(){
    Notification: nijer pathano message id localStorage-e thake;
    keu segulote reply dile ba @name mention korle browser
    Notification (tab khola/background-e thaklei kaj kore).
+   User ID: proti browser-e ekta sthayi 6-okkhorer ID
+   (localStorage "admission-chat-uid-v1", jemon #A3F9K2);
+   messages.user_id + reactions.user_id diye pathano hoy,
+   purono message-e user_id null thakte pare. Tag: naam/ID
+   chip ba @ button-e chap dile ba input-e @ likhle
+   "@Naam#ID " boshe; nijer ID mention hole message-ta
+   highlight hoy ar notification ashe.
    ============================================================ */
 (function(){
  var CHAT_CONFIG={
@@ -1627,7 +1668,10 @@ document.getElementById("openOnly").onclick=function(){
      replyBar=document.getElementById("chatReplyBar"),
      replyText=document.getElementById("chatReplyText"),
      emojiBtn=document.getElementById("chatEmojiBtn"),
-     emojiPick=document.getElementById("chatEmojiPick");
+     emojiPick=document.getElementById("chatEmojiPick"),
+     mentionPick=document.getElementById("chatMentionPick"),
+     myIdEl=document.getElementById("chatMyId"),
+     whoIdEl=document.getElementById("chatWhoId");
  var isOpen=false,pollTimer=null,bgTimer=null,sending=false,lastSendAt=0,
      baselineDone=false,unread=0,current=[],lastSig=null,lastBody="",lastBodyAt=0,
      replyTarget=null,reactOpenFor=null,reactions={};
@@ -1639,6 +1683,31 @@ document.getElementById("openOnly").onclick=function(){
  var ownIds=new Set(load("admission-chat-own-v1").map(String));
  var myName="";
  try{myName=(localStorage.getItem("admission-chat-name-v1")||"").trim();}catch(e){}
+ /* ---- persistent per-browser user ID (e.g. #A3F9K2) ---- */
+ function genUserId(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="",i;
+  if(window.crypto&&crypto.getRandomValues){
+   var buf=new Uint32Array(6);crypto.getRandomValues(buf);
+   for(i=0;i<6;i++)out+=chars[buf[i]%chars.length];
+  }else{
+   for(i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  return out;
+ }
+ var myId="";
+ try{myId=(localStorage.getItem("admission-chat-uid-v1")||"").trim().toUpperCase();}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(myId)){
+  myId=genUserId();
+  try{localStorage.setItem("admission-chat-uid-v1",myId);}catch(e){}
+ }
+ function normId(v){return v?String(v).trim().toUpperCase():"";}
+ function isOwn(m){
+  return ownIds.has(String(m.id))||(!!m.user_id&&normId(m.user_id)===myId);
+ }
+ function showMyId(){
+  if(myIdEl)myIdEl.textContent="#"+myId;
+  if(whoIdEl)whoIdEl.textContent="#"+myId;
+ }
  function headers(extra){
   var h={"apikey":CHAT_CONFIG.anonKey,
    "Authorization":"Bearer "+CHAT_CONFIG.anonKey};
@@ -1714,22 +1783,38 @@ document.getElementById("openOnly").onclick=function(){
    }else updateNotifyUI();
   }).catch(function(){updateNotifyUI();});
  };
+ function mentionsMyId(body){
+  if(!body)return false;
+  return new RegExp("#"+myId+"(?![A-Za-z0-9])","i").test(String(body));
+ }
  function mentionsMe(body){
-  if(!myName||!body)return false;
+  if(!body)return false;
+  if(mentionsMyId(body))return true;
+  if(!myName)return false;
   var b=String(body).toLowerCase();
   if(b.indexOf("@"+myName.toLowerCase())>=0)return true;
   var first=myName.split(/\s+/)[0].replace(/[,।]+$/,"");
   return first.length>=3&&b.indexOf("@"+first.toLowerCase())>=0;
  }
+ function isReplyToMe(m){
+  if(m.reply_to==null)return false;
+  if(ownIds.has(String(m.reply_to)))return true;
+  for(var i=0;i<current.length;i++)
+   if(String(current[i].id)===String(m.reply_to))
+    return !!current[i].user_id&&normId(current[i].user_id)===myId;
+  return false;
+ }
  function maybeNotify(m){
   if(!notifyOn||!notifySupported()||Notification.permission!=="granted")return;
-  if(ownIds.has(String(m.id)))return;
+  if(isOwn(m))return;
   /* panel open and page focused: user is already looking at it */
   if(isOpen&&!document.hidden&&document.hasFocus())return;
-  var isReply=m.reply_to!=null&&ownIds.has(String(m.reply_to));
-  var isMention=!isReply&&mentionsMe(m.body);
-  if(!isReply&&!isMention)return;
-  var title=(m.name||"কেউ")+(isReply?" আপনার বার্তায় রিপ্লাই দিয়েছেন":" আপনাকে মেনশন করেছেন");
+  var isReply=isReplyToMe(m);
+  var isTag=!isReply&&mentionsMyId(m.body);
+  var isMention=!isReply&&!isTag&&mentionsMe(m.body);
+  if(!isReply&&!isTag&&!isMention)return;
+  var title=(m.name||"কেউ")+(isReply?" আপনার বার্তায় রিপ্লাই দিয়েছেন":
+   isTag?" আপনাকে ট্যাগ করেছেন":" আপনাকে মেনশন করেছেন");
   try{
    var n=new Notification("💬 "+title,{
     body:snippet(m.body,90),tag:"adda-msg-"+m.id});
@@ -1764,6 +1849,128 @@ document.getElementById("openOnly").onclick=function(){
   el.classList.add("flash");
   setTimeout(function(){el.classList.remove("flash");},1700);
  }
+ /* ---- @tag / mention ---- */
+ function tagText(name,id){
+  return "@"+(name||"অজানা")+(id?"#"+normId(id):"")+" ";
+ }
+ function insertTag(name,id,replaceFrom){
+  var tag=tagText(name,id);
+  var s=input.selectionStart==null?input.value.length:input.selectionStart;
+  var e=input.selectionEnd==null?s:input.selectionEnd;
+  var from=(typeof replaceFrom==="number"&&replaceFrom>=0&&replaceFrom<=s)?replaceFrom:s;
+  if(input.value.length-(e-from)+tag.length>500){
+   warn("বার্তা ৫০০ অক্ষরের মধ্যে রাখুন।");return;
+  }
+  input.value=input.value.slice(0,from)+tag+input.value.slice(e);
+  var pos=from+tag.length;
+  hideMentionPick();
+  input.focus();
+  try{input.setSelectionRange(pos,pos);}catch(err){}
+  syncInputMeta();
+ }
+ /* distinct recent users from loaded messages, newest first, self excluded */
+ function recentUsers(){
+  var seen={},out=[];
+  for(var i=current.length-1;i>=0;i--){
+   var m=current[i],id=normId(m.user_id),name=(m.name||"").trim();
+   if(!name)continue;
+   if(id&&id===myId)continue;
+   var key=id?("id:"+id):("name:"+name.toLowerCase());
+   if(seen[key])continue;
+   seen[key]=true;
+   out.push({name:name,id:id});
+  }
+  return out;
+ }
+ var mentionState=null; /* {start,query,users,active} while @-list is open */
+ function hideMentionPick(){
+  mentionState=null;
+  mentionPick.classList.remove("show");
+  mentionPick.innerHTML="";
+  input.setAttribute("aria-expanded","false");
+ }
+ function renderMentionPick(){
+  if(!mentionState)return;
+  mentionPick.innerHTML="";
+  var head=document.createElement("div");head.className="mphead";
+  head.textContent="কাকে ট্যাগ করবেন? নামে চাপুন";
+  mentionPick.appendChild(head);
+  if(!mentionState.users.length){
+   var em=document.createElement("div");em.className="mpempty";
+   em.textContent="এই নামে কেউ নেই — অন্য বানানে খুঁজুন, বা কারও নামে চাপ দিয়ে ট্যাগ করুন।";
+   mentionPick.appendChild(em);
+  }
+  mentionState.users.forEach(function(u,idx){
+   var b=document.createElement("button");
+   b.type="button";b.setAttribute("role","option");
+   b.className=idx===mentionState.active?"active":"";
+   b.setAttribute("aria-selected",idx===mentionState.active?"true":"false");
+   var nm=document.createElement("b");nm.textContent=u.name;
+   b.appendChild(nm);
+   if(u.id){
+    var chip=document.createElement("span");chip.className="uidchip";
+    chip.textContent="#"+u.id;b.appendChild(chip);
+   }
+   var hint=document.createElement("span");hint.textContent="@ ট্যাগ";
+   hint.style.marginLeft="auto";hint.style.color="var(--mut)";
+   b.appendChild(hint);
+   /* keep the textarea selection while tapping the list */
+   b.addEventListener("mousedown",function(ev){ev.preventDefault();});
+   b.onclick=function(){
+    insertTag(u.name,u.id,mentionState?mentionState.start:-1);
+   };
+   mentionPick.appendChild(b);
+  });
+  mentionPick.classList.add("show");
+  input.setAttribute("aria-expanded","true");
+ }
+ function updateMentionPick(){
+  var s=input.selectionStart==null?input.value.length:input.selectionStart;
+  var before=input.value.slice(0,s);
+  var mm=/(?:^|\s)@([^\s@#]*)$/.exec(before);
+  if(!mm){if(mentionState)hideMentionPick();return;}
+  var query=mm[1].toLowerCase().replace(/^#/,"");
+  var users=recentUsers().filter(function(u){
+   if(!query)return true;
+   return u.name.toLowerCase().indexOf(query)>=0||
+    (u.id&&u.id.toLowerCase().indexOf(query)>=0);
+  }).slice(0,8);
+  mentionState={start:s-mm[1].length-1,query:query,users:users,active:0};
+  renderMentionPick();
+ }
+ /* Render a message body as text nodes, wrapping @Name#ID mentions
+    in a highlighted span. Never uses innerHTML on user text. */
+ function appendBodyWithMentions(parent,text,targets){
+  text=String(text||"");
+  var i=0;
+  while(i<text.length){
+   var at=text.indexOf("@",i);
+   if(at<0){parent.appendChild(document.createTextNode(text.slice(i)));break;}
+   var matched="",t;
+   for(t=0;t<targets.length;t++){
+    var cand="@"+targets[t].name+"#"+targets[t].id;
+    if(cand.length>matched.length&&
+       text.slice(at,at+cand.length).toLowerCase()===cand.toLowerCase())
+     matched=text.slice(at,at+cand.length);
+   }
+   if(!matched){
+    var mm=/^@([^\s@#]{1,40})#([A-Za-z0-9]{6})(?![A-Za-z0-9])/
+     .exec(text.slice(at));
+    if(mm)matched=mm[0];
+   }
+   if(!matched){
+    parent.appendChild(document.createTextNode(text.slice(i,at+1)));
+    i=at+1;continue;
+   }
+   if(at>i)parent.appendChild(document.createTextNode(text.slice(i,at)));
+   var span=document.createElement("span");
+   span.className="mention"+
+    (mentionsMyId(matched)?" mention-me":"");
+   span.textContent=matched;
+   parent.appendChild(span);
+   i=at+matched.length;
+  }
+ }
  /* ---- reactions ---- */
  function myReaction(mid,emoji){
   var r=reactions[mid]&&reactions[mid][emoji];
@@ -1787,7 +1994,7 @@ document.getElementById("openOnly").onclick=function(){
   fetch(CHAT_CONFIG.url+"/rest/v1/reactions",{
    method:"POST",
    headers:headers({"Content-Type":"application/json","Prefer":"return=minimal"}),
-   body:JSON.stringify({message_id:m.id,emoji:emoji,name:myName})
+   body:JSON.stringify({message_id:m.id,emoji:emoji,name:myName,user_id:myId})
   }).then(function(r){
    if(r.ok||r.status===409)return; /* 409 = already reacted, keep optimistic */
    throw new Error("http "+r.status);
@@ -1802,7 +2009,7 @@ document.getElementById("openOnly").onclick=function(){
  function fetchReactions(){
   var ids=current.map(function(m){return m.id;});
   if(!ids.length)return Promise.resolve();
-  return fetch(CHAT_CONFIG.url+"/rest/v1/reactions?select=message_id,emoji,name"+
+  return fetch(CHAT_CONFIG.url+"/rest/v1/reactions?select=message_id,emoji,name,user_id"+
     "&message_id=in.("+ids.join(",")+")&limit=1000",
    {headers:headers()})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
@@ -1814,7 +2021,8 @@ document.getElementById("openOnly").onclick=function(){
      if(!next[mid][r.emoji])next[mid][r.emoji]={count:0,mine:false,names:[]};
      var s=next[mid][r.emoji];
      s.count++;s.names.push(r.name||"");
-     if(myName&&r.name===myName)s.mine=true;
+     if(r.user_id){if(normId(r.user_id)===myId)s.mine=true;}
+     else if(myName&&r.name===myName)s.mine=true;
     });
     if(JSON.stringify(next)!==JSON.stringify(reactions)){
      reactions=next;
@@ -1824,14 +2032,26 @@ document.getElementById("openOnly").onclick=function(){
    .catch(function(){/* reactions are decoration; never block the chat */});
  }
  function renderMessages(list,forceScroll){
-  var sig=list.map(function(m){return m.id+":"+(m.reply_to||"");}).join(",")+
-   "|"+JSON.stringify(reactions)+"|"+(reactOpenFor||"");
+  var sig=list.map(function(m){
+    return m.id+":"+(m.reply_to||"")+":"+(m.user_id||"");
+   }).join(",")+
+   "|"+JSON.stringify(reactions)+"|"+(reactOpenFor||"")+"|"+myId;
   if(sig===lastSig&&!forceScroll)return;
   var nearBottom=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight<90;
   var keepTop=msgsEl.scrollTop;
   lastSig=sig;current=list;
   var byId={};
   list.forEach(function(m){byId[String(m.id)]=m;});
+  /* known @Name#ID targets, so multi-word names highlight whole */
+  var mentionTargets=[],seenTarget={};
+  list.forEach(function(m){
+   var id=normId(m.user_id),name=(m.name||"").trim();
+   if(!id||!name)return;
+   var key=name.toLowerCase()+"#"+id;
+   if(seenTarget[key])return;
+   seenTarget[key]=true;
+   mentionTargets.push({name:name,id:id});
+  });
   msgsEl.innerHTML="";
   if(!list.length){
    var p=document.createElement("p");p.className="chatempty";
@@ -1839,13 +2059,37 @@ document.getElementById("openOnly").onclick=function(){
    msgsEl.appendChild(p);return;
   }
   list.forEach(function(m){
+   var own=isOwn(m),uid=normId(m.user_id);
    var wrap=document.createElement("div");
-   wrap.className="chatmsg"+(ownIds.has(String(m.id))?" own":"");
+   wrap.className="chatmsg"+(own?" own":"")+
+    (!own&&mentionsMyId(m.body)?" mentioned":"");
    wrap.setAttribute("data-mid",String(m.id));
    var meta=document.createElement("p");meta.className="cmeta";
-   var nm=document.createElement("b");nm.textContent=m.name||"অজানা";
+   var nm;
+   if(own){
+    nm=document.createElement("b");nm.textContent=m.name||"অজানা";
+   }else{
+    nm=document.createElement("button");
+    nm.type="button";nm.className="cnamebtn";
+    nm.textContent=m.name||"অজানা";
+    nm.title="ট্যাগ করতে চাপুন";
+    nm.setAttribute("aria-label",(m.name||"অজানা")+"-কে ট্যাগ করুন");
+    (function(mm){nm.onclick=function(){insertTag(mm.name,mm.user_id);};})(m);
+   }
+   meta.appendChild(nm);
+   if(uid){
+    var chip=document.createElement(own?"span":"button");
+    if(!own)chip.type="button";
+    chip.className="uidchip";chip.textContent="#"+uid;
+    if(!own){
+     chip.title="ট্যাগ করতে চাপুন";
+     chip.setAttribute("aria-label",(m.name||"অজানা")+" #"+uid+"-কে ট্যাগ করুন");
+     (function(mm){chip.onclick=function(){insertTag(mm.name,mm.user_id);};})(m);
+    }
+    meta.appendChild(chip);
+   }
    var tm=document.createElement("span");tm.textContent=fmtChatTime(m.created_at);
-   meta.appendChild(nm);meta.appendChild(tm);
+   meta.appendChild(tm);
    var body=document.createElement("div");body.className="cbody";
    if(m.reply_to!=null){
     var orig=byId[String(m.reply_to)];
@@ -1863,7 +2107,7 @@ document.getElementById("openOnly").onclick=function(){
     body.appendChild(q);
    }
    var btext=document.createElement("span");
-   btext.textContent=m.body||"";
+   appendBodyWithMentions(btext,m.body||"",mentionTargets);
    body.appendChild(btext);
    wrap.appendChild(meta);wrap.appendChild(body);
    /* actions: reaction chips + react + reply */
@@ -1897,6 +2141,14 @@ document.getElementById("openOnly").onclick=function(){
    replyBtn.setAttribute("aria-label",(m.name||"")+"-এর বার্তায় রিপ্লাই দিন");
    replyBtn.onclick=function(){setReplyTarget(m);};
    actions.appendChild(replyBtn);
+   if(!own){
+    var tagBtn=document.createElement("button");
+    tagBtn.type="button";tagBtn.className="cactbtn";
+    tagBtn.textContent="@ ট্যাগ";
+    tagBtn.setAttribute("aria-label",(m.name||"")+"-কে ট্যাগ করুন");
+    (function(mm){tagBtn.onclick=function(){insertTag(mm.name,mm.user_id);};})(m);
+    actions.appendChild(tagBtn);
+   }
    wrap.appendChild(actions);
    if(reactOpenFor===String(m.id)){
     var row=document.createElement("div");row.className="reactrow";
@@ -1924,7 +2176,7 @@ document.getElementById("openOnly").onclick=function(){
     var id=String(m.id);
     if(!seenIds.has(id)){
      seenIds.add(id);
-     if(!ownIds.has(id)){fresh++;maybeNotify(m);}
+     if(!isOwn(m)){fresh++;maybeNotify(m);}
     }
    });
    if(fresh&&!isOpen){unread+=fresh;updateBadge();}
@@ -1933,7 +2185,7 @@ document.getElementById("openOnly").onclick=function(){
   renderMessages(list,forceScroll);
  }
  function fetchMessages(forceScroll){
-  return fetch(CHAT_CONFIG.url+"/rest/v1/messages?select=id,name,body,created_at,reply_to&order=created_at.desc&limit=50",
+  return fetch(CHAT_CONFIG.url+"/rest/v1/messages?select=id,name,body,created_at,reply_to,user_id&order=created_at.desc&limit=50",
    {headers:headers()})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
    .then(function(rows){
@@ -1964,6 +2216,7 @@ document.getElementById("openOnly").onclick=function(){
   },15000);
  }
  function syncNameUI(){
+  showMyId();
   if(myName){
    nameBox.hidden=true;whoBox.hidden=false;whoName.textContent=myName;
   }else{
@@ -1971,7 +2224,7 @@ document.getElementById("openOnly").onclick=function(){
   }
  }
  function saveName(){
-  var n=nameInput.value.trim().replace(/\s+/g," ");
+  var n=nameInput.value.trim().replace(/[@#]/g,"").replace(/\s+/g," ");
   if(!n){warn("আগে আপনার নামটা লিখুন।");nameInput.focus();return false;}
   if(n.length>40){warn("নাম ৪০ অক্ষরের মধ্যে রাখুন।");return false;}
   if(badWord(n)){warn("দুঃখিত, এই নাম ব্যবহার করা যাবে না। অন্য নাম লিখুন।");return false;}
@@ -2020,6 +2273,7 @@ document.getElementById("openOnly").onclick=function(){
  }
  function closeChat(){
   isOpen=false;
+  hideMentionPick();
   emojiPick.classList.remove("show");
   emojiBtn.setAttribute("aria-expanded","false");
   if(reactOpenFor){reactOpenFor=null;renderMessages(current,false);}
@@ -2038,8 +2292,30 @@ document.getElementById("openOnly").onclick=function(){
   countEl.textContent=bn(input.value.length);
   input.style.height="auto";
   input.style.height=Math.min(input.scrollHeight,110)+"px";
+  updateMentionPick();
  });
  input.addEventListener("keydown",function(e){
+  if(mentionState&&mentionState.users.length){
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    var n=mentionState.users.length;
+    mentionState.active=(mentionState.active+
+     (e.key==="ArrowDown"?1:-1)+n)%n;
+    renderMentionPick();
+    return;
+   }
+   if(e.key==="Enter"||e.key==="Tab"){
+    e.preventDefault();
+    var u=mentionState.users[mentionState.active];
+    if(u)insertTag(u.name,u.id,mentionState.start);
+    return;
+   }
+   if(e.key==="Escape"){
+    e.preventDefault();e.stopPropagation();hideMentionPick();return;
+   }
+  }else if(mentionState&&e.key==="Escape"){
+   e.preventDefault();e.stopPropagation();hideMentionPick();return;
+  }
   if(e.key==="Enter"&&!e.shiftKey){
    e.preventDefault();
    document.getElementById("chatForm").requestSubmit
@@ -2090,7 +2366,7 @@ document.getElementById("openOnly").onclick=function(){
   if(body===lastBody&&now-lastBodyAt<30000){
    warn("একই বার্তা বারবার পাঠানো যাবে না।");return;}
   sending=true;sendBtn.disabled=true;warn("");
-  var payload={name:myName,body:body};
+  var payload={name:myName,body:body,user_id:myId};
   if(replyTarget)payload.reply_to=replyTarget.id;
   fetch(CHAT_CONFIG.url+"/rest/v1/messages",{
    method:"POST",
@@ -2102,6 +2378,7 @@ document.getElementById("openOnly").onclick=function(){
   }).then(function(rows){
    lastSendAt=Date.now();lastBody=body;lastBodyAt=Date.now();
    input.value="";countEl.textContent="০";input.style.height="auto";
+   hideMentionPick();
    setReplyTarget(null);
    emojiPick.classList.remove("show");
    emojiBtn.setAttribute("aria-expanded","false");
