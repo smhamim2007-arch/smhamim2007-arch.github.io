@@ -519,6 +519,67 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
 @media(max-width:760px){
  .chatpanel.density-compact .chatmsg{max-width:90%}
 }
+
+/* ---- chat: slim single-row header + info/account sheet ----
+   Rules, notification help, ID hint and account options live in a
+   sheet over the messages: shown once to new guests, afterwards
+   only via the info button, so messages keep the full height. */
+.chatpanel .chathead{flex:0 0 auto;align-items:center;gap:8px;padding:7px 10px;overflow:visible}
+.chatheadtitle{flex:1 1 auto;min-width:0}
+.chatpanel .chathead h2{font-size:1.04rem;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatheadwho{display:block;font-size:.78rem;line-height:1.3;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatheadwho b{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);
+ border-radius:999px;padding:0 7px;letter-spacing:.05em;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chatpanel .chatheadbtns{align-items:center;gap:6px}
+.chaticonbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);
+ border-radius:999px;width:40px;height:40px;min-height:40px;padding:0;cursor:pointer;
+ font-size:1.05rem;line-height:1;flex:0 0 auto}
+.chaticonbtn:hover{background:rgba(255,255,255,.3)}
+.chatpanel .chatclose{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;
+ font-size:1.15rem;flex:0 0 auto}
+.chatpanel .chatdensity{min-height:40px;padding:6px 10px}
+.chatsheetwrap{position:absolute;left:0;right:0;top:54px;bottom:0;z-index:8;
+ background:rgba(6,25,17,.45);display:none}
+.chatsheetwrap.show{display:block}
+.chatsheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(560px,94%);max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;
+ background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+ box-shadow:0 14px 44px rgba(0,0,0,.32);padding:14px 16px
+ calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:760px){
+ .chatsheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88%;
+  border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
+}
+.chatsheethead{display:flex;align-items:center;gap:10px}
+.chatsheethead h3{margin:0;font-size:1.08rem;flex:1;min-width:0}
+.chatsheetclose{flex:0 0 auto;background:var(--chip);color:var(--ink);
+ border:1px solid var(--line);border-radius:50%;width:38px;height:38px;min-height:38px;
+ cursor:pointer;font-size:1rem;line-height:1}
+.chatsheet .chatrules{margin:10px 0 0;font-size:.94rem}
+.chatpanel .chatsheet .chatname{background:transparent;border:0;
+ border-top:1px solid var(--line);border-radius:0;padding:12px 0 2px;margin-top:12px}
+.chatpanel .chatsheet #chatAuthBox{max-height:none;overflow:visible}
+.chatpanel .chatsheet .chatmyid{margin:10px 0 0;font-size:.9rem}
+.chatpanel .chatsheet .chatmyid b{background:var(--chip);border:1px solid var(--line);
+ color:var(--brand);border-radius:999px;padding:1px 9px;letter-spacing:.06em;white-space:nowrap;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chatpanel .chatsheet #chatHeaderIdentityNote{display:block}
+.chatpanel .chatsheet #chatIdentityNote{display:block}
+.chatpanel .chatsheet .chatnotify{margin-top:12px;border-top:1px solid var(--line);
+ padding-top:12px;display:block}
+.chatpanel .chatsheet .chatnotify button{background:var(--brand);color:var(--onbrand);
+ border:0;border-radius:999px;padding:8px 16px;font:inherit;font-size:.92rem;
+ font-weight:700;cursor:pointer;min-height:40px}
+.chatpanel .chatsheet .chatnotify button:disabled{opacity:.6;cursor:default}
+.chatpanel .chatsheet .chatnotify p{display:block;margin:7px 0 0;font-size:.86rem;
+ color:var(--mut);line-height:1.5;opacity:1}
+.chatsheetwarn{margin:10px 0 0;font-size:.9rem;color:var(--accent);font-weight:600}
+.chatsheetwarn:empty{display:none}
+.chatsheetdone{width:100%;margin-top:16px;background:var(--brand);color:var(--onbrand);
+ border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:1rem;
+ cursor:pointer;min-height:48px}
+.chatpanel .chatwarn:empty{display:none}
 /* ---- Fun Corner: dream card / quiz / study room / chance / fortune ---- */
 #funSec{scroll-margin-top:84px;padding:0;overflow:hidden}
 .funhead{background:linear-gradient(120deg,#7c3aed,#db2777 55%,#f59e0b);color:#fff;padding:16px}
@@ -907,39 +968,20 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <div class="chatbackdrop" id="chatBackdrop"></div>
 <section class="chatpanel density-compact" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
 <div class="chathead">
-<div>
+<button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট থেকে ফিরে যান" title="ফিরে যান">←</button>
+<div class="chatheadtitle">
 <h2 id="chatTitle">💬 ভর্তি আড্ডা</h2>
-<p>সবার জন্য খোলা চ্যাট — ভদ্রভাবে কথা বলুন, ব্যক্তিগত তথ্য (ফোন নম্বর, পাসওয়ার্ড) বা গালাগালি নয়। ছবি/ভিডিও পাঠানো যায়, তবে ব্যক্তিগত ছবি বা তথ্য সাবধানে পাঠাবেন — এখানে সবাই দেখতে পাবে।</p>
-<div class="chatnotify">
-<button type="button" id="chatNotifyBtn">🔔 নোটিফিকেশন চালু করুন</button>
-<p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম#ID লিখে ট্যাগ করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
+<span class="chatheadwho"><span id="chatHeadName">অতিথি</span> <b id="chatMyId">#------</b></span>
 </div>
-<p class="chatmyid">আপনার ID: <b id="chatMyId">#------</b> — ট্যাগ করতে কারও নামে চাপুন বা @ লিখুন।</p>
-<p class="chatmyid" id="chatAccountLine" hidden></p>
-<p class="chatmyid" id="chatHeaderIdentityNote">🔒 আপনার নাম ও ID এই ডিভাইসে মনে রাখা হয়েছে — পরের বার এলে অটো-লগইন হয়ে যাবে, আবার নাম লিখতে হবে না।</p>
+<div class="chatheadbtns"><button type="button" class="chaticonbtn" id="chatInfoBtn" aria-label="নির্দেশনা ও অ্যাকাউন্ট" aria-expanded="false" title="নির্দেশনা ও অ্যাকাউন্ট">ℹ️</button><button type="button" class="chaticonbtn" id="chatNotifyBtn" aria-label="নোটিফিকেশন চালু করুন" title="নোটিফিকেশন চালু করুন">🔔</button><button type="button" class="chatdensity" id="chatDensityBtn" aria-pressed="true" title="লেখার আকার বদলান">অ ছোট</button></div>
 </div>
-<div class="chatheadbtns"><button type="button" class="chatdensity" id="chatDensityBtn" aria-pressed="true" title="লেখার আকার বদলান">অ ছোট</button><button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট থেকে ফিরে যান">← ফিরে যান</button></div>
+<div class="chatsheetwrap" id="chatSheetWrap">
+<div class="chatsheet" id="chatSheet" role="dialog" aria-modal="false" aria-labelledby="chatSheetTitle" tabindex="-1">
+<div class="chatsheethead">
+<h3 id="chatSheetTitle">ℹ️ আড্ডার নির্দেশনা ও অ্যাকাউন্ট</h3>
+<button type="button" class="chatsheetclose" id="chatSheetClose" aria-label="নির্দেশনা বন্ধ করুন">✕</button>
 </div>
-<div class="chatname" id="chatNameBox">
-<label for="chatNameInput">আড্ডায় আপনার নাম</label>
-<div class="chatnamerow">
-<input type="text" id="chatNameInput" maxlength="40" placeholder="যেমন: রাফি, ঢাকা" autocomplete="nickname">
-<button type="button" class="btn" id="chatNameSave">ঠিক আছে</button>
-</div>
-<p class="note" style="margin:7px 0 0">নাম ও ID এই ডিভাইসে মনে রাখা হবে — পরের বার অটো-লগইন হবে। প্রথম বার্তা পাঠানোর পর নামটা লক হয়ে যাবে; তখন নাম বদলানো যাবে সপ্তাহে মাত্র একবার, তবে ID একই থাকবে। তাই আসল/স্থায়ী নামটাই দিন।</p>
-</div>
-<div class="chatname" id="chatWhoBox" hidden>
-<div class="chatwho"><span id="chatWhoLabel">নাম: <b id="chatWhoName"></b> <span class="uidchip" id="chatWhoId"></span></span>
-<button type="button" id="chatChangeName">নাম বদলাও</button><button type="button" id="chatLoginBtn">🔐 লগইন</button></div>
-<p class="note" style="margin:6px 0 0" id="chatIdentityNote">🔒 এই ডিভাইসে মনে রাখা হয়েছে — পরের বার অটো-লগইন হবে।</p>
-<div id="chatRenameConfirm" hidden style="margin-top:9px;background:var(--amberbg);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px">
-<p style="margin:0 0 8px;font-size:.92rem"><b>সত্যিই নাম বদলাবেন?</b> ID (<span class="uidchip" id="chatRenameId"></span>) একই থাকবে, তাই সবাই বুঝবে আপনিই সেই ব্যক্তি। নাম বদলানো যায় <b>সপ্তাহে মাত্র একবার</b> — ভেবেচিন্তে বদলান।</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn" id="chatRenameYes">হ্যাঁ, নাম বদলাবো</button>
-<button type="button" class="btn" id="chatRenameNo" style="background:var(--chip);color:var(--ink)">না, থাক</button>
-</div>
-</div>
-</div>
+<p class="chatrules">সবার জন্য খোলা চ্যাট — ভদ্রভাবে কথা বলুন, ব্যক্তিগত তথ্য (ফোন নম্বর, পাসওয়ার্ড) বা গালাগালি নয়। ছবি/ভিডিও পাঠানো যায়, তবে ব্যক্তিগত ছবি বা তথ্য সাবধানে পাঠাবেন — এখানে সবাই দেখতে পাবে।</p>
 <div class="chatname" id="chatAuthBox" hidden>
 <p style="margin:0 0 4px;font-weight:700;font-size:1.02rem">👋 আড্ডায় স্বাগতম!</p>
 <p class="note" style="margin:0 0 10px">অ্যাকাউন্ট খুললে নাম আর ID সব ডিভাইসে একই থাকবে — আর একবার লগইন করলেই এই ডিভাইসে বারবার লগইন করতে হবে না।</p>
@@ -967,6 +1009,38 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <button type="button" class="authBack" style="border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:8px;width:100%">← পেছনে যাও</button>
 </form>
 <p class="note" id="authMsg" role="status" style="margin:8px 0 0;font-weight:600"></p>
+</div>
+<div class="chatname" id="chatNameBox">
+<label for="chatNameInput">আড্ডায় আপনার নাম</label>
+<div class="chatnamerow">
+<input type="text" id="chatNameInput" maxlength="40" placeholder="যেমন: রাফি, ঢাকা" autocomplete="nickname">
+<button type="button" class="btn" id="chatNameSave">ঠিক আছে</button>
+</div>
+<button type="button" id="chatNameToAuth" style="border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:8px 0 0">অ্যাকাউন্ট খুলতে / লগইন করতে চাই →</button>
+<p class="note" style="margin:7px 0 0">নাম ও ID এই ডিভাইসে মনে রাখা হবে — পরের বার অটো-লগইন হবে। প্রথম বার্তা পাঠানোর পর নামটা লক হয়ে যাবে; তখন নাম বদলানো যাবে সপ্তাহে মাত্র একবার, তবে ID একই থাকবে। তাই আসল/স্থায়ী নামটাই দিন।</p>
+</div>
+<div class="chatname" id="chatWhoBox" hidden>
+<div class="chatwho"><span id="chatWhoLabel">নাম: <b id="chatWhoName"></b> <span class="uidchip" id="chatWhoId"></span></span>
+<button type="button" id="chatChangeName">নাম বদলাও</button><button type="button" id="chatLoginBtn">🔐 লগইন</button></div>
+<p class="note" style="margin:6px 0 0" id="chatIdentityNote">🔒 এই ডিভাইসে মনে রাখা হয়েছে — পরের বার অটো-লগইন হবে।</p>
+<div id="chatRenameConfirm" hidden style="margin-top:9px;background:var(--amberbg);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px">
+<p style="margin:0 0 8px;font-size:.92rem"><b>সত্যিই নাম বদলাবেন?</b> ID (<span class="uidchip" id="chatRenameId"></span>) একই থাকবে, তাই সবাই বুঝবে আপনিই সেই ব্যক্তি। নাম বদলানো যায় <b>সপ্তাহে মাত্র একবার</b> — ভেবেচিন্তে বদলান।</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn" id="chatRenameYes">হ্যাঁ, নাম বদলাবো</button>
+<button type="button" class="btn" id="chatRenameNo" style="background:var(--chip);color:var(--ink)">না, থাক</button>
+</div>
+</div>
+</div>
+<p class="chatmyid">আপনার ID: <b id="chatInfoId">#------</b> — ট্যাগ করতে কারও নামে চাপুন বা @ লিখুন।</p>
+<p class="chatmyid" id="chatAccountLine" hidden></p>
+<p class="chatmyid" id="chatHeaderIdentityNote">🔒 আপনার নাম ও ID এই ডিভাইসে মনে রাখা হয়েছে — পরের বার এলে অটো-লগইন হয়ে যাবে, আবার নাম লিখতে হবে না।</p>
+<div class="chatnotify">
+<button type="button" id="chatNotifyBtnInfo">🔔 নোটিফিকেশন চালু করুন</button>
+<p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম#ID লিখে ট্যাগ করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
+</div>
+<p class="chatsheetwarn" id="chatSheetWarn" role="status"></p>
+<button type="button" class="chatsheetdone" id="chatSheetDone">✅ বুঝেছি — আড্ডায় যাই</button>
+</div>
 </div>
 <div class="chaterror" id="chatError" role="alert">
 <span id="chatErrorText">দুঃখিত, চ্যাট সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</span><br>
@@ -2005,7 +2079,16 @@ document.getElementById("openOnly").onclick=function(){
      lightboxImg=document.getElementById("chatLightboxImg"),
      lightboxOpen=document.getElementById("chatLightboxOpen"),
      newPill=document.getElementById("chatNewPill"),
-     densityBtn=document.getElementById("chatDensityBtn");
+     densityBtn=document.getElementById("chatDensityBtn"),
+     infoBtn=document.getElementById("chatInfoBtn"),
+     sheetWrap=document.getElementById("chatSheetWrap"),
+     sheetEl=document.getElementById("chatSheet"),
+     sheetCloseBtn=document.getElementById("chatSheetClose"),
+     sheetDoneBtn=document.getElementById("chatSheetDone"),
+     sheetWarnEl=document.getElementById("chatSheetWarn"),
+     notifyBtnInfo=document.getElementById("chatNotifyBtnInfo"),
+     headNameEl=document.getElementById("chatHeadName"),
+     infoIdEl=document.getElementById("chatInfoId");
  var isOpen=false,pollTimer=null,bgTimer=null,sending=false,lastSendAt=0,
      baselineDone=false,unread=0,current=[],lastSig=null,lastBody="",lastBodyAt=0,
      replyTarget=null,reactOpenFor=null,reactions={},
@@ -2107,6 +2190,8 @@ document.getElementById("openOnly").onclick=function(){
  function showMyId(){
   if(myIdEl)myIdEl.textContent="#"+myId;
   if(whoIdEl)whoIdEl.textContent="#"+myId;
+  if(infoIdEl)infoIdEl.textContent="#"+myId;
+  if(headNameEl)headNameEl.textContent=myName||"অতিথি";
  }
  function headers(extra){
   var h={"apikey":CHAT_CONFIG.anonKey,
@@ -2114,7 +2199,7 @@ document.getElementById("openOnly").onclick=function(){
   if(extra)for(var k in extra)h[k]=extra[k];
   return h;
  }
- function warn(t){warnEl.textContent=t||"";}
+ function warn(t){warnEl.textContent=t||"";if(sheetWarnEl)sheetWarnEl.textContent=t||"";}
  function showError(t){
   errText.textContent=t||"দুঃখিত, চ্যাট সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
   errBox.classList.add("show");
@@ -2144,27 +2229,33 @@ document.getElementById("openOnly").onclick=function(){
  try{notifyOn=localStorage.getItem("admission-chat-notify-v1")==="1";}catch(e){}
  function notifySupported(){return "Notification" in window;}
  function updateNotifyUI(){
+  var full,icon="🔔",disabled=false;
   if(!notifySupported()){
-   notifyBtn.disabled=true;
-   notifyBtn.textContent="🔕 নোটিফিকেশন এই ব্রাউজারে চলবে না";
-   return;
+   full="🔕 নোটিফিকেশন এই ব্রাউজারে চলবে না";icon="🔕";disabled=true;
+  }else if(Notification.permission==="denied"){
+   full="🔕 নোটিফিকেশন বন্ধ — ব্রাউজার সেটিং থেকে চালু করুন";icon="🔕";
+  }else if(Notification.permission==="granted"&&notifyOn){
+   full="🔔 নোটিফিকেশন চালু আছে — বন্ধ করতে চাপুন";
+  }else if(Notification.permission==="granted"){
+   full="🔕 নোটিফিকেশন বন্ধ আছে — চালু করতে চাপুন";icon="🔕";
+  }else{
+   full="🔔 নোটিফিকেশন চালু করুন";
   }
-  notifyBtn.disabled=false;
-  if(Notification.permission==="denied")
-   notifyBtn.textContent="🔕 নোটিফিকেশন বন্ধ — ব্রাউজার সেটিং থেকে চালু করুন";
-  else if(Notification.permission==="granted"&&notifyOn)
-   notifyBtn.textContent="🔔 নোটিফিকেশন চালু আছে — বন্ধ করতে চাপুন";
-  else if(Notification.permission==="granted")
-   notifyBtn.textContent="🔕 নোটিফিকেশন বন্ধ আছে — চালু করতে চাপুন";
-  else
-   notifyBtn.textContent="🔔 নোটিফিকেশন চালু করুন";
+  notifyBtn.disabled=disabled;
+  notifyBtn.textContent=icon;
+  notifyBtn.title=full;
+  notifyBtn.setAttribute("aria-label",full);
+  if(notifyBtnInfo){
+   notifyBtnInfo.disabled=disabled;
+   notifyBtnInfo.textContent=full;
+  }
  }
  function setNotifyOn(v){
   notifyOn=v;
   try{localStorage.setItem("admission-chat-notify-v1",v?"1":"0");}catch(e){}
   updateNotifyUI();
  }
- notifyBtn.onclick=function(){
+ function toggleNotify(){
   if(!notifySupported())return;
   if(Notification.permission==="denied"){
    warn("ব্রাউজার নোটিফিকেশন আটকে রেখেছে — সাইটের সেটিং থেকে Notification Allow করুন।");
@@ -2182,7 +2273,9 @@ document.getElementById("openOnly").onclick=function(){
     }catch(e){}
    }else updateNotifyUI();
   }).catch(function(){updateNotifyUI();});
- };
+ }
+ notifyBtn.onclick=toggleNotify;
+ if(notifyBtnInfo)notifyBtnInfo.onclick=toggleNotify;
  function mentionsMyId(body){
   if(!body)return false;
   return new RegExp("#"+myId+"(?![A-Za-z0-9])","i").test(String(body));
@@ -2245,6 +2338,32 @@ document.getElementById("openOnly").onclick=function(){
   if(nearBottom)msgsEl.scrollTop=msgsEl.scrollHeight;else msgsEl.scrollTop=keepTop;
  };
  applyDensity();
+ /* ---- info/account sheet: shown once to a new guest, then only
+    via the info button; dismissal (or setting an identity) is
+    remembered on this device so it never blocks messages again ---- */
+ var infoSeen=false,sheetOpen=false,guestChosen=false;
+ try{infoSeen=localStorage.getItem("admission-chat-info-seen-v1")==="1";}catch(e){}
+ function markInfoSeen(){
+  infoSeen=true;
+  try{localStorage.setItem("admission-chat-info-seen-v1","1");}catch(e){}
+ }
+ function openSheet(){
+  sheetOpen=true;
+  sheetWrap.classList.add("show");
+  infoBtn.setAttribute("aria-expanded","true");
+ }
+ function closeSheet(markSeen){
+  sheetOpen=false;
+  sheetWrap.classList.remove("show");
+  infoBtn.setAttribute("aria-expanded","false");
+  if(markSeen)markInfoSeen();
+ }
+ infoBtn.onclick=function(){sheetOpen?closeSheet(true):openSheet();};
+ sheetCloseBtn.onclick=function(){closeSheet(true);input.focus({preventScroll:true});};
+ sheetDoneBtn.onclick=function(){closeSheet(true);input.focus({preventScroll:true});};
+ sheetWrap.addEventListener("click",function(e){
+  if(e.target===sheetWrap)closeSheet(true);
+ });
  function nearChatBottom(){
   return msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight<90;
  }
@@ -2958,7 +3077,7 @@ document.getElementById("openOnly").onclick=function(){
   accountMode=true;identity.locked=true;
   myName=name;myId=shortId;
   persistAccount();persistIdentity();
-  hideAuth();syncNameUI();syncAccountUI();
+  hideAuth();syncNameUI();syncAccountUI();closeSheet(true);
   warn("স্বাগতম, "+name+"! ✅ এই ডিভাইসে লগইন মনে রাখা হয়েছে — আর বারবার লগইন লাগবে না।");
   refresh(false,true);
   scheduleTokenRefresh();
@@ -3081,8 +3200,10 @@ document.getElementById("openOnly").onclick=function(){
  document.getElementById("authShowSignup").onclick=function(){showAuth("signup");};
  document.getElementById("authShowLogin").onclick=function(){showAuth("login");};
  document.getElementById("authGuest").onclick=function(){
+  guestChosen=true;
   hideAuth();syncNameUI();
-  if(!myName)nameInput.focus();else input.focus();
+  if(!myName)nameInput.focus();
+  else{closeSheet(true);input.focus();}
  };
  Array.prototype.forEach.call(document.querySelectorAll(".authBack"),function(b){
   b.onclick=function(){showAuth("choice");};
@@ -3096,7 +3217,10 @@ document.getElementById("openOnly").onclick=function(){
  });
  signupForm.addEventListener("submit",doSignup);
  loginForm.addEventListener("submit",doLogin);
- document.getElementById("chatLoginBtn").onclick=function(){showAuth("choice");};
+ document.getElementById("chatLoginBtn").onclick=function(){guestChosen=false;openSheet();showAuth("choice");};
+ document.getElementById("chatNameToAuth").onclick=function(){
+  guestChosen=false;showAuth("choice");syncNameUI();
+ };
  var editingName=false;
  function syncNameUI(){
   showMyId();
@@ -3119,7 +3243,8 @@ document.getElementById("openOnly").onclick=function(){
    nameBox.hidden=false;whoBox.hidden=true;
   }
   syncAccountUI();
-  if(!accountMode&&!myName&&authBox.hidden)showAuth("choice");
+  if(accountMode||myName)markInfoSeen();
+  if(!accountMode&&!myName&&!guestChosen&&authBox.hidden)showAuth("choice");
   if(!myName&&!editingName)nameBox.hidden=!authBox.hidden;
  }
  function saveName(){
@@ -3150,7 +3275,7 @@ document.getElementById("openOnly").onclick=function(){
   persistIdentity();
   warn(prevName&&prevName!==n?
    "নাম বদলে গেছে — ID #"+myId+" একই আছে, তাই সবাই চিনতে পারবে।":"");
-  syncNameUI();input.focus();
+  syncNameUI();closeSheet(true);input.focus();
   refresh(false,true); /* re-mark which reactions are mine under this name */
   return true;
  }
@@ -3225,13 +3350,15 @@ document.getElementById("openOnly").onclick=function(){
   document.body.classList.add("chat-open");
   fab.setAttribute("aria-expanded","true");
   syncNameUI();warn("");updateNotifyUI();fitChatViewport();
+  var autoSheet=!infoSeen&&!accountMode&&!myName;
+  if(autoSheet)openSheet();else closeSheet(false);
   if(!current.length){
    msgsEl.innerHTML='<p class="chatloading">বার্তা লোড হচ্ছে…</p>';lastSig=null;
   }
   refresh(true,false);startPolling();
   setTimeout(function(){
    msgsEl.scrollTop=msgsEl.scrollHeight;
-   (myName?input:nameInput).focus({preventScroll:true});
+   (autoSheet?sheetEl:input).focus({preventScroll:true});
   },60);
  }
  function closeChat(fromHash){
@@ -3240,6 +3367,7 @@ document.getElementById("openOnly").onclick=function(){
    return;
   }
   isOpen=false;
+  closeSheet(false);
   hideMentionPick();
   emojiPick.classList.remove("show");
   emojiBtn.setAttribute("aria-expanded","false");
@@ -3265,6 +3393,7 @@ document.getElementById("openOnly").onclick=function(){
  backdrop.onclick=closeChat;
  document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&lightbox.classList.contains("show")){closeLightbox();return;}
+  if(e.key==="Escape"&&sheetOpen){closeSheet(true);return;}
   if(e.key==="Escape"&&isOpen)closeChat();
  });
  document.getElementById("chatRetry").onclick=function(){hideError();refresh(true,false);};
@@ -3335,7 +3464,7 @@ document.getElementById("openOnly").onclick=function(){
  };
  function sendMessage(){
   if(sending||uploading)return;
-  if(!myName){warn("বার্তা পাঠানোর আগে উপরে আপনার নামটা দিন।");nameInput.focus();return;}
+  if(!myName){openSheet();warn("বার্তা পাঠানোর আগে নামটা দিন — অ্যাকাউন্ট খুলুন বা অতিথি হিসেবে নাম দিন।");(authBox.hidden?nameInput:document.getElementById("authShowSignup")).focus({preventScroll:true});return;}
   var caption=input.value.trim();
   var media=pendingMedia;
   if(!caption&&!media){warn("খালি বার্তা পাঠানো যাবে না — কিছু লিখুন বা 📎 দিয়ে ছবি/ভিডিও বাছুন।");return;}
