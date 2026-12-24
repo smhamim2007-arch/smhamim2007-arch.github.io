@@ -192,9 +192,76 @@ details.faq p{margin:6px 0}
  .ntrack a{transition:none}
  .newsbar .nlabel .dot{animation:none}
 }
+/* ---- Adda chat (Supabase) ---- */
+#topBtn{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chatfab{position:fixed;right:14px;z-index:35;
+ bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:var(--brand);color:var(--onbrand);border:0;border-radius:999px;
+ padding:11px 18px;font-weight:700;font-size:1rem;cursor:pointer;
+ box-shadow:0 6px 20px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:7px}
+.chatfab .cbadge{background:var(--accent);color:#fff;border-radius:999px;
+ min-width:22px;height:22px;padding:0 6px;display:none;align-items:center;justify-content:center;
+ font-size:.8rem;font-weight:700}
+.chatfab .cbadge.show{display:inline-flex}
+.chatbackdrop{position:fixed;inset:0;background:rgba(6,25,17,.45);z-index:39;display:none}
+.chatbackdrop.show{display:block}
+.chatpanel{position:fixed;right:14px;z-index:40;background:var(--card);color:var(--ink);
+ bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ width:min(392px,calc(100vw - 28px));height:min(640px,calc(100dvh - 28px));
+ border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.32);
+ display:none;flex-direction:column;overflow:hidden}
+.chatpanel.show{display:flex}
+.chathead{background:var(--hero);color:#fff;padding:13px 16px;display:flex;gap:10px;align-items:flex-start}
+.chathead h2{margin:0;font-size:1.12rem;line-height:1.3}
+.chathead p{margin:2px 0 0;font-size:.85rem;opacity:.93}
+.chatclose{margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;
+ border:1px solid rgba(255,255,255,.4);border-radius:50%;width:36px;height:36px;
+ min-height:36px;cursor:pointer;font-size:1.05rem;line-height:1}
+.chatname{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.chatname label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
+.chatnamerow{display:flex;gap:8px}
+.chatnamerow input{flex:1;min-width:0;padding:8px 11px;border:1.5px solid var(--line);
+ border-radius:10px;background:var(--card);color:var(--ink)}
+.chatwho{display:flex;align-items:center;gap:8px;font-size:.92rem}
+.chatwho b{color:var(--brand)}
+.chatwho button{margin-left:auto;border:1.5px solid var(--line);background:var(--chip);
+ color:var(--ink);border-radius:9px;padding:4px 11px;cursor:pointer;font-weight:600}
+.chatmsgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;
+ overscroll-behavior:contain}
+.chatmsg{max-width:84%;align-self:flex-start}
+.chatmsg .cmeta{font-size:.78rem;color:var(--mut);margin:0 2px 3px;display:flex;gap:6px;flex-wrap:wrap}
+.chatmsg .cmeta b{color:var(--brand)}
+.chatmsg .cbody{background:var(--chip);border:1px solid var(--line);border-radius:4px 14px 14px 14px;
+ padding:8px 12px;white-space:pre-wrap;word-break:break-word;font-size:.96rem}
+.chatmsg.own{align-self:flex-end}
+.chatmsg.own .cmeta{justify-content:flex-end}
+.chatmsg.own .cbody{background:var(--brand);color:var(--onbrand);border-color:var(--brand);
+ border-radius:14px 4px 14px 14px}
+.chatempty,.chatloading{text-align:center;color:var(--mut);padding:26px 12px;font-size:.94rem}
+.chaterror{margin:10px 14px 0;border:1.5px solid var(--amber);background:var(--amberbg);
+ border-radius:12px;padding:11px 13px;font-size:.92rem;display:none}
+.chaterror.show{display:block}
+.chaterror button{margin-top:8px;border:0;background:var(--brand);color:var(--onbrand);
+ border-radius:9px;padding:6px 14px;font-weight:700;cursor:pointer}
+.chatwarn{margin:0 14px;font-size:.88rem;color:var(--accent);font-weight:600;min-height:1.2em}
+.chatbar{border-top:1px solid var(--line);padding:10px 12px
+ calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card)}
+.chatbarrow{display:flex;gap:8px;align-items:flex-end}
+.chatbar textarea{flex:1;min-width:0;resize:none;padding:9px 12px;border:1.5px solid var(--line);
+ border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;max-height:110px}
+.chatsend{flex:0 0 auto;background:var(--brand);color:var(--onbrand);border:0;border-radius:14px;
+ padding:10px 16px;font-weight:700;cursor:pointer}
+.chatsend:disabled{opacity:.55;cursor:wait}
+.chatbar .ccount{font-size:.78rem;color:var(--mut);text-align:right;margin-top:4px}
+@media(max-width:640px){
+ .chatpanel{right:0;left:0;width:100%;bottom:0;height:86dvh;
+  border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0}
+ .chatmsg{max-width:88%}
+}
+@media(prefers-reduced-motion:reduce){.chatfab,.chatpanel{transition:none}}
 @media print{
  body{background:#fff;color:#000;padding:0}
- header.hero,.wrap,.calcbar,#topBtn,.newsbar{display:none!important}
+ header.hero,.wrap,.calcbar,#topBtn,.newsbar,.chatfab,.chatpanel,.chatbackdrop{display:none!important}
  #printSec{display:block;padding:10px;font-size:12pt}
  #printSec h1{font-size:18pt;margin:0 0 4px}
  #printSec table{width:100%;border-collapse:collapse;margin-top:10px}
@@ -397,6 +464,44 @@ details.faq p{margin:6px 0}
 <button type="button" id="calcClear">তালিকা মুছুন</button>
 </div>
 </div>
+<button type="button" class="chatfab" id="chatFab" aria-haspopup="dialog" aria-expanded="false">💬 আড্ডা / Chat<span class="cbadge" id="chatBadge" aria-label="না-পড়া বার্তা"></span></button>
+<div class="chatbackdrop" id="chatBackdrop"></div>
+<section class="chatpanel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+<div class="chathead">
+<div>
+<h2 id="chatTitle">💬 ভর্তি আড্ডা</h2>
+<p>সবার জন্য খোলা চ্যাট — ভদ্রভাবে কথা বলুন, ব্যক্তিগত তথ্য (ফোন নম্বর, পাসওয়ার্ড) বা গালাগালি নয়।</p>
+</div>
+<button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট বন্ধ করুন">✕</button>
+</div>
+<div class="chatname" id="chatNameBox">
+<label for="chatNameInput">আড্ডায় আপনার নাম</label>
+<div class="chatnamerow">
+<input type="text" id="chatNameInput" maxlength="40" placeholder="যেমন: রাফি, ঢাকা" autocomplete="nickname">
+<button type="button" class="btn" id="chatNameSave">ঠিক আছে</button>
+</div>
+<p class="note" style="margin:7px 0 0">নামটা শুধু আপনার ব্রাউজারে থাকবে; পরের বার আবার লিখতে হবে না।</p>
+</div>
+<div class="chatname" id="chatWhoBox" hidden>
+<div class="chatwho"><span>আপনি লিখছেন <b id="chatWhoName"></b> নামে</span>
+<button type="button" id="chatChangeName">নাম বদলান</button></div>
+</div>
+<div class="chaterror" id="chatError" role="alert">
+<span id="chatErrorText">দুঃখিত, চ্যাট সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</span><br>
+<button type="button" id="chatRetry">আবার চেষ্টা করুন</button>
+</div>
+<div class="chatmsgs" id="chatMsgs" aria-label="চ্যাটের বার্তা">
+<p class="chatloading" id="chatLoading">বার্তা লোড হচ্ছে…</p>
+</div>
+<p class="chatwarn" id="chatWarn" role="status"></p>
+<form class="chatbar" id="chatForm">
+<div class="chatbarrow">
+<textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন… (Enter চাপলে পাঠাবে)" aria-label="বার্তা লিখুন"></textarea>
+<button type="submit" class="chatsend" id="chatSend">পাঠান ➤</button>
+</div>
+<div class="ccount"><span id="chatCount">০</span>/৫০০</div>
+</form>
+</section>
 <script>
 "use strict";
 /* Data verified 24 Dec 2026 against official portals/circulars and press reports of them.
@@ -1282,6 +1387,256 @@ document.getElementById("openOnly").onclick=function(){
  this.setAttribute("aria-pressed",on?"true":"false");
  state.day=null;render();
 };
+/* ============================================================
+   ADDA CHAT — site-er bhitore public chat (Supabase).
+   CHAT CONFIG: daily news/data updates-e ei config-ta obosshoi
+   rekhe dite hobe, nahole chat bondho hoye jabe.
+   Publishable (anon) key client code-e rakha nirapod: table-e
+   RLS chalu, anon shudhu SELECT + INSERT korte pare.
+   Live update: panel khola thakle proti 5 second-e REST poll,
+   bondho thakle unread badge-er jonno proti 30 second-e halka poll.
+   ============================================================ */
+(function(){
+ var CHAT_CONFIG={
+  url:"https://vwnkhghnffzyrntfxeza.supabase.co",
+  anonKey:"sb_publishable_M49p85TeCIZXN2hK1wzj-g_XqpHzRMR"
+ };
+ var fab=document.getElementById("chatFab"),badge=document.getElementById("chatBadge"),
+     panel=document.getElementById("chatPanel"),backdrop=document.getElementById("chatBackdrop"),
+     msgsEl=document.getElementById("chatMsgs"),warnEl=document.getElementById("chatWarn"),
+     errBox=document.getElementById("chatError"),errText=document.getElementById("chatErrorText"),
+     nameBox=document.getElementById("chatNameBox"),whoBox=document.getElementById("chatWhoBox"),
+     nameInput=document.getElementById("chatNameInput"),whoName=document.getElementById("chatWhoName"),
+     input=document.getElementById("chatInput"),sendBtn=document.getElementById("chatSend"),
+     countEl=document.getElementById("chatCount");
+ var isOpen=false,pollTimer=null,bgTimer=null,sending=false,lastSendAt=0,
+     baselineDone=false,unread=0,current=[],lastSig=null,lastBody="",lastBodyAt=0;
+ var seenIds=new Set();
+ var ownIds=new Set(load("admission-chat-own-v1").map(String));
+ var myName="";
+ try{myName=(localStorage.getItem("admission-chat-name-v1")||"").trim();}catch(e){}
+ function headers(extra){
+  var h={"apikey":CHAT_CONFIG.anonKey,
+   "Authorization":"Bearer "+CHAT_CONFIG.anonKey};
+  if(extra)for(var k in extra)h[k]=extra[k];
+  return h;
+ }
+ function warn(t){warnEl.textContent=t||"";}
+ function showError(t){
+  errText.textContent=t||"দুঃখিত, চ্যাট সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+  errBox.classList.add("show");
+ }
+ function hideError(){errBox.classList.remove("show");}
+ function updateBadge(){
+  badge.textContent=unread>9?"৯+":bn(unread);
+  badge.classList.toggle("show",unread>0&&!isOpen);
+ }
+ function fmtChatTime(iso){
+  var d=new Date(iso);
+  if(isNaN(d))return "";
+  var h=d.getHours(),m=d.getMinutes(),ap=h<12?"সকাল":h<17?"দুপুর":h<20?"সন্ধ্যা":"রাত";
+  var h12=h%12;if(h12===0)h12=12;
+  var time=ap+" "+bn(h12)+":"+(m<10?"০":"")+bn(m);
+  var now=new Date();
+  var sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+  if(sameDay)return time;
+  return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" · "+time;
+ }
+ function renderMessages(list,forceScroll){
+  var sig=list.map(function(m){return m.id;}).join(",");
+  if(sig===lastSig&&!forceScroll)return;
+  var nearBottom=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight<90;
+  lastSig=sig;current=list;
+  msgsEl.innerHTML="";
+  if(!list.length){
+   var p=document.createElement("p");p.className="chatempty";
+   p.textContent="এখনো কোনো বার্তা নেই। প্রথম বার্তাটা আপনিই লিখুন — যেমন কোন বিশ্ববিদ্যালয়ে আবেদন করলেন!";
+   msgsEl.appendChild(p);return;
+  }
+  list.forEach(function(m){
+   var wrap=document.createElement("div");
+   wrap.className="chatmsg"+(ownIds.has(String(m.id))?" own":"");
+   var meta=document.createElement("p");meta.className="cmeta";
+   var nm=document.createElement("b");nm.textContent=m.name||"অজানা";
+   var tm=document.createElement("span");tm.textContent=fmtChatTime(m.created_at);
+   meta.appendChild(nm);meta.appendChild(tm);
+   var body=document.createElement("div");body.className="cbody";
+   body.textContent=m.body||"";
+   wrap.appendChild(meta);wrap.appendChild(body);
+   msgsEl.appendChild(wrap);
+  });
+  if(forceScroll||nearBottom)msgsEl.scrollTop=msgsEl.scrollHeight;
+ }
+ function handleList(list,forceScroll){
+  if(!baselineDone){
+   list.forEach(function(m){seenIds.add(String(m.id));});
+   baselineDone=true;
+  }else{
+   var fresh=0;
+   list.forEach(function(m){
+    var id=String(m.id);
+    if(!seenIds.has(id)){seenIds.add(id);if(!ownIds.has(id))fresh++;}
+   });
+   if(fresh&&!isOpen){unread+=fresh;updateBadge();}
+  }
+  if(isOpen){unread=0;updateBadge();}
+  renderMessages(list,forceScroll);
+ }
+ function fetchMessages(forceScroll){
+  return fetch(CHAT_CONFIG.url+"/rest/v1/messages?select=id,name,body,created_at&order=created_at.desc&limit=50",
+   {headers:headers()})
+   .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+   .then(function(rows){
+    hideError();
+    if(warnEl.textContent.indexOf("সংযোগে")===0)warn("");
+    handleList((rows||[]).slice().reverse(),forceScroll);
+   });
+ }
+ function refresh(forceScroll,quiet){
+  fetchMessages(forceScroll).catch(function(){
+   if(!quiet&&isOpen)showError();
+   else if(isOpen&&!current.length)showError();
+   else if(isOpen)warn("সংযোগে সমস্যা হচ্ছে — বার্তা আবার লোডের চেষ্টা চলছে।");
+  });
+ }
+ function startPolling(){
+  stopPolling();
+  pollTimer=setInterval(function(){if(isOpen&&!document.hidden)refresh(false,true);},5000);
+ }
+ function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+ function startBg(){
+  if(bgTimer)return;
+  bgTimer=setInterval(function(){
+   if(!isOpen&&!document.hidden)refresh(false,true);
+  },30000);
+ }
+ function syncNameUI(){
+  if(myName){
+   nameBox.hidden=true;whoBox.hidden=false;whoName.textContent=myName;
+  }else{
+   nameBox.hidden=false;whoBox.hidden=true;
+  }
+ }
+ function saveName(){
+  var n=nameInput.value.trim().replace(/\s+/g," ");
+  if(!n){warn("আগে আপনার নামটা লিখুন।");nameInput.focus();return false;}
+  if(n.length>40){warn("নাম ৪০ অক্ষরের মধ্যে রাখুন।");return false;}
+  if(badWord(n)){warn("দুঃখিত, এই নাম ব্যবহার করা যাবে না। অন্য নাম লিখুন।");return false;}
+  myName=n;
+  try{localStorage.setItem("admission-chat-name-v1",n);}catch(e){}
+  warn("");syncNameUI();input.focus();
+  return true;
+ }
+ document.getElementById("chatNameSave").onclick=saveName;
+ nameInput.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();saveName();}
+ });
+ document.getElementById("chatChangeName").onclick=function(){
+  nameInput.value=myName;myName="";syncNameUI();nameInput.focus();
+ };
+ /* ---- profanity / spam filter (client-side first line of defence) ---- */
+ var BAD_LATIN=/\b(fuck|fucking|shit|bitch|bastard|asshole|dick|pussy|madarchod|maderchod|chod|choda|chudi|khanki|khankir|randi|haramjada|haramzada|abal|balchal)\b/i;
+ var BAD_BN=["চোদ","খানকি","মাগী","রান্ডি","হারামজাদা","শুয়োরের বাচ্চা","কুত্তার বাচ্চা","বালছাল","আবাল"];
+ function badWord(t){
+  if(BAD_LATIN.test(t))return true;
+  var stripped=t.toLowerCase().replace(/[^a-z]/g,"");
+  if(/fuck|madarchod|maderchod/.test(stripped))return true;
+  for(var i=0;i<BAD_BN.length;i++)if(t.indexOf(BAD_BN[i])>=0)return true;
+  return false;
+ }
+ function spamReason(t){
+  if(badWord(t))return "দুঃখিত, এই ভাষা আড্ডায় ব্যবহার করা যাবে না। ভদ্রভাবে আবার লিখুন।";
+  if(/(?:\+?880|0)1[3-9]\d{8}/.test(t.replace(/[\s-]/g,"")))
+   return "নিজের বা অন্যের ফোন নম্বর আড্ডায় দেওয়া যাবে না — নিরাপত্তার জন্য।";
+  var links=t.match(/https?:\/\/|www\./gi);
+  if(links&&links.length>2)return "একসঙ্গে অনেক লিংক দেওয়া যাবে না।";
+  if(/(.)\1{9,}/.test(t))return "একই অক্ষর বারবার লিখে স্প্যাম করা যাবে না।";
+  return null;
+ }
+ function openChat(){
+  isOpen=true;unread=0;updateBadge();
+  panel.hidden=false;panel.classList.add("show");backdrop.classList.add("show");
+  fab.setAttribute("aria-expanded","true");
+  syncNameUI();warn("");
+  if(!current.length){
+   msgsEl.innerHTML='<p class="chatloading">বার্তা লোড হচ্ছে…</p>';lastSig=null;
+  }
+  refresh(true,false);startPolling();
+  setTimeout(function(){(myName?input:nameInput).focus();},60);
+ }
+ function closeChat(){
+  isOpen=false;
+  panel.classList.remove("show");panel.hidden=true;backdrop.classList.remove("show");
+  fab.setAttribute("aria-expanded","false");
+  stopPolling();updateBadge();
+ }
+ fab.onclick=function(){isOpen?closeChat():openChat();};
+ document.getElementById("chatClose").onclick=closeChat;
+ backdrop.onclick=closeChat;
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&isOpen)closeChat();
+ });
+ document.getElementById("chatRetry").onclick=function(){hideError();refresh(true,false);};
+ input.addEventListener("input",function(){
+  countEl.textContent=bn(input.value.length);
+  input.style.height="auto";
+  input.style.height=Math.min(input.scrollHeight,110)+"px";
+ });
+ input.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){
+   e.preventDefault();
+   document.getElementById("chatForm").requestSubmit
+    ?document.getElementById("chatForm").requestSubmit()
+    :sendMessage();
+  }
+ });
+ function sendMessage(){
+  if(sending)return;
+  if(!myName){warn("বার্তা পাঠানোর আগে উপরে আপনার নামটা দিন।");nameInput.focus();return;}
+  var body=input.value.trim();
+  if(!body){warn("খালি বার্তা পাঠানো যাবে না।");return;}
+  if(body.length>500){warn("বার্তা ৫০০ অক্ষরের মধ্যে রাখুন।");return;}
+  var reason=spamReason(body);
+  if(reason){warn(reason);return;}
+  var now=Date.now();
+  if(now-lastSendAt<2000){warn("একটু ধীরে — দুটি বার্তার মাঝে অন্তত ২ সেকেন্ড বিরতি দিন।");return;}
+  if(body===lastBody&&now-lastBodyAt<30000){
+   warn("একই বার্তা বারবার পাঠানো যাবে না।");return;}
+  sending=true;sendBtn.disabled=true;warn("");
+  fetch(CHAT_CONFIG.url+"/rest/v1/messages",{
+   method:"POST",
+   headers:headers({"Content-Type":"application/json","Prefer":"return=representation"}),
+   body:JSON.stringify({name:myName,body:body})
+  }).then(function(r){
+   if(!r.ok)throw new Error("http "+r.status);
+   return r.json();
+  }).then(function(rows){
+   lastSendAt=Date.now();lastBody=body;lastBodyAt=Date.now();
+   input.value="";countEl.textContent="০";input.style.height="auto";
+   hideError();
+   var row=rows&&rows[0];
+   if(row){
+    ownIds.add(String(row.id));seenIds.add(String(row.id));
+    save("admission-chat-own-v1",Array.from(ownIds).slice(-200));
+    renderMessages(current.concat([row]),true);
+   }
+   refresh(false,true);
+  }).catch(function(){
+   showError("বার্তাটা পাঠানো যায়নি। সংযোগ দেখে আবার পাঠান।");
+  }).then(function(){
+   sending=false;sendBtn.disabled=false;input.focus();
+  });
+ }
+ document.getElementById("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();sendMessage();
+ });
+ document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)refresh(false,true);
+ });
+ syncNameUI();updateBadge();
+ /* baseline fetch so old messages do not count as unread */
+ refresh(false,true);startBg();
+})();
 renderNews();renderStats();renderCal();renderNext7();refreshShare();render();
 </script>
 </body>
