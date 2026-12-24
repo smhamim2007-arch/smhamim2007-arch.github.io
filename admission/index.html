@@ -165,9 +165,36 @@ details.faq summary{font-weight:700;cursor:pointer;min-height:2.25rem;display:fl
 details.faq p{margin:6px 0}
 .sugg{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--bg)}
 #printSec{display:none}
+/* News ticker */
+.newsbar{display:flex;align-items:stretch;background:#7f1d1d;color:#fff;overflow:hidden}
+.newsbar .nlabel{flex:0 0 auto;background:#b91c1c;font-weight:700;padding:9px 14px;
+ display:flex;align-items:center;gap:6px;z-index:2;white-space:nowrap}
+.newsbar .nlabel .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:npulse 1.6s infinite}
+@keyframes npulse{0%,100%{opacity:1}50%{opacity:.25}}
+.nview{flex:1;overflow:hidden;display:flex;align-items:center;min-width:0}
+.ntrack{display:flex;align-items:center;min-width:0;width:100%}
+.ntrack a{color:#fff;text-decoration:none;padding:9px 10px;font-weight:600;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}
+.ntrack a.fading{opacity:0}
+.ntrack a:hover{text-decoration:underline}
+.ntrack a b{color:#fecaca}
+.npause{flex:0 0 auto;background:transparent;border:0;color:#fff;cursor:pointer;
+ padding:0 14px;font-size:1rem;min-height:2.25rem}
+@media(max-width:560px){.newsbar .nlabel{padding:9px 9px;font-size:.92rem}.npause{padding:0 9px}}
+.newslist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.newslist li{padding:9px 2px;border-bottom:1px solid var(--line)}
+.newslist li:last-child{border-bottom:0}
+.newslist a{font-weight:600;text-decoration:none;color:var(--ink)}
+.newslist a:hover{text-decoration:underline;color:var(--brand)}
+.newslist .nmeta{display:block;font-size:.85rem;color:var(--mut);margin-top:2px}
+.newslist .nuni{color:var(--accent);font-weight:700}
+@media(prefers-reduced-motion:reduce){
+ .ntrack a{transition:none}
+ .newsbar .nlabel .dot{animation:none}
+}
 @media print{
  body{background:#fff;color:#000;padding:0}
- header.hero,.wrap,.calcbar,#topBtn{display:none!important}
+ header.hero,.wrap,.calcbar,#topBtn,.newsbar{display:none!important}
  #printSec{display:block;padding:10px;font-size:12pt}
  #printSec h1{font-size:18pt;margin:0 0 4px}
  #printSec table{width:100%;border-collapse:collapse;margin-top:10px}
@@ -176,12 +203,23 @@ details.faq p{margin:6px 0}
 </style>
 </head>
 <body>
+<div class="newsbar" id="newsbar" aria-label="আজকের ভর্তি খবর">
+<span class="nlabel"><span class="dot" aria-hidden="true"></span>আজকের খবর</span>
+<div class="nview"><div class="ntrack" id="newsTrack"></div></div>
+<button type="button" class="npause" id="newsPause" aria-label="খবর স্ক্রল থামান বা চালান" aria-pressed="false">⏸</button>
+</div>
 <header class="hero"><button type="button" class="themebtn" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান">🌙 ডার্ক</button><button type="button" class="fontbtn" id="fontBtn" aria-label="লেখার আকার বদলান">অ+ বড় লেখা</button><div class="wrap" style="padding-bottom:0">
 <h1>বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭</h1>
 <p>সব পাবলিক বিশ্ববিদ্যালয়, ইঞ্জিনিয়ারিং বিশ্ববিদ্যালয়, মেডিকেল, কৃষি গুচ্ছ আর GST গুচ্ছ — প্রতিটি ইউনিটের আবেদন শুরু, শেষ তারিখ, ফি, পরীক্ষার দিন, আসন আর যোগ্যতা এক জায়গায়।</p>
 <div class="stats" id="stats"></div>
 </div></header>
 <div class="wrap">
+
+<section class="block" aria-labelledby="newsH">
+<h2 id="newsH">আজকের আলোচিত খবর — ২৪ ডিসেম্বর ২০২৬</h2>
+<p class="note" style="margin-top:0">সব বিশ্ববিদ্যালয়ের আজকের সবচেয়ে আলোচিত ভর্তি খবর একসঙ্গে। শিরোনামে চাপ দিলে মূল খবর/বিজ্ঞপ্তি খুলবে। প্রতিদিন রাত ১২টার আপডেটে এই তালিকা নতুন খবরে বদলে যাবে।</p>
+<ol class="newslist" id="newsList"></ol>
+</section>
 
 <section class="block today" aria-labelledby="todayH">
 <h2 id="todayH">আজকের আপডেট — ২৪ ডিসেম্বর ২০২৬</h2>
@@ -568,6 +606,62 @@ function eligOf(r){
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+/* ============================================================
+   DAILY NEWS — প্রতিদিন রাত ১২টার আপডেটে শুধু এই NEWS তালিকাটি
+   নতুন দিনের যাচাই করা শিরোনাম দিয়ে বদলে দিলেই টিকার ও
+   "আজকের আলোচিত খবর" তালিকা দুটোই হালনাগাদ হয়ে যাবে।
+   প্রতিটি খবরে: uni (বিশ্ববিদ্যালয়), headline, date, source, url.
+   শুধু নামকরা সংবাদমাধ্যম/অফিসিয়াল বিজ্ঞপ্তির খবর; গুজব নয়।
+   Last replaced: 24 December 2026.
+   ============================================================ */
+var NEWS=[
+ {uni:"চট্টগ্রাম বিশ্ববিদ্যালয়",headline:"পোষ্য কোটা স্থায়ীভাবে বাতিল, ৭৮ ঘণ্টা পর অনশন ভাঙলেন তিন শিক্ষার্থী",date:"২৪ ডিসেম্বর ২০২৬",source:"The Business Standard",url:"https://www.tbsnews.net/bangladesh/education/cu-permanently-abolishes-dependents-quota-students-end-78-hour-hunger-strike"},
+ {uni:"চবি–কুবি–খুবি–এমআইএসটি–হাবিপ্রবি",headline:"একদিনে ৫ বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা ৫ ফেব্রুয়ারি, বিপদে ভর্তিচ্ছুরা",date:"২৪ ডিসেম্বর ২০২৬",source:"দ্য ডেইলি ক্যাম্পাস",url:"https://thedailycampus.com/admission-updates/288692"},
+ {uni:"ঢাকা বিশ্ববিদ্যালয়",headline:"ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা ২৬ ডিসেম্বর সকাল ১১টা; প্রবেশপত্র নামানো যাবে ওই দিন সকাল ১০টা পর্যন্ত",date:"২৪ ডিসেম্বর ২০২৬ পর্যন্ত হালনাগাদ",source:"দৈনিক শিক্ষা",url:"https://www.dainikshiksha.com/bn/news/admit-cards-for-all-units-of-dhaka-university-released-393100"},
+ {uni:"জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",headline:"প্রবেশপত্র ডাউনলোড ২৫ ডিসেম্বর থেকে; পরীক্ষা ১০–২১ জানুয়ারি, আসনপ্রতি লড়বেন প্রায় ১৫৪ জন",date:"২১ ডিসেম্বর ২০২৬-এর বিজ্ঞপ্তি",source:"খবর ডেইলি",url:"https://khobordaily.com/mpo-news/jahangirnagar-university-admission-tests-from-10-january-unit-wise-schedule"},
+ {uni:"জগন্নাথ বিশ্ববিদ্যালয়",headline:"A ইউনিটের প্রবেশপত্র নামানোর শেষ সময় ২৫ ডিসেম্বর; পরীক্ষা ১ জানুয়ারি সকাল ১০টা, আসন ৮৮৮",date:"২২ ডিসেম্বর ২০২৬ পর্যন্ত হালনাগাদ",source:"University Admission Info (অফিসিয়াল নির্দেশিকা অনুযায়ী)",url:"https://universityadmissioninfo.com/jagannath-university-admission-circular/"},
+ {uni:"কৃষি গুচ্ছ (৯ বিশ্ববিদ্যালয়)",headline:"প্রবেশপত্র ও আসনবিন্যাস ২৭ ডিসেম্বর থেকে, পরীক্ষা ২ জানুয়ারি; ৩,৭৯৫ আসনে আবেদন ৭০,৪৭০",date:"২৪ ডিসেম্বর ২০২৬ পর্যন্ত হালনাগাদ",source:"এই সময়",url:"https://www.eisomoy.com/agriculture-cluster-admit-card-27-december-2026/"},
+ {uni:"মেডিকেল (MBBS/BDS)",headline:"ফল পুনর্নিরীক্ষণের আবেদন ২৬ ডিসেম্বর পর্যন্ত (ফি ১,০০০ টাকা); সরকারি কলেজে ভর্তি ৩–১০ জানুয়ারি",date:"২১ ডিসেম্বর ২০২৬",source:"প্রথম আলো",url:"https://www.prothomalo.com/education/examination/ww1or2gg10"},
+ {uni:"কুমিল্লা বিশ্ববিদ্যালয়",headline:"আবেদনের শেষ তারিখ ৩১ ডিসেম্বর; পরীক্ষা ৫–৭ ফেব্রুয়ারি, কেন্দ্র কুমিল্লা–চট্টগ্রাম–রাজশাহী",date:"২৪ ডিসেম্বর ২০২৬ পর্যন্ত হালনাগাদ",source:"প্রথম আলো",url:"https://www.prothomalo.com/education/admission/gpl5kef7h0"},
+ {uni:"বাংলাদেশ মেরিটাইম ইউনিভার্সিটি",headline:"আবেদনের শেষ তারিখ ৩১ ডিসেম্বর — ডিসেম্বরের সবচেয়ে কাছের ডেডলাইনগুলোর একটি",date:"২১ ডিসেম্বর ২০২৬ পর্যন্ত হালনাগাদ",source:"Students.bd",url:"https://students.bd/bn/news/university-admission-application-deadlines-2026-27"},
+ {uni:"শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)",headline:"আবেদন শেষ ২ জানুয়ারি রাত ১১:৫৯; A ইউনিট ১৭ ও B ইউনিট ১৮ জানুয়ারি, নতুন ৩ বিভাগে ১২০ আসন বেড়েছে",date:"অফিসিয়াল ভর্তি পোর্টাল, ২৪ ডিসেম্বর ২০২৬ যাচাই",source:"SUST অফিসিয়াল ভর্তি ওয়েবসাইট",url:"https://admission.sust.edu.bd/"},
+ {uni:"চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (CUET)",headline:"ভর্তি পরীক্ষা ২৩ জানুয়ারি, MCQ পদ্ধতিতে, কেন্দ্র শুধু চট্টগ্রামে; পূর্ণাঙ্গ বিজ্ঞপ্তি এখনো বাকি",date:"২২ ডিসেম্বর ২০২৬",source:"বাংলাদেশ সংবাদ সংস্থা (বাসস)",url:"https://www.bssnews.net/news/459295"}
+];
+function renderNews(){
+ document.getElementById("newsList").innerHTML=NEWS.map(function(n){
+  return '<li><a href="'+esc(n.url)+'" target="_blank" rel="noopener"><span class="nuni">'+esc(n.uni)+':</span> '+esc(n.headline)+'</a>'
+   +'<span class="nmeta">'+esc(n.date)+' · সূত্র: '+esc(n.source)+'</span></li>';
+ }).join("");
+ /* Ticker rotates one headline at a time; pauses on hover, focus, tap or the pause button. */
+ var track=document.getElementById("newsTrack"),bar=document.getElementById("newsbar"),
+     btn=document.getElementById("newsPause"),idx=0,paused=false,hover=false;
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function show(i){
+  var n=NEWS[i];
+  track.innerHTML='<a href="'+esc(n.url)+'" target="_blank" rel="noopener" title="'+esc(n.uni+": "+n.headline)+'"><b>'+esc(n.uni)+':</b> '+esc(n.headline)+'</a>';
+ }
+ show(0);
+ if(!reduce&&NEWS.length>1){
+  setInterval(function(){
+   if(paused||hover)return;
+   var a=track.querySelector("a");
+   if(a)a.classList.add("fading");
+   setTimeout(function(){idx=(idx+1)%NEWS.length;show(idx);},360);
+  },5200);
+ }
+ function setPaused(p){
+  paused=p;bar.classList.toggle("paused",p);
+  btn.textContent=p?"▶":"⏸";btn.setAttribute("aria-pressed",p?"true":"false");
+ }
+ btn.addEventListener("click",function(){setPaused(!paused);});
+ bar.addEventListener("mouseenter",function(){hover=true;});
+ bar.addEventListener("mouseleave",function(){hover=false;});
+ bar.addEventListener("focusin",function(){hover=true;});
+ bar.addEventListener("focusout",function(){hover=false;});
+ bar.addEventListener("touchstart",function(e){
+  if(e.target!==btn&&!btn.contains(e.target))setPaused(true);
+ },{passive:true});
+}
 function badge(r){
  var st=status(r),de=daysTo(r.end),dx=daysTo(r.exam),out="";
  if(st==="open"){
@@ -1188,7 +1282,7 @@ document.getElementById("openOnly").onclick=function(){
  this.setAttribute("aria-pressed",on?"true":"false");
  state.day=null;render();
 };
-renderStats();renderCal();renderNext7();refreshShare();render();
+renderNews();renderStats();renderCal();renderNext7();refreshShare();render();
 </script>
 </body>
 </html>
