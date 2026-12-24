@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭ — সব ইউনিট এক জায়গায়</title>
+<meta name="description" content="বাংলাদেশের সব পাবলিক বিশ্ববিদ্যালয়, ইঞ্জিনিয়ারিং, মেডিকেল, কৃষি গুচ্ছ ও GST গুচ্ছের ইউনিটভিত্তিক আবেদন, ফি, পরীক্ষা, আসন ও যোগ্যতার তথ্য।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#eef4f1; --card:#ffffff; --ink:#12241c; --mut:#5a6f66; --line:#d7e4dd;
+ --brand:#046a38; --brand2:#0b8a4b; --accent:#d92323; --amber:#b45309; --amberbg:#fef3c7;
+ --redbg:#fee2e2; --greenbg:#dcfce7; --blue:#1d4ed8; --bluebg:#dbeafe; --chip:#e6f0ea;
+ --shadow:0 1px 3px rgba(10,40,25,.08),0 4px 14px rgba(10,40,25,.06);
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#0c1512;--card:#15211c;--ink:#e6f2ec;--mut:#9db4aa;--line:#26382f;
+ --brand:#2fbf71;--brand2:#34d399;--accent:#f87171;--amber:#fbbf24;--amberbg:#3a2c07;
+ --redbg:#3d1414;--greenbg:#12351f;--blue:#93c5fd;--bluebg:#17294d;--chip:#1c2d25;
+ --shadow:0 1px 3px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:2.25rem;font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px}
+header.hero{background:linear-gradient(135deg,#034d29,#046a38 55%,#0b8a4b);color:#fff;
+ padding:26px 0 20px;margin-bottom:16px}
+@media(prefers-color-scheme:dark){header.hero{background:linear-gradient(135deg,#06281a,#0a3d24 55%,#0d5c36)}}
+.hero h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.5rem,4.5vw,2.3rem);margin:0 0 6px;line-height:1.3}
+.hero p{margin:0;opacity:.92;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+ border-radius:12px;padding:7px 12px;font-size:.92rem}
+.stat b{font-size:1.05rem}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:16px;
+ padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+section.block>h2{margin:0 0 10px;font-size:1.2rem}
+.today li{margin:4px 0}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+.searchrow input[type=search]{flex:1 1 220px;padding:9px 14px;border:1.5px solid var(--line);
+ border-radius:12px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:999px;padding:5px 13px;cursor:pointer;font-weight:600;font-size:.92rem}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#06281a}}
+select{border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:12px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;
+ box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card.done{outline:2px solid var(--brand2)}
+.card h3{margin:0;font-size:1.08rem;line-height:1.35}
+.unit{font-weight:700;color:var(--brand)}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--chip);color:var(--ink)}
+.badge.open{background:var(--greenbg);color:var(--brand)}
+.badge.urgent{background:var(--redbg);color:var(--accent)}
+.badge.soon{background:var(--amberbg);color:var(--amber)}
+.badge.closed{background:var(--chip);color:var(--mut)}
+.badge.verify{background:var(--amberbg);color:var(--amber)}
+.badge.eligok{background:var(--bluebg);color:var(--blue)}
+.rows{font-size:.94rem;display:grid;gap:3px}
+.rows div{display:flex;gap:8px}
+.rows dt{flex:0 0 108px;color:var(--mut);font-weight:600}
+.rows dd{margin:0;flex:1}
+.fee{font-weight:700}
+.note{font-size:.88rem;color:var(--mut)}
+.cardfoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ border-top:1px dashed var(--line);padding-top:10px}
+.apply{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;
+ border-radius:10px;padding:7px 14px;display:inline-flex;align-items:center;min-height:2.25rem}
+@media(prefers-color-scheme:dark){.apply{color:#06281a}}
+.apply.off{background:var(--chip);color:var(--mut);pointer-events:none}
+label.tick{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 4px;font-weight:600;font-size:.92rem}
+label.tick input{width:20px;height:20px;accent-color:var(--brand)}
+.calcbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);
+ border-top:2px solid var(--brand);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ box-shadow:0 -4px 18px rgba(0,0,0,.15);display:none}
+.calcbar.show{display:block}
+.calcbar .inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.calcbar .total{font-size:1.15rem;font-weight:700}
+.clash{color:var(--accent);font-weight:700}
+.calcbar button{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+ border-radius:10px;padding:5px 12px;cursor:pointer;font-weight:600}
+.eligform{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.eligform label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.eligform input{width:120px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer}
+@media(prefers-color-scheme:dark){.btn{color:#06281a}}
+.calmonths{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cal h3{margin:0 0 6px;font-size:1rem}
+.cal table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}
+.cal th{color:var(--mut);font-weight:600;padding:3px 0}
+.cal td{padding:2px}
+.cal .d{display:block;border-radius:8px;padding:4px 0;position:relative}
+.cal .has{background:var(--greenbg);font-weight:700;cursor:pointer;border:1px solid var(--brand2)}
+.cal .today-d{outline:2px solid var(--accent)}
+.cal .cnt{display:block;font-size:.68rem;color:var(--brand);font-weight:700}
+.members{columns:2;column-gap:28px;margin:6px 0;padding-left:20px}
+@media(max-width:640px){.members{columns:1}}
+.members li{break-inside:avoid;margin:3px 0}
+footer{color:var(--mut);font-size:.9rem;margin-top:22px}
+.empty{text-align:center;color:var(--mut);padding:34px 10px}
+.count{color:var(--mut);font-weight:600;margin-top:10px}
+a{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap" style="padding-bottom:0">
+<h1>বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭</h1>
+<p>সব পাবলিক বিশ্ববিদ্যালয়, ইঞ্জিনিয়ারিং বিশ্ববিদ্যালয়, মেডিকেল, কৃষি গুচ্ছ আর GST গুচ্ছ — প্রতিটি ইউনিটের আবেদন শুরু, শেষ তারিখ, ফি, পরীক্ষার দিন, আসন আর যোগ্যতা এক জায়গায়।</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<div class="wrap">
+
+<section class="block today" aria-labelledby="todayH">
+<h2 id="todayH">আজকের আপডেট — ২৪ ডিসেম্বর ২০২৬</h2>
+<ul style="margin:0;padding-left:20px">
+<li>জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের প্রবেশপত্র ডাউনলোড শুরু <b>২৫ ডিসেম্বর</b> থেকে — আসন ও শিফট কার্ডেই থাকবে।</li>
+<li>কৃষি গুচ্ছের প্রবেশপত্র ও আসনবিন্যাস <b>২৭ ডিসেম্বর</b> থেকে acas.edu.bd-তে; পরীক্ষা ২ জানুয়ারি সকাল ১১টা।</li>
+<li>ঢাকা বিশ্ববিদ্যালয়ের ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা <b>২৬ ডিসেম্বর</b>; বিজ্ঞান ইউনিটের ফল এখনো প্রকাশিত হয়নি।</li>
+<li>কুমিল্লা বিশ্ববিদ্যালয় ও বাংলাদেশ মেরিটাইম ইউনিভার্সিটির আবেদন শেষ <b>৩১ ডিসেম্বর</b> — সবচেয়ে কাছের ডেডলাইন।</li>
+<li>CUET-এর পূর্ণাঙ্গ বিজ্ঞপ্তি (আবেদনের তারিখ ও ফি) এখনো প্রকাশিত হয়নি; পরীক্ষা ২৩ জানুয়ারি চূড়ান্ত। IUT-এর বিজ্ঞপ্তিও বাকি।</li>
+<li>সাইটটি প্রতিদিন রাত ১২টায় (ঢাকার সময়) হালনাগাদ করা হয়। শেষ যাচাই: ২৪ ডিসেম্বর ২০২৬।</li>
+</ul>
+</section>
+
+<div class="toolbar" role="search">
+<div class="searchrow">
+<input type="search" id="q" placeholder="খুঁজুন — বিশ্ববিদ্যালয়, ইউনিট বা বিষয় (যেমন: BUET, আইন, CSE)" aria-label="খুঁজুন">
+<select id="sort" aria-label="সাজানোর ধরন">
+<option value="deadline">আবেদনের শেষ তারিখ অনুযায়ী</option>
+<option value="exam">পরীক্ষার তারিখ অনুযায়ী</option>
+<option value="fee">ফি কম থেকে বেশি</option>
+<option value="name">নাম অনুযায়ী</option>
+</select>
+</div>
+<div class="chips" id="groupChips" role="group" aria-label="গ্রুপ ফিল্টার"></div>
+<div class="chips" id="catChips" role="group" aria-label="ধরন ফিল্টার"></div>
+<div class="chips" id="statusChips" role="group" aria-label="অবস্থা ফিল্টার"></div>
+</div>
+
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>কিছু পাওয়া যায়নি। ফিল্টার বদলে আবার চেষ্টা করুন।</p>
+
+<section class="block" aria-labelledby="eligH">
+<h2 id="eligH">যোগ্যতা যাচাই (GPA দিয়ে)</h2>
+<p class="note" style="margin-top:0">SSC ও HSC-এর GPA (চতুর্থ বিষয়সহ) আর গ্রুপ দিন — কোন কোন ইউনিটে আবেদন করা যাবে তা কার্ডে নীল ব্যাজে দেখাবে। বিষয়ভিত্তিক শর্ত (যেমন মেডিকেলে জীববিজ্ঞান, ইঞ্জিনিয়ারিংয়ে উচ্চতর গণিত) আলাদা করে মিলিয়ে নিতে হবে।</p>
+<form class="eligform" id="eligForm">
+<label>SSC GPA<input type="number" id="ssc" step="0.01" min="0" max="5" placeholder="যেমন 4.50" required></label>
+<label>HSC GPA<input type="number" id="hsc" step="0.01" min="0" max="5" placeholder="যেমন 4.25" required></label>
+<label>গ্রুপ<select id="grp"><option value="sci">বিজ্ঞান</option><option value="art">মানবিক</option><option value="com">ব্যবসায় শিক্ষা</option></select></label>
+<button class="btn" type="submit">যাচাই করুন</button>
+<button class="btn" type="button" id="eligClear" style="background:var(--chip);color:var(--ink)">মুছুন</button>
+</form>
+<p id="eligOut" style="font-weight:600"></p>
+</section>
+
+<section class="block" aria-labelledby="calH">
+<h2 id="calH">পরীক্ষার ক্যালেন্ডার</h2>
+<p class="note" style="margin-top:0">সবুজ দিনে পরীক্ষা আছে — দিনে চাপ দিলে ওই দিনের পরীক্ষাগুলোই দেখাবে। লাল ঘেরা দিনটি আজ।</p>
+<div class="calmonths" id="cal"></div>
+</section>
+
+<section class="block" aria-labelledby="gstH">
+<h2 id="gstH">GST গুচ্ছের ২৩টি বিশ্ববিদ্যালয়</h2>
+<p class="note">একটি পরীক্ষা দিয়েই এই ২৩টি বিশ্ববিদ্যালয়ে ভর্তির সুযোগ। ফল প্রকাশের পর আলাদা করে বিশ্ববিদ্যালয় ও বিষয়ের পছন্দক্রম দিতে হয় — ওই ধাপটি ভুলে গেলে আসন হারাবেন।</p>
+<ol class="members" id="gstList"></ol>
+<h2 style="margin-top:18px">কৃষি গুচ্ছের ৯টি বিশ্ববিদ্যালয় (মোট ৩,৭৯৫ আসন)</h2>
+<ol class="members" id="agriList"></ol>
+</section>
+
+<footer>
+<p><b>খেয়াল রাখুন:</b> তারিখ ও ফি বিশ্ববিদ্যালয়ের অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী দেওয়া হয়েছে, তবে বিজ্ঞপ্তি বদলাতে পারে। টাকা পাঠানোর আগে প্রতিটি কার্ডের অফিসিয়াল আবেদন লিংকে গিয়ে তারিখ ও ফি মিলিয়ে নিন। যেখানে “যাচাই চলছে” লেখা, সেখানে তথ্য এখনো নিশ্চিত হয়নি — অনুমান করে কিছু বসানো হয়নি। সার্ভিস চার্জের কারণে পরিশোধের সময় ফি কিছুটা বেশি হতে পারে।</p>
+<p>আপনার “আবেদন করেছি” টিক ও ফি হিসাবের তালিকা শুধু আপনার নিজের ব্রাউজারেই থাকে।</p>
+</footer>
+</div>
+
+<div class="calcbar" id="calcbar" role="status">
+<div class="inner">
+<span class="total" id="calcTotal"></span>
+<span id="calcList" class="note"></span>
+<span class="clash" id="clashOut"></span>
+<button type="button" id="calcClear">তালিকা মুছুন</button>
+</div>
+</div>
+<script>
+"use strict";
+/* Data verified 24 Dec 2026 against official portals/circulars and press reports of them.
+   ver=1 means still being verified (circular pending or conflicting reports). */
+function R(u,unit,g,cat,start,end,fee,exam,time,seats,subj,admit,result,mt,me,link,note,ver){
+ return {u:u,unit:unit,g:g,cat:cat,start:start,end:end,fee:fee,exam:exam,time:time,seats:seats,
+ subj:subj,admit:admit,result:result,mt:mt,me:me,link:link,note:note||"",ver:!!ver};}
+var S=["sci"],A=["art"],C=["com"],ALL=["sci","art","com"],SA=["sci","art"],SC=["sci","com"],AC=["art","com"];
+var DU="https://admission.eis.du.ac.bd/",RU="https://admission.ru.ac.bd/",JU="https://admission.juniv.edu/",
+JNU="https://admission.jnu.ac.bd/",CU="https://admission.cu.ac.bd/",KU="https://admission.ku.ac.bd/",
+SUST="https://admission.sust.edu.bd/",COU="https://cou.ac.bd/",BUP="https://admission.bup.edu.bd/",
+BUET="https://www.buet.ac.bd/",KUET="https://admission.kuet.ac.bd/",RUET="https://admission.ruet.ac.bd/",
+CUET="https://www.cuet.ac.bd/",BUTEX="https://www.butex.edu.bd/",MIST="https://admission.mist.ac.bd/",
+GST="https://gstadmission.ac.bd/",AGRI="https://acas.edu.bd/",MED="https://dgme.teletalk.com.bd/",
+HSTU="https://hstu.ac.bd/admission",BMU="https://bmu.edu.bd/",AFMC="https://afmc.edu.bd/",IUT="https://www.iut-dhaka.edu/";
+var DATA=[
+/* Medical */
+R("মেডিকেল (MBBS/BDS) — জাতীয় পরীক্ষা","MBBS ও BDS একসাথে",S,"medical","2026-11-25","2026-12-03",1000,"2026-12-18","সকাল ১০টা–১১:১৫","সরকারি MBBS ৫,২৭০ + BDS ৫৪৫","সরকারি ও বেসরকারি মেডিকেল/ডেন্টাল কলেজ","১৪–১৭ ডিসেম্বর ডাউনলোড ছিল","ফল ২০ ডিসেম্বর প্রকাশিত; সরকারি কলেজে ভর্তি ৩–১০ জানুয়ারি",8.50,0,MED,"HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন থাকতে হবে; জীববিজ্ঞানে কমপক্ষে ৩.৫০। ফি শুধু টেলিটক প্রিপেইড থেকে। পুনর্নিরীক্ষণের আবেদন ২১–২৬ ডিসেম্বর (ফি ১,০০০ টাকা)।"),
+R("আর্মড ফোর্সেস মেডিকেল কলেজ (AFMC) ও আর্মি/নেভাল মেডিকেল","MBBS",S,"medical",null,"2027-01-04",1000,"2027-01-15","সকাল ১০টা–১১:১৫",null,"AFMC, ৫টি আর্মি মেডিকেল কলেজ, নেভাল মেডিকেল কলেজ চট্টগ্রাম",null,null,8.50,0,AFMC,"শারীরিক যোগ্যতা (উচ্চতা/ওজন) ও ISSB-সহ আলাদা প্রক্রিয়া আছে; বিজ্ঞপ্তিতে মিলিয়ে নিন।",1),
+/* DU */
+R("ঢাকা বিশ্ববিদ্যালয়","বিজ্ঞান ইউনিট",S,"general","2026-11-11","2026-11-28",1200,"2026-12-12","সকাল ১১টা–১২:৩০","মোট ৬,১২৫ (সব ইউনিট)","বিজ্ঞান অনুষদের সব বিষয়","২ ডিসেম্বর থেকে ছিল","ফল এখনো প্রকাশিত হয়নি (২৪ ডিসে পর্যন্ত)",8.00,3.50,DU,"৬০ MCQ + ৪০ লিখিত; GPA থেকে ২০ নম্বর।"),
+R("ঢাকা বিশ্ববিদ্যালয়","কলা, আইন ও সামাজিক বিজ্ঞান ইউনিট",ALL,"general","2026-11-11","2026-11-28",1200,"2026-12-19","সকাল ১১টা–১২:৩০",null,"আইন, অর্থনীতি, রাষ্ট্রবিজ্ঞান, ইংরেজি, বাংলা ইত্যাদি","৭ ডিসেম্বর থেকে ছিল",null,7.50,3.50,DU,"বিজ্ঞান গ্রুপের জন্য মোট GPA ৮.০০ লাগে।"),
+R("ঢাকা বিশ্ববিদ্যালয়","ব্যবসায় শিক্ষা ইউনিট",ALL,"general","2026-11-11","2026-11-28",1200,"2026-12-26","সকাল ১১টা–১২:৩০",null,"হিসাববিজ্ঞান, ফাইন্যান্স, মার্কেটিং, ম্যানেজমেন্ট ইত্যাদি","৭ ডিসেম্বর থেকে, পরীক্ষার দিন সকাল ১০টা পর্যন্ত",null,7.50,3.50,DU,""),
+R("ঢাকা বিশ্ববিদ্যালয়","চারুকলা ইউনিট",ALL,"general","2026-11-11","2026-11-28",1400,"2026-12-22","সকাল ১১টা–১২:৩০",null,"চারুকলার সব বিভাগ (সাধারণ জ্ঞান + অঙ্কন)","৭ ডিসেম্বর থেকে ছিল",null,6.50,0,DU,"শুধু ঢাকায় পরীক্ষা।"),
+R("ঢাকা বিশ্ববিদ্যালয়","IBA ইউনিট (BBA)",ALL,"general","2026-11-11","2026-11-28",1500,"2026-12-05","সকাল ১০টা–১২টা","প্রায় ১২০","BBA","২ ডিসেম্বর থেকে ছিল","লিখিত পরীক্ষার ফল প্রকাশিত",null,0,DU,"যোগ্যতা IBA-র আলাদা বিজ্ঞপ্তিতে।"),
+/* RU */
+R("রাজশাহী বিশ্ববিদ্যালয়","A ইউনিট (কলা, আইন, সামাজিক বিজ্ঞান, চারুকলা)",ALL,"general","2026-11-15","2026-11-30",1320,"2027-02-20","সকাল ১১টা–১২টা ও দুপুর ২টা–৩টা (শিফট)","১,৮৭৬","কলা, আইন, সামাজিক বিজ্ঞান, চারুকলা, শিক্ষা ও গবেষণা ইনস্টিটিউট",null,null,6.50,3.00,RU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০। ফি সার্ভিস চার্জসহ।"),
+R("রাজশাহী বিশ্ববিদ্যালয়","B ইউনিট (ব্যবসায় শিক্ষা ও IBA)",ALL,"general","2026-11-15","2026-11-30",1100,"2027-02-12","সকাল ১১টা–১২টা ও বিকেল ৩টা–৪টা (শিফট)",544,"ব্যবসায় শিক্ষা অনুষদ ও IBA",null,null,6.50,3.00,RU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০।"),
+R("রাজশাহী বিশ্ববিদ্যালয়","C ইউনিট (বিজ্ঞান, কৃষি, প্রকৌশল, জীববিজ্ঞান)",S,"general","2026-11-15","2026-11-30",1320,"2027-02-13","সকাল ১১টা–১২টা ও দুপুর ২টা–৩টা (শিফট)","১,৫৩৬","বিজ্ঞান, কৃষি, প্রকৌশল, জীববিজ্ঞান, ভূ-বিজ্ঞান, ফিশারিজ ও ভেটেরিনারি",null,null,7.50,3.50,RU,"৮টি আঞ্চলিক কেন্দ্রে পরীক্ষা।"),
+/* JU */
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","A ইউনিট (গাণিতিক ও পদার্থবিজ্ঞান, IIT)",S,"general","2026-11-22","2026-12-15",800,"2027-01-12","মেয়ে ১২ জানু, ছেলে ১৩ জানু (শিফট প্রবেশপত্রে)",424,"গণিত, পদার্থ, রসায়ন, পরিসংখ্যান, কম্পিউটার সায়েন্স, IIT ইত্যাদি","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",7.50,3.50,JU,"ফির সঙ্গে ১.২% সার্ভিস চার্জ।"),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","B ইউনিট (সামাজিক বিজ্ঞান ও আইন)",ALL,"general","2026-11-22","2026-12-15",800,"2027-01-14",null,396,"অর্থনীতি, রাষ্ট্রবিজ্ঞান, আইন, নৃবিজ্ঞান, লোক প্রশাসন ইত্যাদি","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",6.50,3.00,JU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০।"),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","C ইউনিট (কলা ও মানবিক)",ALL,"general","2026-11-22","2026-12-15",800,"2027-01-17","১৭–১৮ জানুয়ারি (শিফট প্রবেশপত্রে)",402,"বাংলা, ইংরেজি, ইতিহাস, দর্শন, তুলনামূলক সাহিত্য ইত্যাদি","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",6.50,3.00,JU,"বিজ্ঞান/ব্যবসায় গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০।"),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","C1 ইউনিট (নাটক ও চারুকলা)",ALL,"general","2026-11-22","2026-12-15",600,"2027-01-13","ব্যবহারিক ১৯–২১ জানুয়ারি",64,"নাটক ও নাট্যতত্ত্ব, চারুকলা","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",6.50,3.00,JU,""),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","D ইউনিট (জীববিজ্ঞান)",S,"general","2026-11-22","2026-12-15",800,"2027-01-10","মেয়ে ১০ জানু, ছেলে ১১ জানু (শিফট প্রবেশপত্রে)",316,"উদ্ভিদবিজ্ঞান, প্রাণিবিজ্ঞান, ফার্মেসি, মাইক্রোবায়োলজি, বায়োকেমিস্ট্রি ইত্যাদি","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",8.00,3.50,JU,""),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","E ইউনিট (ব্যবসায় শিক্ষা)",ALL,"general","2026-11-22","2026-12-15",700,"2027-01-11",null,176,"হিসাববিজ্ঞান, ফাইন্যান্স, মার্কেটিং, ম্যানেজমেন্ট","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",6.50,3.00,JU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০।"),
+R("জাহাঙ্গীরনগর বিশ্ববিদ্যালয়","IBA-JU ইউনিট (BBA)",ALL,"general","2026-11-22","2026-12-15",600,"2027-01-12",null,70,"BBA","২৫ ডিসেম্বর থেকে","পরীক্ষার ৭ দিনের মধ্যে",6.50,3.00,JU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.৫০ ও প্রতি পরীক্ষায় ৩.৫০।"),
+/* JnU */
+R("জগন্নাথ বিশ্ববিদ্যালয়","A ইউনিট (বিজ্ঞান, জীব ও ভূ-বিজ্ঞান)",S,"general","2026-11-25","2026-12-10",1200,"2027-01-01","সকাল ১০টা–১১টা",888,"বিজ্ঞান ও জীব-ভূবিজ্ঞান অনুষদের ১৩ বিভাগ","১৮–২৫ ডিসেম্বর ডাউনলোড ছিল; আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে থেকে",null,7.00,3.00,JNU,"শুধু HSC ২০২৬ (সেকেন্ড টাইম নেই)।"),
+R("জগন্নাথ বিশ্ববিদ্যালয়","B ইউনিট (কলা ও আইন)",ALL,"general","2026-11-25","2026-12-10",1200,"2027-01-15",null,825,"কলা ও আইন অনুষদের ১২ বিভাগ","১৮–২৫ ডিসেম্বর ডাউনলোড ছিল",null,6.00,2.75,JNU,"শুধু HSC ২০২৬।"),
+R("জগন্নাথ বিশ্ববিদ্যালয়","C ইউনিট (ব্যবসায় শিক্ষা)",ALL,"general","2026-11-25","2026-12-10",1200,"2027-01-22",null,546,"ব্যবসায় শিক্ষা অনুষদের ৪ বিভাগ","১৮–২৫ ডিসেম্বর ডাউনলোড ছিল",null,6.50,3.00,JNU,"শুধু HSC ২০২৬।"),
+R("জগন্নাথ বিশ্ববিদ্যালয়","D ইউনিট (সামাজিক বিজ্ঞান)",ALL,"general","2026-11-25","2026-12-10",1200,"2027-01-23",null,635,"সামাজিক বিজ্ঞান অনুষদের ৯ বিভাগ","১৮–২৫ ডিসেম্বর ডাউনলোড ছিল",null,6.00,2.75,JNU,"শুধু HSC ২০২৬।"),
+R("জগন্নাথ বিশ্ববিদ্যালয়","E ইউনিট (চারুকলা)",ALL,"general","2026-11-25","2026-12-10",1500,"2027-01-08",null,63,"চারুকলা অনুষদের ৩ বিভাগ","১৮–২৫ ডিসেম্বর ডাউনলোড ছিল",null,5.50,2.50,JNU,"শুধু HSC ২০২৬।"),
+/* CU */
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","A ইউনিট (বিজ্ঞান, জীববিজ্ঞান, প্রকৌশল, সামুদ্রিক বিজ্ঞান)",S,"general","2026-12-10","2027-01-10",1000,"2027-01-30","সকাল ১০:৩০",null,"CSE, EEE, ফার্মেসি, পদার্থ, রসায়ন, গণিত, সামুদ্রিক বিজ্ঞান, ফিশারিজ ইত্যাদি","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,7.50,3.00,CU,"ফি পরিশোধের শেষ তারিখ ১২ জানুয়ারি। কেন্দ্র: চট্টগ্রাম, ঢাকা, রাজশাহী। SSC-তে কমপক্ষে ৪.০০।"),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","B ইউনিট (কলা ও মানববিদ্যা)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-02-05","সকাল ১০:৩০",null,"বাংলা, ইংরেজি, ইতিহাস, দর্শন ইত্যাদি ৯ বিষয়","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,6.50,2.50,CU,"বিজ্ঞান/ব্যবসায় গ্রুপের জন্য মোট ৭.০০। ফি ১২ জানুয়ারি পর্যন্ত।"),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","B1 উপ-ইউনিট (নাট্যকলা, চারুকলা, সংগীত)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-02-03","সকাল ১০:৩০",null,"নাট্যকলা, চারুকলা, সংগীত","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,6.50,2.50,CU,"বিজ্ঞান/ব্যবসায় গ্রুপের জন্য মোট ৭.০০।"),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","B2 উপ-ইউনিট (আরবি, ইসলামিক স্টাডিজ, পালি)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-02-04","সকাল ১০:৩০",null,"আরবি, ইসলামিক স্টাডিজ, পালি","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,6.50,2.50,CU,"বিজ্ঞান/ব্যবসায় গ্রুপের জন্য মোট ৭.০০।"),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","C ইউনিট (ব্যবসায় প্রশাসন)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-01-29","সকাল ১০:৩০",null,"ফাইন্যান্স, হিসাববিজ্ঞান, মার্কেটিং, ম্যানেজমেন্ট, ব্যাংকিং ইত্যাদি","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,6.50,3.00,CU,"বিজ্ঞান গ্রুপের জন্য মোট ৭.০০। ফি ১২ জানুয়ারি পর্যন্ত।"),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","D ইউনিট (সামাজিক বিজ্ঞান, আইন, শিক্ষা)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-02-06","সকাল ১০:৩০",null,"আইন, অর্থনীতি, আন্তর্জাতিক সম্পর্ক, লোক প্রশাসন, সমাজবিজ্ঞান ইত্যাদি","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,7.00,3.00,CU,""),
+R("চট্টগ্রাম বিশ্ববিদ্যালয়","D1 উপ-ইউনিট (শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান)",ALL,"general","2026-12-10","2027-01-10",1000,"2027-02-08","সকাল ১০:৩০",null,"শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান","আসনবিন্যাস পরীক্ষার ৪৮ ঘণ্টা আগে",null,5.50,2.00,CU,""),
+/* KU */
+R("খুলনা বিশ্ববিদ্যালয়","A ইউনিট (বিজ্ঞান, প্রকৌশল ও প্রযুক্তি)",S,"general","2026-12-10","2027-01-10",1300,"2027-02-04",null,327,"স্থাপত্য, CSE, ECE, রসায়ন, গণিত, পদার্থ ইত্যাদি ৮ ডিসিপ্লিন",null,null,8.00,0,KU,"HSC-তে পদার্থ, রসায়ন ও গণিত থাকতে হবে। স্থাপত্যের অঙ্কন পরীক্ষায় অতিরিক্ত ২০০ টাকা। কেন্দ্র: খুলনা, ঢাকা, রাজশাহী।"),
+R("খুলনা বিশ্ববিদ্যালয়","B ইউনিট (জীববিজ্ঞান)",S,"general","2026-12-10","2027-01-10",1300,"2027-02-04",null,280,"ফার্মেসি, বায়োটেকনোলজি, অ্যাগ্রোটেকনোলজি, ফিশারিজ ইত্যাদি ৭ ডিসিপ্লিন",null,null,8.00,0,KU,"HSC-তে পদার্থ, রসায়ন, গণিত ও জীববিজ্ঞান থাকতে হবে।"),
+R("খুলনা বিশ্ববিদ্যালয়","C ইউনিট (কলা, সামাজিক বিজ্ঞান, আইন, শিক্ষা, চারুকলা)",ALL,"general","2026-12-10","2027-01-10",1300,"2027-02-05",null,415,"বাংলা, ইংরেজি, আইন, অর্থনীতি, সমাজবিজ্ঞান, চারুকলা ইত্যাদি ১২ ডিসিপ্লিন",null,null,7.00,0,KU,"চারুকলার অঙ্কন পরীক্ষায় অতিরিক্ত ২০০ টাকা।"),
+R("খুলনা বিশ্ববিদ্যালয়","D ইউনিট (ব্যবসায় প্রশাসন)",ALL,"general","2026-12-10","2027-01-10",1200,"2027-02-05",null,87,"ব্যবসায় প্রশাসন, মানবসম্পদ ব্যবস্থাপনা",null,null,6.50,3.25,KU,""),
+/* SUST */
+R("শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)","A ইউনিট গ্রুপ-১ (বিজ্ঞান)",S,"general","2026-12-20","2027-01-02",1250,"2027-01-17","দুপুর ২:৩০–৪টা","মোট প্রায় ১,৬৮৬ (সব ইউনিট)","পদার্থ, রসায়ন, গণিত, পরিসংখ্যান, ভূগোল ও পরিবেশ, সমুদ্রবিজ্ঞান","আসনবিন্যাস ও প্রবেশপত্র পরীক্ষার ৭২ ঘণ্টা আগে থেকে",null,6.00,3.00,SUST,"ঢাকা কেন্দ্রে অতিরিক্ত ৩০০ টাকা। কেন্দ্র: সিলেট ও ঢাকা (সীমিত আসন)।"),
+R("শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)","A ইউনিট গ্রুপ-২ (প্রকৌশল ও স্থাপত্য)",S,"general","2026-12-20","2027-01-02",1400,"2027-01-17","দুপুর ২:৩০–৪টা; স্থাপত্যের অঙ্কন অতিরিক্ত ১ ঘণ্টা",null,"CSE, EEE, সিভিল, মেকানিক্যাল, সফটওয়্যার, স্থাপত্য, জেনেটিক ইঞ্জিনিয়ারিং ইত্যাদি (গ্রুপ-১-এর বিষয়ও অন্তর্ভুক্ত)","আসনবিন্যাস ও প্রবেশপত্র পরীক্ষার ৭২ ঘণ্টা আগে থেকে",null,6.00,3.00,SUST,"ঢাকা কেন্দ্রে অতিরিক্ত ৩০০ টাকা।"),
+R("শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)","B ইউনিট (সব গ্রুপ)",ALL,"general","2026-12-20","2027-01-02",1250,"2027-01-18","দুপুর ২:৩০–৪টা",null,"ইংরেজি, বাংলা, অর্থনীতি, সমাজবিজ্ঞান, লোক প্রশাসন, ব্যবসায় প্রশাসন ইত্যাদি","আসনবিন্যাস ও প্রবেশপত্র পরীক্ষার ৭২ ঘণ্টা আগে থেকে",null,6.00,3.00,SUST,"ঢাকা কেন্দ্রে অতিরিক্ত ৩০০ টাকা।"),
+/* Comilla */
+R("কুমিল্লা বিশ্ববিদ্যালয়","A ইউনিট (বিজ্ঞান ও প্রকৌশল)",S,"general","2026-12-10","2026-12-31",1000,"2027-02-05","সকাল ১১টা–১২টা",360,"গণিত, পদার্থ, রসায়ন, পরিসংখ্যান, CSE, ICT ইত্যাদি",null,null,6.50,3.00,COU,"কেন্দ্র: কুমিল্লা, চট্টগ্রাম, রাজশাহী। কেন্দ্রভেদে ফি বেশি হতে পারে — পেমেন্ট পেজে মিলিয়ে নিন।"),
+R("কুমিল্লা বিশ্ববিদ্যালয়","B ইউনিট (কলা, মানবিক ও সামাজিক বিজ্ঞান)",ALL,"general","2026-12-10","2026-12-31",1000,"2027-02-06","বিকেল ৩:৩০–৪:৩০",470,"ইংরেজি, বাংলা, অর্থনীতি, লোক প্রশাসন, নৃবিজ্ঞান ইত্যাদি",null,null,5.50,2.75,COU,"বিজ্ঞান গ্রুপের জন্য মোট ৬.০০। ইংরেজি বিভাগে HSC ইংরেজিতে কমপক্ষে ৩.৫০।"),
+R("কুমিল্লা বিশ্ববিদ্যালয়","C ইউনিট (ব্যবসায় শিক্ষা)",ALL,"general","2026-12-10","2026-12-31",1000,"2027-02-07","বিকেল ৩:৩০–৪:৩০",240,"ব্যবস্থাপনা, হিসাববিজ্ঞান, ফাইন্যান্স ও ব্যাংকিং, মার্কেটিং",null,null,5.50,2.75,COU,"বিজ্ঞান গ্রুপের জন্য মোট ৬.০০।"),
+/* HSTU */
+R("হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)","A ইউনিট (কৃষি, ফিশারিজ, ভেটেরিনারি)",S,"general","2026-12-23","2027-01-15",1000,null,"২–৫ ফেব্রুয়ারির মধ্যে; ইউনিটভিত্তিক সূচি পরে জানানো হবে",620,"কৃষি ৪২০, ফিশারিজ ১০০, ভেটেরিনারি ও প্রাণিবিজ্ঞান ১০০",null,null,null,0,HSTU,"পরীক্ষা শুধু দিনাজপুর ক্যাম্পাসে। ইউনিটভিত্তিক GPA শর্ত বিজ্ঞপ্তিতে দেখুন।",1),
+R("হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)","B ইউনিট (CSE, প্রকৌশল ও স্থাপত্য)",S,"general","2026-12-23","2027-01-15",1000,null,"২–৫ ফেব্রুয়ারির মধ্যে; সূচি পরে",575,"CSE, ECE, EEE, সফটওয়্যার, ফুড, কৃষি প্রকৌশল, সিভিল, মেকানিক্যাল, স্থাপত্য",null,null,null,0,HSTU,"স্থাপত্যের জন্য অতিরিক্ত ২০০ টাকা (মোট ১,২০০)। পরীক্ষা দিনাজপুরে।",1),
+R("হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)","C ইউনিট (ব্যবসায় শিক্ষা)",ALL,"general","2026-12-23","2027-01-15",1000,null,"২–৫ ফেব্রুয়ারির মধ্যে; সূচি পরে",360,"হিসাববিজ্ঞান, ফাইন্যান্স, ব্যবস্থাপনা, মার্কেটিং",null,null,null,0,HSTU,"পরীক্ষা দিনাজপুরে।",1),
+R("হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)","D ইউনিট (সামাজিক বিজ্ঞান ও মানবিক)",ALL,"general","2026-12-23","2027-01-15",1000,null,"২–৫ ফেব্রুয়ারির মধ্যে; সূচি পরে",320,"ইংরেজি, অর্থনীতি, সমাজবিজ্ঞান, উন্নয়ন অধ্যয়ন",null,null,null,0,HSTU,"পরীক্ষা দিনাজপুরে।",1),
+R("হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)","E ইউনিট (বিজ্ঞান)",S,"general","2026-12-23","2027-01-15",1000,null,"২–৫ ফেব্রুয়ারির মধ্যে; সূচি পরে",350,"রসায়ন, পদার্থ, গণিত, পরিসংখ্যান",null,null,null,0,HSTU,"পরীক্ষা দিনাজপুরে।",1),
+/* BUP */
+R("বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)","FASS (কলা ও সামাজিক বিজ্ঞান)",ALL,"general","2026-12-01","2027-01-05",1200,"2027-01-16","সকাল ১০:৩০–১১:৩০",null,"উন্নয়ন অধ্যয়ন, দুর্যোগ ব্যবস্থাপনা, অর্থনীতি, ইংরেজি, লোক প্রশাসন, সমাজবিজ্ঞান, ইসলামিক স্টাডিজ","যোগ্য তালিকা ১০ জানুয়ারি; প্রবেশপত্র ১১ জানুয়ারি থেকে",null,7.50,0,BUP,"মানবিক ৭.৫০, বিজ্ঞান/ব্যবসায় ৮.০০ মোট GPA। পরীক্ষা শুধু ঢাকায়। ভুল উত্তরে ০.৫০ কাটা।"),
+R("বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)","FBS (ব্যবসায় শিক্ষা / BBA)",ALL,"general","2026-12-01","2027-01-05",1200,"2027-01-23","সকাল ১০:৩০–১১:৩০",null,"BBA জেনারেল, ফাইন্যান্স, মার্কেটিং, হিসাববিজ্ঞান, ব্যবস্থাপনা","যোগ্য তালিকা ১০ জানুয়ারি; প্রবেশপত্র ১১ জানুয়ারি থেকে",null,7.50,0,BUP,"মানবিক ৭.৫০, ব্যবসায় ৮.০০, বিজ্ঞান ৮.৫০ মোট GPA।"),
+R("বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)","FSSS (নিরাপত্তা ও কৌশলগত অধ্যয়ন)",ALL,"general","2026-12-01","2027-01-05",1200,"2027-01-22","বিকেল ৩:৩০–৪:৩০",null,"আন্তর্জাতিক সম্পর্ক, আইন (LLB), গণযোগাযোগ ও সাংবাদিকতা, শান্তি ও সংঘাত অধ্যয়ন","যোগ্য তালিকা ১০ জানুয়ারি; প্রবেশপত্র ১১ জানুয়ারি থেকে",null,8.00,0,BUP,"বিজ্ঞান গ্রুপের জন্য মোট ৮.৫০।"),
+R("বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)","FST + FET + FMS (বিজ্ঞান, প্রকৌশল, ফার্মেসি)",S,"general","2026-12-01","2027-01-05",1200,"2027-01-22","সকাল ১০:৩০–১১:৩০",null,"পরিবেশ বিজ্ঞান; ICE, CSE, ডেটা সায়েন্স, সাইবার নিরাপত্তা; B.Pharm","যোগ্য তালিকা ১০ জানুয়ারি; প্রবেশপত্র ১১ জানুয়ারি থেকে",null,9.00,0,BUP,"এক ফিতেই তিন অনুষদ। HSC-তে পদার্থ, রসায়ন ও জীববিজ্ঞান/গণিতে কমপক্ষে A এবং ইংরেজিতে A−।"),
+/* BMU */
+R("বাংলাদেশ মেরিটাইম ইউনিভার্সিটি (BMU)","সব প্রোগ্রাম",ALL,"general",null,"2026-12-31",null,"2027-01-29","২৯–৩০ জানুয়ারি (প্রোগ্রামভেদে)",null,"সমুদ্রবিজ্ঞান, নেভাল আর্কিটেকচার ও অফশোর ইঞ্জিনিয়ারিং, পোর্ট ম্যানেজমেন্ট ও লজিস্টিকস (BBA), মেরিটাইম আইন (LLB), ফিশারিজ",null,null,null,0,BMU,"ফি ও আসন সংখ্যা যাচাই চলছে — অফিসিয়াল বিজ্ঞপ্তিতে মিলিয়ে নিন।",1),
+/* Engineering */
+R("BUET","গ্রুপ A (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা)",S,"engineering","2026-12-01","2027-01-07",1500,"2027-02-01","সকাল ৯টা–১২টা (মডিউল A)","মোট ১,৩০৫ + সংরক্ষিত ৪","সিভিল, CSE, EEE, মেকানিক্যাল, কেমিক্যালসহ সব প্রকৌশল বিভাগ ও URP","যোগ্য তালিকা প্রায় ১৬ জানুয়ারি (সম্ভাব্য)",null,null,4.00,BUET,"HSC-তে মোট GPA ৫.০০ এবং উচ্চতর গণিত, পদার্থ, রসায়নে প্রতিটিতে ৫.০০ লাগবে। ফি পরিশোধ ৮ জানুয়ারি বিকেল ৩টা পর্যন্ত। HSC নম্বরের ভিত্তিতে বাছাই করে লিখিত পরীক্ষায় ডাকা হয়।"),
+R("BUET","গ্রুপ B (প্রকৌশল, URP ও স্থাপত্য)",S,"engineering","2026-12-01","2027-01-07",2000,"2027-02-01","মডিউল A সকাল ৯টা–১২টা; মডিউল B (অঙ্কন) দুপুর ২:৩০–৪টা",null,"গ্রুপ A-এর সব বিভাগ + স্থাপত্য","যোগ্য তালিকা প্রায় ১৬ জানুয়ারি (সম্ভাব্য)",null,null,4.00,BUET,"যোগ্যতা গ্রুপ A-এর মতোই।"),
+R("KUET","সব বিভাগ (১৭টি)",S,"engineering","2026-11-10","2026-12-10",1500,"2027-01-08","সকাল ৯:৩০–১২:৩০","১,১০৫","সিভিল, EEE, CSE, মেকানিক্যাল, স্থাপত্য, বায়োমেডিক্যাল, AI ও সাইবার নিরাপত্তা, মেকাট্রনিক্স ইত্যাদি","যোগ্য প্রার্থীর তালিকা ২০ ডিসেম্বর প্রকাশিত","মেধাতালিকা ২১ জানুয়ারি",null,4.00,KUET,"ঢাকা/রাজশাহী কেন্দ্রে ফি ১,৮০০ টাকা। HSC-তে গণিত, পদার্থ, রসায়ন, ইংরেজিতে প্রতিটিতে কমপক্ষে ৪.০০। শুধু HSC ২০২৬।"),
+R("RUET","কা গ্রুপ (প্রকৌশল)",S,"engineering","2026-12-12","2027-01-07",1500,"2027-01-28",null,"১,২৩৫","সব প্রকৌশল বিভাগ","আসনবিন্যাস ১৭ জানুয়ারি; প্রবেশপত্র ২০ জানুয়ারি থেকে","ফল ৮ ফেব্রুয়ারি (সম্ভাব্য)",null,4.00,RUET,"HSC-তে গণিত, পদার্থ, রসায়নের গ্রেড পয়েন্ট যোগফল কমপক্ষে ১৩.০০, প্রতিটিতে ৪.০০। ফি পরিশোধ ১০ জানুয়ারি পর্যন্ত। কেন্দ্র: RUET ও BUET (ঢাকা)। সর্বোচ্চ ১৮,০০০ জন পরীক্ষায় বসতে পারবে।"),
+R("RUET","খা গ্রুপ (প্রকৌশল ও স্থাপত্য)",S,"engineering","2026-12-12","2027-01-07",1700,"2027-01-28",null,null,"প্রকৌশল বিভাগ + স্থাপত্য","আসনবিন্যাস ১৭ জানুয়ারি; প্রবেশপত্র ২০ জানুয়ারি থেকে","ফল ৮ ফেব্রুয়ারি (সম্ভাব্য)",null,4.00,RUET,"যোগ্যতা কা গ্রুপের মতোই।"),
+R("CUET","সব বিভাগ",S,"engineering",null,null,null,"2027-01-23","MCQ; কেন্দ্র শুধু চট্টগ্রাম",931,"সব প্রকৌশল বিভাগ ও স্থাপত্য",null,null,null,0,CUET,"পরীক্ষার তারিখ চূড়ান্ত হলেও আবেদনের তারিখ, ফি ও যোগ্যতাসহ পূর্ণাঙ্গ বিজ্ঞপ্তি ২৪ ডিসেম্বর পর্যন্ত প্রকাশিত হয়নি।",1),
+R("BUTEX (বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়)","টেক্সটাইল প্রকৌশল (১১ বিভাগ)",S,"engineering","2026-12-10","2027-01-10",1500,"2027-01-29",null,630,"টেক্সটাইল ইঞ্জিনিয়ারিংয়ের ১১ বিভাগ","যোগ্য তালিকা প্রায় ১৫ জানুয়ারি; প্রবেশপত্র ১৭ জানুয়ারি থেকে",null,null,0,BUTEX,"প্রথমে ৩০০ টাকা, বাছাইয়ের পর প্রবেশপত্রের জন্য ১,২০০ টাকা। HSC-র পদার্থ-রসায়ন-গণিত নম্বরে সর্বোচ্চ ১৪,০০০ জন বাছাই। পরীক্ষা ঢাকায়।"),
+R("MIST","ইউনিট A (প্রকৌশল ও URP)",S,"engineering","2026-12-21","2027-01-14",1300,"2027-02-06","সকাল ৯টা–১২টা",null,"সিভিল, CSE, EEE, মেকানিক্যাল, অ্যারোনটিক্যাল, নেভাল, বায়োমেডিক্যাল, নিউক্লিয়ার, IPE, পেট্রোলিয়াম, URP ইত্যাদি ১২ প্রোগ্রাম","যোগ্য তালিকা ১৮ জানুয়ারি",null,null,3.50,MIST,"SSC-তে কমপক্ষে ৪.০০ (চতুর্থ বিষয় ছাড়া); HSC-তে উচ্চতর গণিত, পদার্থ, রসায়নের যোগফল কমপক্ষে ১২.০০, প্রতিটিতে ৩.৫০।"),
+R("MIST","ইউনিট B (স্থাপত্য)",S,"engineering","2026-12-21","2027-01-14",1500,"2027-02-06","ইউনিট A-এর পরীক্ষাও দিতে হবে; অঙ্কন দুপুর ২টা–৪টা",null,"স্থাপত্য","যোগ্য তালিকা ১৮ জানুয়ারি",null,null,3.50,MIST,"ফি ইউনিট A+B মিলিয়ে ১,৫০০ টাকা। যোগ্যতা ইউনিট A-এর মতোই।"),
+R("MIST","ইউনিট C (বিজ্ঞান)",S,"engineering","2026-12-21","2027-01-14",1100,"2027-02-05","সকাল ১০টা–১১টা",null,"গণিত ও ডেটা সায়েন্স; রসায়ন ও ন্যানোসায়েন্স","যোগ্য তালিকা ১৮ জানুয়ারি",null,7.00,3.50,MIST,"SSC ও HSC দুটিতেই কমপক্ষে ৩.৫০।"),
+R("MIST","ইউনিট D (MIST–Deakin যুগ্ম ডিগ্রি)",S,"engineering","2026-12-21","2027-01-14",1300,"2027-02-06","সকাল ৯টা–১২টা",null,"MIST–Deakin University যুগ্ম ডিগ্রির ৪ প্রোগ্রাম","যোগ্য তালিকা ১৮ জানুয়ারি",null,null,3.50,MIST,"A+D একসাথে ১,৫০০ টাকা; A+B+D ১,৭০০ টাকা। যোগ্যতা ইউনিট A-এর মতোই।"),
+R("IUT (ইসলামিক ইউনিভার্সিটি অব টেকনোলজি)","প্রকৌশল প্রোগ্রামসমূহ",S,"engineering",null,null,null,null,null,null,"CSE, EEE, মেকানিক্যাল, সিভিল ইত্যাদি",null,null,null,0,IUT,"২০২৬–২৭ সেশনের বিজ্ঞপ্তি ২৪ ডিসেম্বর পর্যন্ত প্রকাশিত হয়নি।",1),
+/* Agri cluster */
+R("কৃষি গুচ্ছ (৯ বিশ্ববিদ্যালয়)","একটিই পরীক্ষা — সব কৃষি বিশ্ববিদ্যালয়",S,"cluster","2026-11-25","2026-12-15",1600,"2027-01-02","সকাল ১১টা–১২টা (১০০ MCQ)","৩,৭৯৫","কৃষি, ভেটেরিনারি, ফিশারিজ, কৃষি প্রকৌশল, খাদ্য বিজ্ঞান ইত্যাদি","২৭ ডিসেম্বর থেকে acas.edu.bd-তে প্রবেশপত্র ও আসনবিন্যাস","ফল ৭ জানুয়ারি প্রকাশের সূচি",8.00,4.00,AGRI,"HSC-তে জীববিজ্ঞান, রসায়ন, পদার্থ ও গণিত থাকতে হবে। ৭০,৪৭০ জন আবেদন করেছে।"),
+/* GST */
+R("GST গুচ্ছ (২৩ বিশ্ববিদ্যালয়)","A ইউনিট (বিজ্ঞান)",S,"cluster","2026-12-15","2027-01-15",1600,"2027-03-27","সকাল ১১টা–১২টা; স্থাপত্যের অঙ্কন বিকেল ৩টা–৪টা",null,"২৩টি বিশ্ববিদ্যালয়ের বিজ্ঞান ও প্রযুক্তি বিষয়সমূহ",null,null,6.50,3.00,GST,"স্থাপত্যের অঙ্কন পরীক্ষায় অতিরিক্ত ৬০০ টাকা (মোট ২,২০০)। পছন্দের কেন্দ্রে আসন আগে এলে আগে পাবেন ভিত্তিতে।"),
+R("GST গুচ্ছ (২৩ বিশ্ববিদ্যালয়)","B ইউনিট (মানবিক)",A,"cluster","2026-12-15","2027-01-15",1600,"2027-03-20","সকাল ১১টা–১২টা",null,"২৩টি বিশ্ববিদ্যালয়ের কলা ও সামাজিক বিজ্ঞান বিষয়সমূহ",null,null,6.00,2.75,GST,""),
+R("GST গুচ্ছ (২৩ বিশ্ববিদ্যালয়)","C ইউনিট (ব্যবসায় শিক্ষা)",C,"cluster","2026-12-15","2027-01-15",1600,"2027-03-19","সকাল ১১টা–১২টা",null,"২৩টি বিশ্ববিদ্যালয়ের ব্যবসায় শিক্ষা বিষয়সমূহ",null,null,6.00,2.75,GST,""),
+R("ইসলামী বিশ্ববিদ্যালয়, কুষ্টিয়া","D ইউনিট (ধর্মতত্ত্ব) — GST-র বাইরে আলাদা পরীক্ষা",ALL,"general",null,null,null,null,"সম্ভাব্য মার্চের শেষে",null,"আল-কুরআন, দাওয়াহ, হাদিস ইত্যাদি ধর্মতত্ত্ব অনুষদ",null,null,null,0,"https://iu.ac.bd/","GST গুচ্ছের A/B/C ছাড়াও ইসলামী বিশ্ববিদ্যালয়ের D ইউনিটে আলাদা পরীক্ষা হয়; ২০২৬–২৭-এর বিজ্ঞপ্তি যাচাই চলছে।",1),
+R("জাতীয় বিশ্ববিদ্যালয়","অনার্স ভর্তি (পরীক্ষা ছাড়া, ফলাফলের ভিত্তিতে)",ALL,"general",null,null,null,null,"ভর্তি পরীক্ষা নেই",null,"সারাদেশের অধিভুক্ত কলেজে অনার্স বিষয়সমূহ",null,null,null,0,"https://app11.nu.edu.bd/","SSC ও HSC-এর ফলাফলের ভিত্তিতে মেধাক্রমে ভর্তি। ২০২৬–২৭-এর বিজ্ঞপ্তি যাচাই চলছে।",1),
+R("ঢাকা কেন্দ্রীয় বিশ্ববিদ্যালয়","সাত কলেজের অনার্স ভর্তি",ALL,"general",null,null,null,null,null,null,"ঢাকা কলেজ, ইডেন, তিতুমীরসহ সাতটি বড় কলেজ",null,null,null,0,"https://dcu.ac.bd/","২০২৬–২৭-এর ভর্তি বিজ্ঞপ্তি যাচাই চলছে।",1)
+];
+var GST_MEMBERS=["ইসলামী বিশ্ববিদ্যালয়, কুষ্টিয়া","মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, টাঙ্গাইল","পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়, ময়মনসিংহ","যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","পাবনা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","বেগম রোকেয়া বিশ্ববিদ্যালয়, রংপুর","গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","বরিশাল বিশ্ববিদ্যালয়","রাঙামাটি বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","রবীন্দ্র বিশ্ববিদ্যালয়, সিরাজগঞ্জ","ফ্রন্টিয়ার টেকনোলজি বিশ্ববিদ্যালয়, গাজীপুর","নেত্রকোণা বিশ্ববিদ্যালয়","জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","কিশোরগঞ্জ বিশ্ববিদ্যালয়","সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়","নওগাঁ বিশ্ববিদ্যালয়","বগুড়া বিশ্ববিদ্যালয় (নতুন)","ঠাকুরগাঁও বিশ্ববিদ্যালয় (নতুন)","মেহেরপুর বিশ্ববিদ্যালয় (নতুন)"];
+var AGRI_MEMBERS=["বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, ময়মনসিংহ — ১,০৬৬ আসন","গাজীপুর কৃষি বিশ্ববিদ্যালয় — ৫১০ আসন","শেরেবাংলা কৃষি বিশ্ববিদ্যালয়, ঢাকা — ৭০৫ আসন","পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় — ৪৭৩ আসন","চট্টগ্রাম ভেটেরিনারি ও অ্যানিম্যাল সায়েন্সেস বিশ্ববিদ্যালয় — ২৭৫ আসন","সিলেট কৃষি বিশ্ববিদ্যালয় — ৪৩১ আসন","খুলনা কৃষি বিশ্ববিদ্যালয় — ১৫০ আসন","হবিগঞ্জ কৃষি বিশ্ববিদ্যালয় — ৯৯ আসন","কুড়িগ্রাম কৃষি বিশ্ববিদ্যালয় — ৮৬ আসন"];
+</script>
+<script>
+"use strict";
+var BN=["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+function taka(n){return "৳"+bn(n.toLocaleString("en-IN"));}
+var MONTHS=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+function parseD(s){if(!s)return null;var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtD(s){var d=parseD(s);if(!d)return "যাচাই চলছে";
+ return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" "+bn(d.getFullYear());}
+var today=new Date();today.setHours(0,0,0,0);
+function daysTo(s){var d=parseD(s);if(!d)return null;return Math.round((d-today)/86400000);}
+DATA.forEach(function(r,i){r.id=i;});
+function status(r){
+ var de=daysTo(r.end),ds=daysTo(r.start),dx=daysTo(r.exam);
+ if(dx!==null&&dx<0)return "done";
+ if(de!==null&&de>=0&&(ds===null||ds<=0))return "open";
+ if(ds!==null&&ds>0)return "upcoming";
+ if(de!==null&&de<0)return "closed";
+ return "verify";
+}
+var state={q:"",group:"all",cat:"all",status:"all",sort:"deadline",day:null,elig:null};
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]");}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var applied=new Set(load("admission-applied-v1"));
+var picked=new Set(load("admission-picked-v1"));
+var GROUPS=[["all","সব গ্রুপ"],["sci","বিজ্ঞান"],["art","মানবিক"],["com","ব্যবসায় শিক্ষা"]];
+var CATS=[["all","সব ধরন"],["general","সাধারণ বিশ্ববিদ্যালয়"],["engineering","ইঞ্জিনিয়ারিং"],["medical","মেডিকেল"],["cluster","গুচ্ছ (GST/কৃষি)"]];
+var STATS=[["all","সব অবস্থা"],["open","আবেদন চলছে"],["closed","আবেদন শেষ, পরীক্ষা বাকি"],["done","পরীক্ষা হয়ে গেছে"],["verify","যাচাই চলছে"]];
+function chips(el,items,key){
+ el.innerHTML="";
+ items.forEach(function(it){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=it[1];
+  b.setAttribute("aria-pressed",state[key]===it[0]?"true":"false");
+  b.onclick=function(){state[key]=it[0];state.day=null;render();};
+  el.appendChild(b);
+ });
+}
+function eligOf(r){
+ if(!state.elig)return null;
+ if(r.mt===null||r.mt===undefined)return "unknown";
+ if(r.g.indexOf(state.elig.grp)<0)return "no";
+ var tot=state.elig.ssc+state.elig.hsc;
+ if(tot+1e-9<r.mt)return "no";
+ if(r.me&&Math.min(state.elig.ssc,state.elig.hsc)+1e-9<r.me)return "no";
+ return "yes";
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function badge(r){
+ var st=status(r),de=daysTo(r.end),dx=daysTo(r.exam),out="";
+ if(st==="open"){
+  if(de===0)out='<span class="badge urgent">আজই আবেদনের শেষ দিন!</span>';
+  else if(de<=3)out='<span class="badge urgent">আবেদনের আর মাত্র '+bn(de)+' দিন বাকি</span>';
+  else if(de<=7)out='<span class="badge soon">আবেদনের আর '+bn(de)+' দিন বাকি</span>';
+  else out='<span class="badge open">আবেদন চলছে — আর '+bn(de)+' দিন</span>';
+ }else if(st==="upcoming")out='<span class="badge soon">আবেদন শুরু '+fmtD(r.start)+'</span>';
+ else if(st==="closed")out='<span class="badge closed">আবেদন শেষ</span>'+(dx!==null?' <span class="badge soon">পরীক্ষার আর '+bn(dx)+' দিন</span>':"");
+ else if(st==="done")out='<span class="badge closed">পরীক্ষা হয়ে গেছে</span>';
+ else out='<span class="badge verify">বিজ্ঞপ্তি যাচাই চলছে</span>';
+ if(r.ver&&st!=="verify")out+=' <span class="badge verify">কিছু তথ্য যাচাই চলছে</span>';
+ var e=eligOf(r);
+ if(e==="yes")out+=' <span class="badge eligok">আপনার GPA-তে আবেদন করা যাবে</span>';
+ else if(e==="no")out+=' <span class="badge closed">GPA/গ্রুপে মিলছে না</span>';
+ else if(e==="unknown")out+=' <span class="badge verify">যোগ্যতা যাচাই চলছে</span>';
+ return out;
+}
+function row(label,val){return val?'<div><dt>'+label+'</dt><dd>'+val+'</dd></div>':"";}
+function card(r){
+ var st=status(r);
+ var appWindow=(r.start?fmtD(r.start):"যাচাই চলছে")+" — "+(r.end?fmtD(r.end):"যাচাই চলছে");
+ var examTxt=r.exam?fmtD(r.exam)+(r.time?' <span class="note">('+esc(r.time)+')</span>':""):(r.time?esc(r.time):"যাচাই চলছে");
+ var eligTxt=(r.mt!=null)?"SSC+HSC মোট কমপক্ষে "+bn(r.mt.toFixed(2))+(r.me?", প্রতি পরীক্ষায় কমপক্ষে "+bn(r.me.toFixed(2)):""):"যাচাই চলছে — বিজ্ঞপ্তিতে দেখুন";
+ var applyBtn=(st==="open"||st==="upcoming")
+  ?'<a class="apply" href="'+esc(r.link)+'" target="_blank" rel="noopener">অফিসিয়াল আবেদন লিংক</a>'
+  :'<a class="apply" href="'+esc(r.link)+'" target="_blank" rel="noopener" style="background:var(--chip);color:var(--ink)">অফিসিয়াল ওয়েবসাইট</a>';
+ return '<article class="card'+(applied.has(r.id)?" done":"")+'">'
+ +'<h3>'+esc(r.u)+'<br><span class="unit">'+esc(r.unit)+'</span></h3>'
+ +'<div class="badges">'+badge(r)+'</div>'
+ +'<dl class="rows">'
+ +row("আবেদন",appWindow)
+ +row("আবেদন ফি",r.fee!=null?'<span class="fee">'+taka(r.fee)+'</span>':"যাচাই চলছে")
+ +row("পরীক্ষা",examTxt)
+ +row("আসন",r.seats!=null?esc(bn(r.seats)):"যাচাই চলছে")
+ +row("বিষয়",esc(r.subj))
+ +row("যোগ্যতা",eligTxt)
+ +row("প্রবেশপত্র",r.admit?esc(r.admit):"")
+ +row("ফলাফল",r.result?esc(r.result):"")
+ +'</dl>'
+ +(r.note?'<p class="note" style="margin:0">'+esc(r.note)+'</p>':"")
+ +'<div class="cardfoot">'+applyBtn
+ +'<label class="tick"><input type="checkbox" data-pick="'+r.id+'"'+(picked.has(r.id)?" checked":"")+'> ফি হিসাবে যোগ</label>'
+ +'<label class="tick"><input type="checkbox" data-applied="'+r.id+'"'+(applied.has(r.id)?" checked":"")+'> আবেদন করেছি</label>'
+ +'</div></article>';
+}
+function filtered(){
+ var q=state.q.trim().toLowerCase();
+ var list=DATA.filter(function(r){
+  if(state.group!=="all"&&r.g.indexOf(state.group)<0)return false;
+  if(state.cat!=="all"&&r.cat!==state.cat)return false;
+  if(state.status!=="all"&&status(r)!==state.status)return false;
+  if(state.day&&r.exam!==state.day)return false;
+  if(q&&(r.u+" "+r.unit+" "+r.subj).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ });
+ function key(r){
+  if(state.sort==="exam")return r.exam||"9999";
+  if(state.sort==="fee")return r.fee==null?1e9:r.fee;
+  if(state.sort==="name")return r.u+r.unit;
+  var de=daysTo(r.end);
+  return (de!==null&&de>=0)?"0"+r.end:((r.exam&&daysTo(r.exam)>=0)?"1"+r.exam:"2"+(r.exam||"9999"));
+ }
+ list.sort(function(a,b){var x=key(a),y=key(b);return x<y?-1:x>y?1:0;});
+ return list;
+}
+function renderCalc(){
+ var bar=document.getElementById("calcbar");
+ var items=DATA.filter(function(r){return picked.has(r.id);});
+ if(!items.length){bar.classList.remove("show");return;}
+ bar.classList.add("show");
+ var total=0,unknown=0;
+ items.forEach(function(r){if(r.fee!=null)total+=r.fee;else unknown++;});
+ document.getElementById("calcTotal").textContent="মোট ফি: "+taka(total)+(unknown?" + "+bn(unknown)+"টির ফি যাচাই চলছে":"");
+ document.getElementById("calcList").textContent=bn(items.length)+"টি ইউনিট বাছাই করা: "+
+  items.map(function(r){return r.u.split(" (")[0]+" — "+r.unit.split(" (")[0];}).join("; ");
+ var byDay={},clashes=[];
+ items.forEach(function(r){if(!r.exam)return;(byDay[r.exam]=byDay[r.exam]||[]).push(r);});
+ Object.keys(byDay).forEach(function(d){
+  if(byDay[d].length>1)clashes.push(fmtD(d)+"-এ একই দিনে "+bn(byDay[d].length)+"টি পরীক্ষা: "+
+   byDay[d].map(function(r){return r.u.split(" (")[0];}).join(", "));
+ });
+ document.getElementById("clashOut").textContent=clashes.length?"⚠ পরীক্ষার সংঘর্ষ! "+clashes.join(" | "):"";
+}
+function render(){
+ chips(document.getElementById("groupChips"),GROUPS,"group");
+ chips(document.getElementById("catChips"),CATS,"cat");
+ chips(document.getElementById("statusChips"),STATS,"status");
+ var list=filtered();
+ document.getElementById("grid").innerHTML=list.map(card).join("");
+ document.getElementById("empty").hidden=list.length>0;
+ document.getElementById("count").textContent=state.day
+  ?fmtD(state.day)+"-এর পরীক্ষা: "+bn(list.length)+"টি (সব দেখতে যেকোনো ফিল্টারে চাপ দিন)"
+  :"মোট "+bn(list.length)+"টি ইউনিট দেখানো হচ্ছে";
+ document.querySelectorAll("[data-pick]").forEach(function(cb){
+  cb.onchange=function(){var id=+cb.getAttribute("data-pick");
+   cb.checked?picked.add(id):picked.delete(id);
+   save("admission-picked-v1",Array.from(picked));renderCalc();};
+ });
+ document.querySelectorAll("[data-applied]").forEach(function(cb){
+  cb.onchange=function(){var id=+cb.getAttribute("data-applied");
+   cb.checked?applied.add(id):applied.delete(id);
+   save("admission-applied-v1",Array.from(applied));
+   cb.closest(".card").classList.toggle("done",cb.checked);};
+ });
+ renderCalc();
+}
+function renderStats(){
+ var open=DATA.filter(function(r){return status(r)==="open";}).length;
+ var unis=new Set(DATA.map(function(r){return r.u;})).size;
+ var next=DATA.filter(function(r){return daysTo(r.end)>=0;})
+  .sort(function(a,b){return a.end<b.end?-1:1;})[0];
+ document.getElementById("stats").innerHTML=
+  '<span class="stat"><b>'+bn(DATA.length)+'</b>টি ইউনিটের তথ্য</span>'
+ +'<span class="stat"><b>'+bn(unis)+'</b>টি বিশ্ববিদ্যালয়/গুচ্ছ</span>'
+ +'<span class="stat">এখন আবেদন চলছে <b>'+bn(open)+'</b>টি ইউনিটে</span>'
+ +(next?'<span class="stat">সবচেয়ে কাছের ডেডলাইন: <b>'+esc(next.u.split(" (")[0])+'</b> — '+fmtD(next.end)+'</span>':"")
+ +'<span class="stat">প্রতিদিন রাত ১২টায় হালনাগাদ</span>';
+}
+function renderCal(){
+ var byDay={};
+ DATA.forEach(function(r){if(r.exam)(byDay[r.exam]=byDay[r.exam]||[]).push(r);});
+ var months=[[2026,11],[2027,0],[2027,1],[2027,2]];
+ var html="";
+ months.forEach(function(ym){
+  var y=ym[0],m=ym[1],first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+  html+='<div class="cal"><h3>'+MONTHS[m]+" "+bn(y)+'</h3><table><tr>'
+   +["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"].map(function(d){return "<th>"+d+"</th>";}).join("")+"</tr><tr>";
+  for(var i=0;i<first.getDay();i++)html+="<td></td>";
+  for(var d=1;d<=days;d++){
+   var iso=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+   var n=byDay[iso]?byDay[iso].length:0;
+   var isToday=(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d);
+   html+='<td><span class="d'+(n?" has":"")+(isToday?" today-d":"")+'"'
+    +(n?' data-day="'+iso+'" role="button" tabindex="0" title="'+esc(byDay[iso].map(function(r){return r.u;}).join(", "))+'"':"")
+    +'>'+bn(d)+(n?'<span class="cnt">'+bn(n)+'টি পরীক্ষা</span>':"")+"</span></td>";
+   if((first.getDay()+d)%7===0&&d<days)html+="</tr><tr>";
+  }
+  html+="</tr></table></div>";
+ });
+ document.getElementById("cal").innerHTML=html;
+ document.querySelectorAll("[data-day]").forEach(function(el){
+  function go(){state.day=el.getAttribute("data-day");state.status="all";render();
+   document.getElementById("count").scrollIntoView({behavior:"smooth"});}
+  el.onclick=go;
+  el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+ });
+}
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;state.day=null;render();});
+document.getElementById("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
+document.getElementById("calcClear").onclick=function(){picked.clear();save("admission-picked-v1",[]);render();};
+document.getElementById("eligForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var ssc=parseFloat(document.getElementById("ssc").value),
+     hsc=parseFloat(document.getElementById("hsc").value),
+     grp=document.getElementById("grp").value;
+ if(isNaN(ssc)||isNaN(hsc))return;
+ state.elig={ssc:ssc,hsc:hsc,grp:grp};
+ var yes=DATA.filter(function(r){return eligOf(r)==="yes";}).length;
+ var openYes=DATA.filter(function(r){return eligOf(r)==="yes"&&status(r)==="open";}).length;
+ document.getElementById("eligOut").textContent="মোট GPA "+bn((ssc+hsc).toFixed(2))+
+  " নিয়ে "+bn(yes)+"টি ইউনিটে আবেদন করা যাবে, যার মধ্যে "+bn(openYes)+
+  "টিতে এখনো আবেদন চলছে। নীল ব্যাজ দেওয়া কার্ডগুলো দেখুন।";
+ render();
+});
+document.getElementById("eligClear").onclick=function(){
+ state.elig=null;document.getElementById("eligOut").textContent="";render();};
+document.getElementById("gstList").innerHTML=GST_MEMBERS.map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
+document.getElementById("agriList").innerHTML=AGRI_MEMBERS.map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
+renderStats();renderCal();render();
+</script>
+</body>
+</html>
