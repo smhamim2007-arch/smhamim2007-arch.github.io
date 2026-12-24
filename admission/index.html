@@ -614,7 +614,7 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 @media(max-width:560px){.quizopts{grid-template-columns:1fr}}
 .quizopt{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
  border-radius:14px;padding:13px 14px;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.45}
-.quizopt:hover,.quizopt:focus-visible{border-color:#db2777;background:var(--chip)}
+.quizopt:hover,.quizopt:focus-visible{border-color:#4f46e5;background:var(--chip)}
 .quizresult{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .quizresult .qmeta{flex:1 1 240px;min-width:0}
 .matchbar{margin:8px 0}
@@ -637,7 +637,7 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 .presencelist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .presencelist li{background:var(--greenbg);border:1px solid var(--brand2);border-radius:10px;
  padding:7px 12px;font-weight:600;font-size:.94rem;overflow-wrap:anywhere}
-.chanceform input[type=range]{padding:0;accent-color:#db2777}
+.chanceform input[type=range]{padding:0;accent-color:#4f46e5}
 .fortunecard{background:linear-gradient(135deg,#1e1b4b,#7c3aed 60%,#db2777);color:#fff;
  border-radius:18px;padding:22px 18px;text-align:center;max-width:520px;margin:12px auto 0;
  box-shadow:0 12px 32px rgba(60,10,90,.3)}
@@ -662,6 +662,623 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
  #printSec table{width:100%;border-collapse:collapse;margin-top:10px}
  #printSec th,#printSec td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
 }
+
+/* ============================================================
+   REDESIGN 2026 — calm indigo system, mobile-first.
+   One primary (indigo/violet), one accent (teal), semantic
+   colors only for status. Overrides everything above.
+   ============================================================ */
+:root,:root[data-theme=light]{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#191b2e;--mut:#68708c;--line:#e4e6f0;
+ --brand:#4f46e5;--brand2:#7c3aed;--accent:#dc2626;--amber:#b45309;--amberbg:#fef3c7;
+ --redbg:#fee2e2;--greenbg:#dcfce7;--blue:#0f766e;--bluebg:#ccfbf1;--chip:#eef2ff;
+ --shadow:0 1px 2px rgba(25,27,46,.05),0 8px 24px rgba(25,27,46,.06);
+ --onbrand:#fff;--hero:linear-gradient(135deg,#1e1b4b 0%,#4338ca 58%,#5b21b6 100%);
+ --teal:#0d9488;--violetbg:#ede9fe;--chatbg:#eceef6;--bubble:#ffffff;
+ --green:#15803d;--graybg:#eef0f4;
+}
+:root[data-theme=dark]{
+ --bg:#0e0f1d;--card:#191b30;--ink:#f2f3ff;--mut:#a6aac4;--line:#2b2e4a;
+ --brand:#6366f1;--brand2:#a78bfa;--accent:#f87171;--amber:#fbbf24;--amberbg:#3a2c07;
+ --redbg:#3d1414;--greenbg:#12351f;--blue:#5eead4;--bluebg:#123b3a;--chip:#23264a;
+ --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.30);
+ --onbrand:#fff;--hero:linear-gradient(135deg,#141233 0%,#312e81 58%,#4c1d95 100%);
+ --teal:#2dd4bf;--violetbg:#2a2350;--chatbg:#12142a;--bubble:#22253f;
+ --green:#4ade80;--graybg:#23263d;
+}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]){
+ --bg:#0e0f1d;--card:#191b30;--ink:#f2f3ff;--mut:#a6aac4;--line:#2b2e4a;
+ --brand:#6366f1;--brand2:#a78bfa;--accent:#f87171;--amber:#fbbf24;--amberbg:#3a2c07;
+ --redbg:#3d1414;--greenbg:#12351f;--blue:#5eead4;--bluebg:#123b3a;--chip:#23264a;
+ --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.30);
+ --onbrand:#fff;--hero:linear-gradient(135deg,#141233 0%,#312e81 58%,#4c1d95 100%);
+ --teal:#2dd4bf;--violetbg:#2a2350;--chatbg:#12142a;--bubble:#22253f;
+ --green:#4ade80;--graybg:#23263d;
+ }
+}
+body{font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;padding:0 16px 150px}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:8px}
+::selection{background:var(--violetbg)}
+
+/* ---- slim news bar ---- */
+.newsbar{background:#1e1b4b;color:#e0e7ff;font-size:.88rem;min-height:38px}
+.newsbar .nlabel{background:transparent;padding:7px 6px 7px 14px;font-weight:700;color:#a5b4fc}
+.newsbar .nlabel .dot{background:var(--teal);width:7px;height:7px}
+.ntrack .ntick{padding:7px 8px;font-weight:500;color:#e0e7ff}
+.ntrack .ntick b{color:#fff;font-weight:700}
+.npause{padding:0 12px;color:#a5b4fc;font-size:.85rem}
+
+/* ---- hero ---- */
+header.hero{position:relative;overflow:hidden;margin:0 0 18px;padding:14px 0 22px;
+ border-radius:0 0 28px 28px;color:#fff;
+ background:
+  radial-gradient(560px 300px at 88% -10%,rgba(45,212,191,.35),transparent 60%),
+  radial-gradient(520px 320px at -10% 110%,rgba(167,139,250,.45),transparent 60%),
+  var(--hero)}
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;letter-spacing:.01em}
+.logo b{color:#a5f3fc;font-weight:700}
+.logomark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+ border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:1.05rem}
+.appbtns{display:inline-flex;gap:7px}
+.themebtn,.fontbtn{position:static;background:rgba(255,255,255,.14);color:#fff;
+ border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:6px 13px;cursor:pointer;
+ font-weight:600;font-size:.86rem;min-height:36px;transition:background .2s,transform .15s}
+.themebtn:hover,.fontbtn:hover{background:rgba(255,255,255,.26)}
+.themebtn:active,.fontbtn:active{transform:scale(.96)}
+.herofloat{position:absolute;right:18px;top:96px;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.herofloat span{align-self:flex-end;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+ color:rgba(255,255,255,.92);font-weight:700;font-size:.78rem;letter-spacing:.08em;
+ padding:5px 12px;border-radius:999px;animation:floaty 5s ease-in-out infinite}
+.herofloat span:nth-child(2){animation-delay:.7s;margin-right:34px}
+.herofloat span:nth-child(3){animation-delay:1.4s}
+.herofloat span:nth-child(4){animation-delay:2.1s;margin-right:22px}
+.herofloat span:nth-child(5){animation-delay:2.8s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){.herofloat{display:none}}
+.hero h1{padding-right:0;font-family:"Hind Siliguri",system-ui,sans-serif;font-weight:700;
+ font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.22;letter-spacing:-.01em;margin:0 0 8px}
+.herosub{margin:0 0 18px;opacity:.88;max-width:560px;font-size:1rem}
+.herosearch{display:flex;align-items:center;gap:10px;max-width:640px;background:var(--card);
+ border-radius:16px;padding:6px 8px 6px 16px;box-shadow:0 12px 32px rgba(10,8,50,.35);
+ transition:box-shadow .25s,transform .25s}
+.herosearch:focus-within{box-shadow:0 14px 38px rgba(10,8,50,.45),0 0 0 3px rgba(45,212,191,.55);transform:translateY(-1px)}
+.herosearch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+ font:inherit;font-size:1rem;padding:9px 4px;min-height:44px}
+.herosearch input:focus{outline:none}
+.herosearch input::placeholder{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin-top:14px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:16px;
+ padding:10px 14px;display:flex;flex-direction:column;gap:0;line-height:1.3}
+.stat b{font-size:1.45rem;font-weight:700;line-height:1.15}
+.stat small{font-size:.82rem;opacity:.88}
+.stat.warn b{color:#fcd34d}
+
+/* ---- sections ---- */
+section.block{background:var(--card);border:1px solid var(--line);border-radius:20px;
+ padding:20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:18px}
+.sechead{margin:0 0 14px}
+.sechead h2{margin:0;font-size:1.18rem;line-height:1.35}
+.sechead p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.sechead.sub{margin-top:22px}
+section.block>h2{font-size:1.18rem}
+.note{color:var(--mut);font-size:.9rem}
+
+/* today collapsible */
+.todaydetails summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+ font-weight:700;font-size:1.08rem;min-height:40px}
+.todaydetails summary::-webkit-details-marker{display:none}
+.todaydate{color:var(--mut);font-weight:600;font-size:.88rem}
+.todaydetails .chev,.cardmore .chev{margin-left:auto;color:var(--mut);font-size:1.3rem;line-height:1;
+ transition:transform .25s}
+.todaydetails[open] .chev,.cardmore[open] .chev{transform:rotate(90deg)}
+.todaylist{margin:10px 0 2px;padding:0;list-style:none;display:grid;gap:2px}
+.todaylist li{padding:8px 12px;border-radius:12px;background:var(--bg);font-size:.95rem}
+.todaylist li b{color:var(--brand)}
+
+/* next 7 days: horizontal snap cards */
+.next7{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.next7::-webkit-scrollbar{display:none}
+.ev{flex:0 0 min(248px,78vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;
+ padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px;
+ transition:transform .2s,box-shadow .2s}
+.ev:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.ev .when{font-weight:700;font-size:.86rem;color:var(--brand)}
+.ev.ev-k2 .when{color:var(--brand2)}
+.ev.ev-k0 .when{color:var(--amber)}
+.ev.urgent{border-color:var(--accent);background:var(--redbg)}
+.ev.urgent .when{color:var(--accent)}
+.ev .what{display:flex;flex-direction:column;gap:1px;font-size:.94rem}
+.ev .what span{color:var(--mut);font-size:.88rem}
+.ev .what .evlabel{color:var(--ink);font-size:.9rem;margin-top:4px}
+.sharebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sharelabel{font-weight:700;font-size:.92rem;color:var(--mut)}
+.sharebar a,.sharebar button,.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;text-decoration:none;
+ display:inline-flex;align-items:center;min-height:38px;font-size:.9rem;transition:border-color .2s,background .2s,transform .15s}
+.sharebar a:hover,.sharebar button:hover,.mini:hover{border-color:var(--brand);color:var(--brand)}
+.sharebar button:active,.mini:active{transform:scale(.96)}
+
+/* ---- toolbar / filters ---- */
+.toolbar{position:sticky;top:10px;z-index:20;background:var(--card);border:1px solid var(--line);
+ border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);margin:16px 0 4px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.searchrow select{flex:0 1 auto}
+select{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);
+ padding:8px 12px;min-height:42px;font-weight:600;font-size:.92rem}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chips::before{font-size:.8rem;font-weight:700;color:var(--mut);min-width:44px}
+#groupChips::before{content:"গ্রুপ"}
+#catChips::before{content:"ধরন"}
+#statusChips::before{content:"অবস্থা"}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+ padding:7px 15px;cursor:pointer;font-weight:600;font-size:.92rem;min-height:38px;
+ transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;
+ box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.filterbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--brand);
+ background:var(--brand);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;
+ cursor:pointer;min-height:42px;transition:transform .15s,box-shadow .2s;box-shadow:0 6px 16px rgba(79,70,229,.30)}
+.filterbtn:active{transform:scale(.95)}
+.filterbtn .fcount{background:#fff;color:var(--brand);border-radius:999px;min-width:22px;height:22px;
+ padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem}
+.filterbtn .fcount[hidden]{display:none}
+.filterdone{display:none}
+@media(max-width:760px){
+ .toolbar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:18px}
+ .toolbar .searchrow{order:2;flex:0 0 auto}
+ #catChips{order:1;flex:1 1 auto;min-width:0;margin-top:0;flex-wrap:nowrap;overflow-x:auto;
+  scrollbar-width:none;padding:2px}
+ #catChips::-webkit-scrollbar{display:none}
+ #catChips::before{display:none}
+ #catChips .chip{flex:0 0 auto}
+ .toolbar:not(.open) .searchrow select,.toolbar:not(.open) #groupChips,
+ .toolbar:not(.open) #statusChips,.toolbar:not(.open) .chips:last-of-type,
+ .toolbar:not(.open) .filterdone{display:none}
+ .toolbar.open{position:fixed;left:10px;right:10px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  top:auto;z-index:46;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain;
+  display:block;padding:18px;border-radius:24px;box-shadow:0 24px 60px rgba(10,8,50,.35);
+  animation:sheetup .28s cubic-bezier(.2,.9,.3,1)}
+ @keyframes sheetup{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+ .toolbar.open #catChips{flex-wrap:wrap;overflow:visible}
+ .toolbar.open .searchrow{margin-bottom:4px}
+ .toolbar.open .searchrow select{flex:1 1 44%;min-width:0}
+ .toolbar.open .filterdone{display:block;width:100%;margin-top:16px;border:0;background:var(--brand);
+  color:#fff;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;min-height:48px}
+}
+.count{color:var(--mut);font-weight:600;margin:14px 4px 0;font-size:.94rem}
+
+/* ---- university cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
+ box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0;
+ transition:transform .22s,box-shadow .22s,border-color .22s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:#c7c9f5;
+ box-shadow:0 4px 8px rgba(25,27,46,.06),0 18px 38px rgba(79,70,229,.14)}}
+.card.done{outline:2px solid var(--teal);outline-offset:-2px}
+.cardhead{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.card h3{margin:0;font-size:1.1rem;line-height:1.35;font-weight:700}
+.unit{display:inline-block;background:var(--violetbg);color:var(--brand2);font-weight:700;
+ font-size:.86rem;border-radius:999px;padding:3px 12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--graybg);color:var(--mut)}
+.badge.open{background:var(--greenbg);color:var(--green)}
+.badge.urgent{background:var(--redbg);color:var(--accent)}
+.badge.soon{background:var(--amberbg);color:var(--amber)}
+.badge.closed{background:var(--graybg);color:var(--mut)}
+.badge.verify{background:var(--amberbg);color:var(--amber)}
+.badge.eligok{background:var(--bluebg);color:var(--blue)}
+.badge.exam{background:var(--violetbg);color:var(--brand2)}
+.badge.pulse{animation:pillpulse 1.8s ease-in-out infinite}
+@keyframes pillpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.35)}50%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 11px;
+ display:flex;flex-direction:column;gap:1px;min-width:0}
+.fact .fic{font-size:1rem;line-height:1.2}
+.fact small{color:var(--mut);font-size:.76rem;font-weight:600}
+.fact b{font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
+.cardmore{border-top:1px dashed var(--line);padding-top:4px}
+.cardmore summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+ font-weight:700;color:var(--brand);font-size:.94rem;min-height:40px}
+.cardmore summary::-webkit-details-marker{display:none}
+.rows{font-size:.93rem;display:grid;gap:6px;margin:6px 0}
+.rows div{display:flex;gap:10px}
+.rows dt{flex:0 0 96px;color:var(--mut);font-weight:600}
+.rows dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.cardnote{margin:8px 0 0;background:var(--bg);border-radius:12px;padding:9px 12px}
+.src{font-size:.82rem;color:var(--mut);margin:8px 0 0}
+.src a{color:var(--brand);font-weight:600;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.cardfoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ border-top:1px solid var(--line);padding-top:14px}
+.apply{flex:1 1 130px;justify-content:center;background:var(--brand);color:#fff;text-decoration:none;
+ font-weight:700;border-radius:13px;padding:11px 16px;display:inline-flex;align-items:center;
+ min-height:46px;box-shadow:0 8px 20px rgba(79,70,229,.30);transition:transform .15s,box-shadow .2s,background .2s}
+.apply:hover{background:#4338ca;box-shadow:0 10px 24px rgba(79,70,229,.40)}
+.apply:active{transform:scale(.97)}
+.apply.ghost{background:var(--chip);color:var(--brand);box-shadow:none}
+label.tick{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 12px;
+ font-weight:600;font-size:.88rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+ transition:border-color .2s,background .2s,transform .15s;min-height:40px}
+label.tick:active{transform:scale(.96)}
+label.tick:has(input:checked){background:var(--chip);border-color:var(--brand);color:var(--brand)}
+label.tick input{width:17px;height:17px;accent-color:var(--brand);margin:0}
+.cardfoot .mini{min-height:40px;padding:8px 13px}
+.empty{text-align:center;color:var(--mut);padding:44px 16px;display:flex;flex-direction:column;
+ align-items:center;gap:5px}
+.empty[hidden]{display:none}
+.emptyicon{font-size:2.2rem;line-height:1.2;opacity:.75}
+.empty b{color:var(--ink);font-size:1.05rem}
+.empty.small{padding:26px 14px}
+
+/* ---- tools ---- */
+.toolsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:761px){.toolsgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.toolcard{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;
+ background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;
+ color:var(--ink);text-decoration:none;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.toolcard:hover{transform:translateY(-2px);border-color:#c7c9f5;box-shadow:var(--shadow)}
+.toolcard:active{transform:scale(.97)}
+.toolicon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+ border-radius:14px;background:var(--violetbg);font-size:1.35rem;margin-bottom:6px}
+.toolcard b{font-size:1rem}
+.toolcard span:last-child{color:var(--mut);font-size:.86rem;line-height:1.4}
+
+/* ---- forms & buttons ---- */
+.eligform{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.eligform label{display:grid;gap:5px;font-weight:600;font-size:.92rem}
+.eligform input{width:132px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+ background:var(--bg);color:var(--ink);min-height:44px}
+.eligform select{min-height:44px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:13px;padding:11px 20px;font-weight:700;
+ cursor:pointer;min-height:46px;box-shadow:0 8px 20px rgba(79,70,229,.28);
+ transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:#4338ca}
+.btn:active{transform:scale(.97)}
+input[type=number],input[type=text],input[type=password]{font:inherit}
+.sugg{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;background:var(--bg);line-height:1.6}
+.warnbox{border:1px solid var(--amber);background:var(--amberbg);border-radius:14px;padding:12px 16px;margin:12px 0}
+
+/* compare / roadmap / calendar */
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.cmp{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}
+.cmp h3{margin:0 0 10px;font-size:1rem;line-height:1.45}
+.road{position:relative;margin:16px 0 4px;padding-left:24px}
+.road:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;
+ background:linear-gradient(var(--brand),var(--teal));border-radius:2px;opacity:.45}
+.step{position:relative;padding:10px 12px;border-radius:14px}
+.step:before{content:"";position:absolute;left:-23px;top:17px;width:13px;height:13px;border-radius:50%;
+ background:var(--card);border:3px solid var(--brand)}
+.step.past{opacity:.5}.step.past:before{border-color:var(--mut)}
+.step.next{background:var(--violetbg)}
+.step.next:before{border-color:var(--accent);background:var(--accent)}
+.step .when{font-weight:700;color:var(--brand);font-size:.92rem}
+.step.next .when{color:var(--accent)}
+.nextstep{border:1px solid var(--brand);background:var(--violetbg);border-radius:16px;padding:14px 16px;line-height:1.6}
+.calmonths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.cal{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.cal h3{margin:0 0 8px;font-size:1rem}
+.cal table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}
+.cal th{color:var(--mut);font-weight:600;padding:3px 0}
+.cal td{padding:2px}
+.cal .d{display:block;border-radius:10px;padding:5px 0}
+.cal .has{background:var(--violetbg);font-weight:700;cursor:pointer;border:1px solid var(--brand2);color:var(--brand2);
+ transition:transform .15s}
+.cal .has:hover{transform:scale(1.06)}
+.cal .today-d{outline:2px solid var(--teal);outline-offset:-2px}
+.cal .cnt{display:block;font-size:.66rem;color:var(--brand2);font-weight:700}
+
+/* faq / checklist / members */
+details.faq{border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin:9px 0;background:var(--bg);
+ transition:border-color .2s}
+details.faq[open]{border-color:#c7c9f5;background:var(--card)}
+details.faq summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details.faq p{margin:0 0 14px;color:var(--mut);line-height:1.65}
+.checklist,.members{margin:6px 0;padding:0;list-style:none;display:grid;gap:8px}
+@media(min-width:761px){.checklist,.members{grid-template-columns:1fr 1fr}}
+.checklist li,.members li{background:var(--bg);border:1px solid var(--line);border-radius:13px;
+ padding:10px 14px;font-size:.94rem;line-height:1.5}
+.members{counter-reset:mem}
+.members li{counter-increment:mem}
+.members li::before{content:counter(mem) ". ";font-weight:700;color:var(--brand)}
+footer{color:var(--mut);font-size:.9rem;margin-top:24px;line-height:1.65}
+footer a{color:var(--brand);font-weight:600}
+
+/* ---- fun corner ---- */
+#funSec{padding:0;overflow:hidden;scroll-margin-top:18px}
+.funhead{background:
+ radial-gradient(420px 200px at 90% -20%,rgba(45,212,191,.40),transparent 60%),
+ linear-gradient(120deg,#312e81,#6d28d9);color:#fff;padding:20px}
+.funhead h2{margin:0;font-size:1.3rem}
+.funhead p{margin:3px 0 0;opacity:.9;font-size:.95rem}
+.funtabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:14px 16px 2px;scrollbar-width:none}
+.funtabs::-webkit-scrollbar{display:none}
+.funtab{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.93rem;min-height:42px;
+ transition:background .2s,color .2s,transform .15s}
+.funtab:active{transform:scale(.95)}
+.funtab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;
+ box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.funpanel{padding:16px 20px 22px}
+.funpanel h3{margin:0 0 4px;font-size:1.12rem}
+.funform{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
+.funform label{display:grid;gap:5px;font-weight:600;font-size:.92rem;flex:1 1 160px;min-width:0}
+.funform input,.funform select{width:100%;padding:10px 12px;border:1px solid var(--line);
+ border-radius:12px;background:var(--bg);color:var(--ink);min-width:0;min-height:44px}
+.funbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.funbtns button,.funbtns a{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:700;text-decoration:none;
+ display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;transition:transform .15s,border-color .2s}
+.funbtns button:active{transform:scale(.96)}
+.funbtns .primary{background:var(--brand);color:#fff;border-color:var(--brand);
+ box-shadow:0 8px 20px rgba(79,70,229,.30)}
+canvas.fun-card{border-radius:20px;box-shadow:0 16px 40px rgba(49,46,129,.35)}
+.quizprog .fill{background:linear-gradient(90deg,var(--brand),var(--teal))}
+.quizopt{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 16px;
+ transition:border-color .2s,background .2s,transform .15s}
+.quizopt:hover,.quizopt:focus-visible{border-color:var(--brand);background:var(--chip)}
+.quizopt:active{transform:scale(.98)}
+.timer-ring{background:conic-gradient(var(--brand) 0deg,var(--chip) 0deg)}
+.presencelist li{background:var(--greenbg);border:1px solid var(--green);border-radius:13px}
+.chanceform input[type=range]{accent-color:var(--brand)}
+.fortunecard{background:radial-gradient(300px 180px at 80% -10%,rgba(45,212,191,.45),transparent 60%),
+ linear-gradient(135deg,#1e1b4b,#6d28d9);border-radius:22px;
+ box-shadow:0 18px 44px rgba(76,29,149,.40)}
+
+/* ---- bottom nav / sidebar ---- */
+.actionbar{position:fixed;z-index:38;background:var(--card);display:flex;gap:4px}
+.abtn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:1px;border:0;border-radius:16px;cursor:pointer;background:transparent;color:var(--mut);
+ font-weight:700;font-size:.82rem;line-height:1.25;padding:7px 2px;min-height:56px;
+ transition:color .2s,transform .15s,background .2s}
+.abtn .aicon{font-size:1.35rem;line-height:1.15}
+.abtn:active{transform:scale(.93)}
+.abtn-home{color:var(--brand)}
+.abtn-news,.abtn-fun,.abtn-road{background:transparent;color:var(--mut)}
+.abtn-chat{background:var(--brand);color:#fff;font-size:.9rem;border-radius:18px;
+ box-shadow:0 10px 26px rgba(79,70,229,.45)}
+.abtn .cbadge,.abtn .acount{position:absolute;top:2px;right:calc(50% - 30px);background:var(--accent);
+ color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:none;
+ align-items:center;justify-content:center;font-size:.78rem;font-weight:700;
+ box-shadow:0 0 0 2px var(--card)}
+.abtn .acount{display:inline-flex;background:#dc2626}
+.abtn .cbadge.show{display:inline-flex}
+@media(max-width:760px){
+ .actionbar{left:0;right:0;bottom:0;padding:8px 10px
+  calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(25,27,46,.12)}
+ .abtn-chat{transform:translateY(-10px);min-height:62px}
+ .abtn-chat:active{transform:translateY(-10px) scale(.93)}
+ .wrap{padding-bottom:170px}
+ .calcbar{left:10px;right:10px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(min-width:761px){
+ body{padding-right:86px}
+ .actionbar{right:0;top:0;bottom:0;width:86px;flex-direction:column;justify-content:center;
+  padding:14px 9px;border-left:1px solid var(--line);box-shadow:-8px 0 28px rgba(25,27,46,.08)}
+ .abtn{flex:0 0 auto;min-height:70px}
+ .abtn:hover{background:var(--chip);color:var(--brand)}
+ .abtn-chat:hover{background:#4338ca;color:#fff}
+ .calcbar{right:100px;left:16px}
+}
+.calcbar{position:fixed;z-index:30;background:var(--card);border:1px solid var(--line);
+ border-radius:18px;padding:12px 16px;box-shadow:0 18px 44px rgba(25,27,46,.22);display:none}
+.calcbar.show{display:block;animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
+.calcbar .inner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.calcbar .total{font-size:1.12rem;font-weight:700;color:var(--brand)}
+.calcbar button,.calcbar a.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;min-height:38px}
+.clash{color:var(--accent);font-weight:700}
+
+/* ---- news drawer ---- */
+.newsbackdrop,.chatbackdrop{background:rgba(20,18,60,.48);backdrop-filter:blur(3px)}
+.newspanel{border-radius:22px;border:1px solid var(--line);box-shadow:0 24px 64px rgba(20,18,60,.35)}
+@media(min-width:761px){.newspanel{right:100px}}
+.newshead{background:linear-gradient(120deg,#1e1b4b,#4338ca);color:#fff;padding:16px 18px}
+.newshead h2{font-size:1.15rem}
+.newsbody{padding:8px 18px 20px}
+.newslist li{padding:13px 2px;border-bottom:1px solid var(--line)}
+.newslist a{font-weight:600;color:var(--ink);text-decoration:none;line-height:1.55}
+.newslist a:hover{color:var(--brand)}
+.newslist .nuni{color:var(--brand);font-weight:700}
+.newslist .nmeta{font-size:.83rem;color:var(--mut);margin-top:3px}
+
+/* ============================================================
+   CHAT — messenger-grade
+   ============================================================ */
+.chatpanel{background:var(--chatbg);border:0;border-radius:24px;
+ box-shadow:0 28px 80px rgba(20,18,60,.45);overflow:hidden}
+@media(max-width:760px){.chatpanel{border-radius:0}}
+.chatpanel .chathead{background:var(--card);color:var(--ink);padding:9px 12px;gap:9px;
+ border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(25,27,46,.06);z-index:3}
+.chatpanel .chathead h2{font-size:1.05rem;font-weight:700}
+.chatheadwho{color:var(--mut);font-size:.78rem}
+.chatheadwho b{background:var(--chip);border:1px solid var(--line);color:var(--brand)}
+.chatpanel .chatclose,.chaticonbtn{background:var(--chip);color:var(--ink);border:1px solid var(--line);
+ border-radius:50%;width:40px;height:40px;min-height:40px;transition:transform .15s,background .2s}
+.chatpanel .chatclose:hover,.chaticonbtn:hover{background:var(--violetbg)}
+.chatpanel .chatclose:active,.chaticonbtn:active{transform:scale(.92)}
+.chatpanel .chatdensity{background:var(--chip);color:var(--ink);border:1px solid var(--line);
+ border-radius:999px;min-height:40px;padding:6px 12px;font-weight:700}
+.chatmsgs{flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 14px 18px;display:flex;
+ flex-direction:column;gap:2px;overscroll-behavior:contain;
+ background:
+  radial-gradient(420px 260px at 100% 0%,rgba(124,58,237,.07),transparent 60%),
+  radial-gradient(420px 260px at 0% 100%,rgba(13,148,136,.07),transparent 60%),
+  var(--chatbg)}
+.chatdate{align-self:center;background:var(--card);color:var(--mut);font-size:.76rem;font-weight:700;
+ padding:4px 14px;border-radius:999px;margin:16px 0 10px;box-shadow:0 2px 8px rgba(25,27,46,.08);
+ border:1px solid var(--line)}
+.chatdate:first-child{margin-top:2px}
+.chatmsg{display:flex;gap:8px;align-items:flex-end;max-width:84%;align-self:flex-start;margin-top:14px}
+.chatmsg.grouped{margin-top:2px}
+.chatmsg.own{align-self:flex-end;flex-direction:row-reverse}
+.cavatar{flex:0 0 auto;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:700;
+ font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;
+ box-shadow:0 3px 10px rgba(25,27,46,.22);margin-bottom:2px}
+.chatmsg.grouped .cavatar{visibility:hidden}
+.cstack{display:flex;flex-direction:column;min-width:0;max-width:100%}
+.chatmsg.own .cstack{align-items:flex-end}
+.chatmsg .cmeta{font-size:.78rem;color:var(--mut);margin:0 4px 3px;display:flex;gap:6px;
+ flex-wrap:wrap;align-items:center;line-height:1.35}
+.chatmsg.grouped .cmeta{display:none}
+.chatmsg .cmeta .cnamebtn{font-weight:700;font-size:.82rem}
+.uidchip{border:0;background:var(--chip);color:var(--mut);border-radius:999px;padding:0 7px;
+ font-size:.66rem;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.ctime{font-size:.7rem;color:var(--mut)}
+.chatmsg .cbody{background:var(--bubble);border:0;border-radius:19px 19px 19px 6px;
+ padding:9px 13px;white-space:pre-wrap;word-break:break-word;font-size:.96rem;line-height:1.5;
+ box-shadow:0 2px 10px rgba(25,27,46,.08);cursor:pointer}
+.chatmsg.own .cbody{background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;
+ border-radius:19px 19px 6px 19px;box-shadow:0 6px 18px rgba(79,70,229,.35)}
+.chatmsg.mentioned .cbody{background:var(--amberbg);box-shadow:0 0 0 2px var(--amber)}
+.chatpanel.density-compact .chatmsgs{gap:2px;padding:10px 12px 14px}
+.chatpanel.density-compact .chatmsg{max-width:86%;margin-top:11px}
+.chatpanel.density-compact .chatmsg.grouped{margin-top:2px}
+.chatpanel.density-compact .chatmsg .cmeta{font-size:.74rem;margin:0 4px 2px}
+.chatpanel.density-compact .chatmsg .cbody{padding:7px 11px;font-size:.9rem;line-height:1.45;
+ border-radius:17px 17px 17px 6px}
+.chatpanel.density-compact .chatmsg.own .cbody{border-radius:17px 17px 6px 17px}
+.chatpanel.density-compact .cavatar{width:28px;height:28px;font-size:.82rem}
+@media(max-width:760px){.chatmsg,.chatpanel.density-compact .chatmsg{max-width:88%}}
+.chatmsg .cquote{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--brand);
+ background:rgba(79,70,229,.09);color:var(--mut);border-radius:10px;padding:6px 10px;margin:0 0 7px;
+ font:inherit;font-size:.83rem;line-height:1.4;cursor:pointer;word-break:break-word}
+.chatmsg .cquote b{color:var(--brand);display:block;font-size:.8rem}
+.chatmsg.own .cquote{background:rgba(255,255,255,.20);color:rgba(255,255,255,.92);border-left-color:#fff}
+.chatmsg.own .cquote b{color:#fff}
+.chatmsg .cmedia{display:block;margin:0 0 6px}
+.chatmsg .cmedia img{display:block;width:100%;max-width:272px;max-height:300px;object-fit:cover;
+ border-radius:15px;cursor:zoom-in}
+.chatmsg .cmedia video{display:block;width:100%;max-width:292px;max-height:300px;border-radius:15px;background:#000}
+.chatpanel.density-compact .chatmsg .cmedia img{max-width:232px;max-height:210px;border-radius:13px}
+.chatpanel.density-compact .chatmsg .cmedia video{max-width:252px;max-height:210px;border-radius:13px}
+.mention{background:var(--bluebg);color:var(--blue);font-weight:700;border-radius:6px;padding:0 4px}
+.mention-me{background:var(--amber);color:#fff}
+.chatmsg.own .mention{background:rgba(255,255,255,.30);color:#fff}
+/* reactions pill overlapping bubble */
+.creacts{display:flex;flex-wrap:wrap;gap:4px;margin:-9px 10px 0;position:relative;z-index:2}
+.chatmsg.own .creacts{justify-content:flex-end}
+.rchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+ padding:1px 9px;font-size:.85rem;cursor:pointer;line-height:1.55;min-height:26px;
+ box-shadow:0 3px 10px rgba(25,27,46,.14);transition:transform .15s}
+.rchip:active{transform:scale(.92)}
+.rchip.mine{border-color:var(--brand);background:var(--chip);color:var(--brand);font-weight:700}
+/* action buttons: tap / hover / focus only */
+.cactions{display:none;gap:5px;margin-top:5px;align-items:center;animation:fadein .18s ease}
+.chatmsg.own .cactions{justify-content:flex-end}
+.chatmsg.show-actions .cactions,.chatmsg:focus-within .cactions{display:flex}
+@media(hover:hover){.chatmsg:hover .cactions{display:flex}}
+@keyframes fadein{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+.cactbtn{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:50%;
+ width:34px;height:34px;min-height:34px;padding:0;font-size:.95rem;cursor:pointer;line-height:1;
+ box-shadow:0 3px 10px rgba(25,27,46,.12);transition:transform .15s,color .2s,border-color .2s}
+.cactbtn:hover{color:var(--brand);border-color:var(--brand)}
+.cactbtn:active{transform:scale(.9)}
+.reactrow{display:flex;gap:2px;margin-top:6px;background:var(--card);border:1px solid var(--line);
+ border-radius:999px;padding:5px 9px;box-shadow:0 12px 32px rgba(25,27,46,.22);width:max-content;
+ max-width:100%;animation:fadein .18s ease}
+.chatmsg.own .reactrow{margin-left:auto}
+.reactrow button{border:0;background:none;font-size:1.35rem;cursor:pointer;padding:3px 5px;
+ border-radius:50%;line-height:1.25;transition:transform .15s,background .2s}
+.reactrow button:hover{background:var(--chip);transform:scale(1.18)}
+.loadolder{display:block;margin:2px auto 6px;border:1px solid var(--line);background:var(--card);
+ color:var(--brand);border-radius:999px;padding:7px 18px;font:inherit;font-size:.88rem;font-weight:700;
+ cursor:pointer;min-height:36px;box-shadow:0 3px 12px rgba(25,27,46,.10)}
+.chatempty,.chatloading{text-align:center;color:var(--mut);padding:40px 18px;font-size:.95rem;
+ background:var(--card);border:1px dashed var(--line);border-radius:18px;margin:auto;max-width:420px}
+.chatnewpill{background:var(--brand);color:#fff;box-shadow:0 12px 30px rgba(79,70,229,.45)}
+.chaterror{margin:10px 14px 0;border:1px solid var(--amber);background:var(--amberbg);border-radius:14px}
+.chatwarn{margin:0 16px;color:var(--accent);font-size:.87rem;font-weight:600}
+.chatwarn:empty{display:none}
+/* input bar */
+.chatbar{border-top:1px solid var(--line);background:var(--card);padding:10px 12px
+ calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ box-shadow:0 -6px 24px rgba(25,27,46,.07)}
+.chatpanel.density-compact .chatbar{padding:8px 10px
+ calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chatbarrow{display:flex;gap:8px;align-items:flex-end}
+.chatattach,.chatemoji{flex:0 0 auto;width:44px;height:44px;min-height:44px;border:1px solid var(--line);
+ background:var(--bg);border-radius:50%;padding:0;font-size:1.12rem;cursor:pointer;line-height:1;
+ transition:transform .15s,border-color .2s,background .2s}
+.chatattach:hover,.chatemoji:hover{border-color:var(--brand);background:var(--chip)}
+.chatattach:active,.chatemoji:active{transform:scale(.9)}
+.chatpanel.density-compact .chatattach,.chatpanel.density-compact .chatemoji{
+ width:42px;height:42px;min-height:42px;padding:0;font-size:1.05rem;border-radius:50%}
+.chatbar textarea{flex:1;min-width:0;resize:none;padding:11px 16px;border:1px solid var(--line);
+ border-radius:24px;background:var(--bg);color:var(--ink);font:inherit;max-height:110px;line-height:1.45;
+ transition:border-color .2s,box-shadow .2s}
+.chatbar textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.18)}
+.chatpanel.density-compact .chatbar textarea{padding:10px 15px;font-size:.95rem;border-radius:24px}
+.chatsend{flex:0 0 auto;width:46px;height:46px;min-height:46px;border:0;border-radius:50%;
+ background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;font-size:1.15rem;cursor:pointer;
+ box-shadow:0 8px 22px rgba(79,70,229,.45);transition:transform .15s,box-shadow .2s}
+.chatsend:hover{box-shadow:0 10px 26px rgba(79,70,229,.55)}
+.chatsend:active{transform:scale(.9)}
+.chatpanel.density-compact .chatsend{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.chatbar .ccount{display:none}
+.replybar{border:1px solid var(--line);border-left:3px solid var(--brand);background:var(--chip);
+ border-radius:13px;padding:8px 12px}
+.emojipick,.mentionpick{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:9px}
+.mentionpick button{border-radius:12px}
+.mentionpick button:hover,.mentionpick button.active{background:var(--chip)}
+.mentionpick button b{color:var(--brand)}
+.mediaprev{border:1px solid var(--line);border-left:3px solid var(--brand);background:var(--bg);border-radius:14px}
+.uploadbar .fill{background:var(--brand)}
+/* info / account sheet */
+.chatsheetwrap{background:rgba(20,18,60,.48);backdrop-filter:blur(3px);top:0}
+.chatsheet{border-radius:24px;border:1px solid var(--line);padding:20px 20px
+ calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ box-shadow:0 28px 72px rgba(20,18,60,.40)}
+@media(max-width:760px){.chatsheet{border-radius:26px 26px 0 0}}
+.chatsheet .chatrules{background:var(--chip);border-radius:15px;padding:13px 15px;margin:14px 0 0;
+ font-size:.93rem;line-height:1.6}
+.chatsheet input[type=text],.chatsheet input[type=password]{
+ border:1px solid var(--line)!important;border-radius:13px!important;background:var(--bg)!important;
+ color:var(--ink)!important;padding:11px 13px!important;min-height:46px}
+.chatsheet .btn{border-radius:14px}
+.chatsheetdone{background:var(--brand);border-radius:15px;min-height:50px;
+ box-shadow:0 10px 26px rgba(79,70,229,.35)}
+.chatpanel .chatsheet .chatnotify button{background:var(--brand)}
+.chatwho b{color:var(--brand)}
+.chatnamerow input{border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);
+ padding:10px 13px;min-height:46px}
+.lightbox img{border-radius:16px}
+
+@media(prefers-reduced-motion:reduce){
+ .herofloat span,.badge.pulse{animation:none}
+ .card,.ev,.toolcard,.chip,.apply,.btn,.abtn,.cactbtn,.reactrow button{transition:none}
+ .toolbar.open,.calcbar.show,.cactions,.reactrow{animation:none}
+ html{scroll-behavior:auto}
+}
+@media print{
+ .herofloat,.tools{display:none!important}
+}
+
+/* header/nav/event polish fixes */
+.logo{white-space:nowrap;flex:0 0 auto}
+.appbtns{flex:0 0 auto}
+.themebtn,.fontbtn{white-space:nowrap;min-width:44px;text-align:center;font-size:1rem;padding:6px 12px}
+.fontbtn{font-weight:700}
+@media(max-width:420px){.logo{font-size:.95rem}.logomark{width:32px;height:32px}}
+.ev.soon-ev{border-color:#c7c9f5;background:var(--violetbg)}
+.ev.soon-ev .when{color:var(--brand2)}
+.ev.ev-k1.soon-ev .when{color:var(--teal)}
+@media(min-width:761px){
+ body{padding-right:112px}
+ .actionbar{right:16px;top:50%;bottom:auto;transform:translateY(-50%);width:80px;
+  border:1px solid var(--line);border-radius:26px;padding:12px 9px;
+  box-shadow:0 20px 50px rgba(25,27,46,.18)}
+ .calcbar{right:112px}
+ .newspanel{right:112px}
+}
+
 </style>
 </head>
 <body>
@@ -670,42 +1287,149 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <div class="nview"><div class="ntrack" id="newsTrack"></div></div>
 <button type="button" class="npause" id="newsPause" aria-label="খবর স্ক্রল থামান বা চালান" aria-pressed="false">⏸</button>
 </div>
-<header class="hero"><button type="button" class="themebtn" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান">🌙 ডার্ক</button><button type="button" class="fontbtn" id="fontBtn" aria-label="লেখার আকার বদলান">অ+ বড় লেখা</button><div class="wrap" style="padding-bottom:0">
-<h1>বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭</h1>
-<p>সব পাবলিক বিশ্ববিদ্যালয়, ইঞ্জিনিয়ারিং বিশ্ববিদ্যালয়, মেডিকেল, কৃষি গুচ্ছ আর GST গুচ্ছ — প্রতিটি ইউনিটের আবেদন শুরু, শেষ তারিখ, ফি, পরীক্ষার দিন, আসন আর যোগ্যতা এক জায়গায়।</p>
+<header class="hero"><div class="wrap" style="padding-bottom:0">
+<div class="appbar"><span class="logo"><span class="logomark" aria-hidden="true">🎓</span>ভর্তি তথ্য <b>২০২৬–২৭</b></span>
+<span class="appbtns"><button type="button" class="themebtn" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান">🌙</button><button type="button" class="fontbtn" id="fontBtn" aria-label="লেখার আকার বদলান">অ+</button></span></div>
+<div class="herofloat" aria-hidden="true"><span>DU</span><span>BUET</span><span>MBBS</span><span>GST</span><span>KUET</span></div>
+<h1>সব বিশ্ববিদ্যালয়ের ভর্তি,<br>এক জায়গায়।</h1>
+<p class="herosub">ডেডলাইন, ফি আর পরীক্ষার তারিখ — পরিষ্কার, গোছানো, সবসময় হালনাগাদ।</p>
+<div class="herosearch"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="বিশ্ববিদ্যালয়, ইউনিট বা বিষয় খুঁজুন…" aria-label="খুঁজুন"></div>
 <div class="stats" id="stats"></div>
 </div></header>
 <div class="wrap">
 
-<section class="block today" aria-labelledby="todayH">
-<h2 id="todayH">আজকের আপডেট — ২৪ ডিসেম্বর ২০২৬</h2>
-<ul style="margin:0;padding-left:20px">
+<section class="block today" id="todaySec" aria-labelledby="todayH">
+<details class="todaydetails"><summary><span id="todayH">📌 আজকের আপডেট</span><span class="todaydate">২৪ ডিসেম্বর ২০২৬</span><span class="chev" aria-hidden="true">›</span></summary>
+<ul class="todaylist">
 <li>জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের প্রবেশপত্র ডাউনলোড শুরু <b>২৫ ডিসেম্বর</b> থেকে — আসন ও শিফট কার্ডেই থাকবে।</li>
 <li>কৃষি গুচ্ছের প্রবেশপত্র ও আসনবিন্যাস <b>২৭ ডিসেম্বর</b> থেকে acas.edu.bd-তে; পরীক্ষা ২ জানুয়ারি সকাল ১১টা।</li>
 <li>ঢাকা বিশ্ববিদ্যালয়ের ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা <b>২৬ ডিসেম্বর</b>; বিজ্ঞান ইউনিটের ফল এখনো প্রকাশিত হয়নি।</li>
 <li>কুমিল্লা বিশ্ববিদ্যালয় ও বাংলাদেশ মেরিটাইম ইউনিভার্সিটির আবেদন শেষ <b>৩১ ডিসেম্বর</b> — সবচেয়ে কাছের ডেডলাইন।</li>
 <li>CUET-এর পূর্ণাঙ্গ বিজ্ঞপ্তি (আবেদনের তারিখ ও ফি) এখনো প্রকাশিত হয়নি; পরীক্ষা ২৩ জানুয়ারি চূড়ান্ত। IUT-এর বিজ্ঞপ্তিও বাকি।</li>
 <li>সাইটটি প্রতিদিন রাত ১২টায় (ঢাকার সময়) হালনাগাদ করা হয়। শেষ যাচাই: ২৪ ডিসেম্বর ২০২৬।</li>
-</ul>
+</ul></details>
 </section>
 
-<section class="block" aria-labelledby="next7H">
-<h2 id="next7H">সামনের ৭ দিন</h2>
-<p class="note" style="margin-top:0">আজ থেকে আগামী ৭ দিনে যেসব আবেদনের শেষ তারিখ, প্রবেশপত্র, পরীক্ষা ও ফলাফল আছে — কাছেরটা আগে।</p>
+<section class="block" id="next7Sec" aria-labelledby="next7H">
+<div class="sechead"><h2 id="next7H">🗓️ সামনের ৭ দিন</h2><p>ডেডলাইন · প্রবেশপত্র · পরীক্ষা · ফল</p></div>
 <div class="next7" id="next7"></div>
 <div class="sharebar">
-<span style="font-weight:700">বন্ধুদের পাঠান:</span>
-<button type="button" id="copySite">লিংক কপি করুন</button>
-<a id="waShare" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a>
-<a id="msShare" target="_blank" rel="noopener">Messenger-এ পাঠান</a>
+<span class="sharelabel">বন্ধুদের পাঠাও</span>
+<button type="button" id="copySite">🔗 লিংক কপি</button>
+<a id="waShare" target="_blank" rel="noopener">WhatsApp</a>
+<a id="msShare" target="_blank" rel="noopener">Messenger</a>
 <span class="note" id="copyMsg" role="status"></span>
 </div>
+</section>
+
+<div class="toolbar" role="search">
+<div class="searchrow">
+<button type="button" class="filterbtn" id="filterBtn" aria-expanded="false">⚙️ ফিল্টার<span class="fcount" id="filterCount" hidden></span></button>
+<select id="sort" aria-label="সাজানোর ধরন">
+<option value="deadline">আবেদনের শেষ তারিখ অনুযায়ী</option>
+<option value="exam">পরীক্ষার তারিখ অনুযায়ী</option>
+<option value="fee">ফি কম থেকে বেশি</option>
+<option value="name">নাম অনুযায়ী</option>
+</select>
+<select id="centre" aria-label="পরীক্ষার কেন্দ্রের শহর">
+<option value="all">সব কেন্দ্রের শহর</option>
+<option value="ঢাকা">কেন্দ্র: ঢাকা</option>
+<option value="রাজশাহী">কেন্দ্র: রাজশাহী</option>
+<option value="চট্টগ্রাম">কেন্দ্র: চট্টগ্রাম</option>
+<option value="খুলনা">কেন্দ্র: খুলনা</option>
+<option value="সিলেট">কেন্দ্র: সিলেট</option>
+<option value="কুমিল্লা">কেন্দ্র: কুমিল্লা</option>
+<option value="দিনাজপুর">কেন্দ্র: দিনাজপুর</option>
+</select>
+</div>
+<div class="chips" id="groupChips" role="group" aria-label="গ্রুপ ফিল্টার"></div>
+<div class="chips" id="catChips" role="group" aria-label="ধরন ফিল্টার"></div>
+<div class="chips" id="statusChips" role="group" aria-label="অবস্থা ফিল্টার"></div>
+<div class="chips"><button type="button" class="chip" id="openOnly" aria-pressed="false">⚡ শুধু খোলা</button></div>
+<button type="button" class="filterdone" id="filterDone">ফলাফল দেখুন</button>
+</div>
+
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden><span class="emptyicon" aria-hidden="true">🔍</span><b>কিছু পাওয়া যায়নি</b><span>ফিল্টার বদলে আবার চেষ্টা করো।</span></div>
+
+<section class="block" id="compareSec" aria-labelledby="cmpH" hidden>
+<div class="sechead"><h2 id="cmpH">⚖️ পাশাপাশি তুলনা</h2></div>
+<p class="note" style="margin-top:0" id="cmpHint">কার্ডে “তুলনা করুন” টিক দিয়ে ২–৩টি ইউনিট বেছে নিন।</p>
+<div class="cmpgrid" id="cmpGrid"></div>
+</section>
+
+<section class="block tools" id="toolsSec" aria-labelledby="toolsH">
+<div class="sechead"><h2 id="toolsH">🧰 তোমার টুলস</h2><p>পরিকল্পনার সবকিছু এক জায়গায়</p></div>
+<div class="toolsgrid">
+<a class="toolcard" href="#roadmapSec"><span class="toolicon">🗺️</span><b>রোডম্যাপ</b><span>তোমার সব তারিখ সাজানো</span></a>
+<a class="toolcard" href="#wizSec"><span class="toolicon">🧭</span><b>পরামর্শক</b><span>বাজেটে কোনগুলো ধরবে?</span></a>
+<a class="toolcard" href="#budSec"><span class="toolicon">💰</span><b>বাজেট</b><span>ফির হিসাব এক নজরে</span></a>
+<button type="button" class="toolcard" id="toolCompare"><span class="toolicon">⚖️</span><b>তুলনা</b><span>২–৩টি ইউনিট পাশাপাশি</span></button>
+<a class="toolcard" href="#calSec"><span class="toolicon">📅</span><b>ক্যালেন্ডার</b><span>কোন দিন কোন পরীক্ষা</span></a>
+<a class="toolcard" href="#eligSec"><span class="toolicon">✅</span><b>যোগ্যতা</b><span>GPA দিয়ে যাচাই</span></a>
+<a class="toolcard" href="#faqSec"><span class="toolicon">❓</span><b>জিজ্ঞাসা</b><span>সাধারণ প্রশ্নের উত্তর</span></a>
+<a class="toolcard" href="#checklistSec"><span class="toolicon">🎒</span><b>চেকলিস্ট</b><span>পরীক্ষার দিনের প্রস্তুতি</span></a>
+</div>
+</section>
+
+<section class="block" id="roadmapSec" aria-labelledby="roadH">
+<div class="sechead"><h2 id="roadH">🗺️ আমার রোডম্যাপ</h2><p>কার্ডে “রোডম্যাপ” টিক দিলেই এখানে সাজিয়ে উঠবে</p></div>
+<div id="roadBody"></div>
+<div class="sharebar">
+<button type="button" id="copyRoad">🔗 লিংক কপি</button>
+<a class="mini" id="waRoad" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" id="icsRoad">📅 ক্যালেন্ডার</button>
+<button type="button" id="printRoad">🖨️ প্রিন্ট / PDF</button>
+<button type="button" id="posterRoad">🖼️ পোস্টার</button>
+<button type="button" id="voiceRoad">🔊 শুনুন</button>
+<span class="note" id="roadMsg" role="status"></span>
+</div>
+</section>
+
+<section class="block" id="eligSec" aria-labelledby="eligH">
+<div class="sechead"><h2 id="eligH">✅ যোগ্যতা যাচাই</h2><p>GPA দিলে কার্ডে ব্যাজ দেখাবে · বিষয়ভিত্তিক শর্ত বিজ্ঞপ্তিতে মিলিয়ে নাও</p></div>
+<form class="eligform" id="eligForm">
+<label>SSC GPA<input type="number" id="ssc" step="0.01" min="0" max="5" placeholder="যেমন 4.50" required></label>
+<label>HSC GPA<input type="number" id="hsc" step="0.01" min="0" max="5" placeholder="যেমন 4.25" required></label>
+<label>গ্রুপ<select id="grp"><option value="sci">বিজ্ঞান</option><option value="art">মানবিক</option><option value="com">ব্যবসায় শিক্ষা</option></select></label>
+<button class="btn" type="submit">যাচাই করুন</button>
+<button class="btn" type="button" id="eligClear" style="background:var(--chip);color:var(--ink)">মুছুন</button>
+</form>
+<p id="eligOut" style="font-weight:600"></p>
+</section>
+
+<section class="block" id="calSec" aria-labelledby="calH">
+<div class="sechead"><h2 id="calH">📅 পরীক্ষার ক্যালেন্ডার</h2><p>রঙিন দিনে চাপ দিলে ওই দিনের পরীক্ষা দেখাবে</p></div>
+<div class="calmonths" id="cal"></div>
+</section>
+
+<section class="block" id="wizSec" aria-labelledby="wizH">
+<div class="sechead"><h2 id="wizH">🧭 কোনগুলোতে আবেদন করব?</h2><p>গ্রুপ · GPA · বাজেট দাও, তালিকা সাজিয়ে দিই</p></div>
+<form class="eligform" id="wizForm">
+<label>গ্রুপ<select id="wGrp"><option value="sci">বিজ্ঞান</option><option value="art">মানবিক</option><option value="com">ব্যবসায় শিক্ষা</option></select></label>
+<label>SSC GPA<input type="number" id="wSsc" step="0.01" min="0" max="5" placeholder="4.50" required></label>
+<label>HSC GPA<input type="number" id="wHsc" step="0.01" min="0" max="5" placeholder="4.25" required></label>
+<label>বাজেট (টাকা)<input type="number" id="wBudget" step="100" min="0" placeholder="5000" required></label>
+<label>পছন্দের কেন্দ্র<select id="wCentre"><option value="">যেকোনো</option><option>ঢাকা</option><option>রাজশাহী</option><option>চট্টগ্রাম</option><option>খুলনা</option><option>সিলেট</option><option>কুমিল্লা</option><option>দিনাজপুর</option></select></label>
+<button class="btn" type="submit">তালিকা সাজান</button>
+</form>
+<div id="wizOut"></div>
+</section>
+
+<section class="block" id="budSec" aria-labelledby="budH">
+<div class="sechead"><h2 id="budH">💰 বাজেট পরিকল্পনা</h2><p>তোমার তালিকা বাজেটে ধরছে তো?</p></div>
+<form class="eligform" id="budForm">
+<label>বাজেট (টাকা)<input type="number" id="budAmt" step="100" min="0" placeholder="5000" required></label>
+<button class="btn" type="submit">হিসাব করুন</button>
+</form>
+<div id="budOut"></div>
 </section>
 
 <section class="block" id="funSec" aria-labelledby="funH">
 <div class="funhead">
 <h2 id="funH">🎮 মজার কর্নার</h2>
-<p>পড়ার ফাঁকে একটু মজা — স্বপ্নের ক্যাম্পাস কার্ড বানাও, কুইজ খেলো, বন্ধুদের সঙ্গে পড়তে বসো, চান্স মাপো আর আজকের ভাগ্য দেখো!</p>
+<p>পড়ার ফাঁকে একটু মজা ✨</p>
 </div>
 <div class="funtabs" role="tablist" aria-label="মজার কর্নারের অংশ">
 <button type="button" class="funtab" role="tab" id="tab-dream" aria-selected="true" aria-controls="panel-dream" data-panel="panel-dream">🎓 Dream Card</button>
@@ -717,7 +1441,7 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 
 <div class="funpanel" id="panel-dream" role="tabpanel" aria-labelledby="tab-dream">
 <h3>🎓 Dream Campus Card</h3>
-<p class="note">নাম আর স্বপ্নের বিশ্ববিদ্যালয় বাছো — তোমার নামে ঝকঝকে কার্ড তৈরি! ডাউনলোড করে Facebook/WhatsApp-এ শেয়ার করো, বন্ধুদেরও বানাতে বলো।</p>
+<p class="note">নাম আর স্বপ্নের বিশ্ববিদ্যালয় বাছো — কার্ড তৈরি!</p>
 <div class="dreamwrap">
 <form class="funform" id="dreamForm">
 <label>তোমার নাম<input type="text" id="dreamName" maxlength="30" placeholder="যেমন: হামিম" autocomplete="nickname"></label>
@@ -739,13 +1463,13 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 
 <div class="funpanel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
 <h3>🧠 কোন University তোমার জন্য?</h3>
-<p class="note">১০টা মজার প্রশ্নের উত্তর দাও — তোমার স্বভাবের সঙ্গে কোন বিশ্ববিদ্যালয় সবচেয়ে বেশি মেলে, জেনে নাও!</p>
+<p class="note">১০টা প্রশ্ন — কোন বিশ্ববিদ্যালয় তোমার জন্য?</p>
 <div id="quizBody"></div>
 </div>
 
 <div class="funpanel" id="panel-study" role="tabpanel" aria-labelledby="tab-study" hidden>
 <h3>📚 Live Study Room</h3>
-<p class="note">২৫ মিনিট মন দিয়ে পড়ো, তারপর ৫ মিনিট বিরতি — এই হলো Pomodoro নিয়ম। টাইমার চালু করলেই তোমার নাম “এখন কে পড়ছে” তালিকায় উঠবে, বন্ধুরাও দেখতে পাবে!</p>
+<p class="note">২৫ মিনিট পড়া, ৫ মিনিট বিরতি — বন্ধুদের সঙ্গে লাইভ।</p>
 <div class="studywrap">
 <div class="timer-ring" id="studyRing" role="timer" aria-label="পড়ার টাইমার">
 <span class="ttime" id="studyTime">২৫:০০</span>
@@ -771,12 +1495,12 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 
 <div class="funpanel" id="panel-chance" role="tabpanel" aria-labelledby="tab-chance" hidden>
 <h3>🎯 Chance Meter</h3>
-<p class="note">SSC/HSC GPA আর ভর্তি পরীক্ষায় আশা করা নম্বর (%) দাও — কোন ধরনের বিশ্ববিদ্যালয়ে তোমার চান্স কেমন হতে পারে, মিটার দেখাবে।</p>
+<p class="note">GPA আর আশা করা নম্বর দাও — চান্স দেখো।</p>
 <form class="funform chanceform" id="chanceForm">
 <label>SSC GPA<input type="number" id="chanceSsc" step="0.01" min="0" max="5" placeholder="যেমন 5.00" required></label>
 <label>HSC GPA<input type="number" id="chanceHsc" step="0.01" min="0" max="5" placeholder="যেমন 4.75" required></label>
 <label>পরীক্ষায় আশা করা নম্বর: <b id="chanceMarksOut">৭০%</b><input type="range" id="chanceMarks" min="30" max="100" step="1" value="70"></label>
-<button class="btn" type="submit" style="background:linear-gradient(120deg,#7c3aed,#db2777)">🎯 চান্স মাপো</button>
+<button class="btn" type="submit">🎯 চান্স মাপো</button>
 </form>
 <div id="chanceOut"></div>
 <p class="warnbox" style="margin-bottom:0">⚠️ <b>এটা শুধুই আনুমানিক ধারণা, কোনো গ্যারান্টি না।</b> আসল চান্স নির্ভর করে ওই বছরের প্রশ্ন, কাট মার্ক, আসন আর প্রতিযোগীদের ওপর। যোগ্যতার শর্ত (বিষয়ভিত্তিক GPA ইত্যাদি) অফিসিয়াল বিজ্ঞপ্তিতে অবশ্যই মিলিয়ে নাও।</p>
@@ -784,113 +1508,16 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 
 <div class="funpanel" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden>
 <h3>🔮 Admission Fortune — আজকের ভাগ্য</h3>
-<p class="note">প্রতিদিন তোমার জন্য একটা করে মজার ভাগ্য — সারাদিন একই থাকবে, কাল আবার নতুন! বন্ধুদের সঙ্গে মিলিয়ে দেখো কার ভাগ্য কেমন।</p>
+<p class="note">প্রতিদিন একটা করে ভাগ্য 🔮</p>
 <div style="text-align:center">
-<button type="button" class="btn" id="fortuneBtn" style="background:linear-gradient(120deg,#7c3aed,#db2777);font-size:1.05rem;padding:12px 26px">🔮 আজকের ভাগ্য দেখো</button>
+<button type="button" class="btn" id="fortuneBtn" style="font-size:1.05rem;padding:12px 26px">🔮 আজকের ভাগ্য দেখো</button>
 </div>
 <div id="fortuneOut"></div>
 </div>
 </section>
 
-<div class="toolbar" role="search">
-<div class="searchrow">
-<input type="search" id="q" placeholder="খুঁজুন — বিশ্ববিদ্যালয়, ইউনিট বা বিষয় (যেমন: BUET, CSE, Pharmacy, Law, আইন)" aria-label="খুঁজুন">
-<button type="button" class="filterbtn" id="filterBtn" aria-expanded="false">⚙️ ফিল্টার<span class="fcount" id="filterCount" hidden></span></button>
-<select id="sort" aria-label="সাজানোর ধরন">
-<option value="deadline">আবেদনের শেষ তারিখ অনুযায়ী</option>
-<option value="exam">পরীক্ষার তারিখ অনুযায়ী</option>
-<option value="fee">ফি কম থেকে বেশি</option>
-<option value="name">নাম অনুযায়ী</option>
-</select>
-<select id="centre" aria-label="পরীক্ষার কেন্দ্রের শহর">
-<option value="all">সব কেন্দ্রের শহর</option>
-<option value="ঢাকা">কেন্দ্র: ঢাকা</option>
-<option value="রাজশাহী">কেন্দ্র: রাজশাহী</option>
-<option value="চট্টগ্রাম">কেন্দ্র: চট্টগ্রাম</option>
-<option value="খুলনা">কেন্দ্র: খুলনা</option>
-<option value="সিলেট">কেন্দ্র: সিলেট</option>
-<option value="কুমিল্লা">কেন্দ্র: কুমিল্লা</option>
-<option value="দিনাজপুর">কেন্দ্র: দিনাজপুর</option>
-</select>
-</div>
-<div class="chips" id="groupChips" role="group" aria-label="গ্রুপ ফিল্টার"></div>
-<div class="chips" id="catChips" role="group" aria-label="ধরন ফিল্টার"></div>
-<div class="chips" id="statusChips" role="group" aria-label="অবস্থা ফিল্টার"></div>
-<div class="chips"><button type="button" class="chip" id="openOnly" aria-pressed="false">⚡ শুধু খোলা গুলো (ফিসহ, ডেডলাইন অনুযায়ী)</button></div>
-<button type="button" class="filterdone" id="filterDone">ফলাফল দেখুন</button>
-</div>
-
-<p class="count" id="count"></p>
-<div class="grid" id="grid"></div>
-<p class="empty" id="empty" hidden>কিছু পাওয়া যায়নি। ফিল্টার বদলে আবার চেষ্টা করুন।</p>
-
-<section class="block" id="compareSec" aria-labelledby="cmpH" hidden>
-<h2 id="cmpH">পাশাপাশি তুলনা</h2>
-<p class="note" style="margin-top:0" id="cmpHint">কার্ডে “তুলনা করুন” টিক দিয়ে ২–৩টি ইউনিট বেছে নিন।</p>
-<div class="cmpgrid" id="cmpGrid"></div>
-</section>
-
-<section class="block" id="roadmapSec" aria-labelledby="roadH">
-<h2 id="roadH">আমার রোডম্যাপ</h2>
-<p class="note" style="margin-top:0">যেসব বিশ্ববিদ্যালয়/ইউনিটে পরীক্ষা দিতে চান, সেগুলোর কার্ডে <b>“রোডম্যাপে যোগ”</b> টিক দিন — আবেদনের শেষ দিন, প্রবেশপত্র, পরীক্ষা ও ফলাফল তারিখ অনুযায়ী সাজিয়ে আপনার ব্যক্তিগত রোডম্যাপ এখানেই তৈরি হবে, মোট ফি আর পরের ধাপসহ।</p>
-<div id="roadBody"></div>
-<div class="sharebar">
-<button type="button" id="copyRoad">রোডম্যাপের লিংক কপি</button>
-<a class="mini" id="waRoad" target="_blank" rel="noopener">WhatsApp-এ রোডম্যাপ</a>
-<button type="button" id="icsRoad">ক্যালেন্ডারে যোগ (.ics)</button>
-<button type="button" id="printRoad">প্রিন্ট / PDF</button>
-<button type="button" id="posterRoad">পোস্টার ছবি (PNG)</button>
-<button type="button" id="voiceRoad">🔊 শুনুন</button>
-<span class="note" id="roadMsg" role="status"></span>
-</div>
-</section>
-
-<section class="block" aria-labelledby="eligH">
-<h2 id="eligH">যোগ্যতা যাচাই (GPA দিয়ে)</h2>
-<p class="note" style="margin-top:0">SSC ও HSC-এর GPA (চতুর্থ বিষয়সহ) আর গ্রুপ দিন — কোন কোন ইউনিটে আবেদন করা যাবে তা কার্ডে নীল ব্যাজে দেখাবে। বিষয়ভিত্তিক শর্ত (যেমন মেডিকেলে জীববিজ্ঞান, ইঞ্জিনিয়ারিংয়ে উচ্চতর গণিত) আলাদা করে মিলিয়ে নিতে হবে।</p>
-<form class="eligform" id="eligForm">
-<label>SSC GPA<input type="number" id="ssc" step="0.01" min="0" max="5" placeholder="যেমন 4.50" required></label>
-<label>HSC GPA<input type="number" id="hsc" step="0.01" min="0" max="5" placeholder="যেমন 4.25" required></label>
-<label>গ্রুপ<select id="grp"><option value="sci">বিজ্ঞান</option><option value="art">মানবিক</option><option value="com">ব্যবসায় শিক্ষা</option></select></label>
-<button class="btn" type="submit">যাচাই করুন</button>
-<button class="btn" type="button" id="eligClear" style="background:var(--chip);color:var(--ink)">মুছুন</button>
-</form>
-<p id="eligOut" style="font-weight:600"></p>
-</section>
-
-<section class="block" aria-labelledby="calH">
-<h2 id="calH">পরীক্ষার ক্যালেন্ডার</h2>
-<p class="note" style="margin-top:0">সবুজ দিনে পরীক্ষা আছে — দিনে চাপ দিলে ওই দিনের পরীক্ষাগুলোই দেখাবে। লাল ঘেরা দিনটি আজ।</p>
-<div class="calmonths" id="cal"></div>
-</section>
-
-<section class="block" aria-labelledby="wizH">
-<h2 id="wizH">কোনগুলোতে আবেদন করব? — পরামর্শক</h2>
-<p class="note" style="margin-top:0">গ্রুপ, GPA, বাজেট আর পছন্দের কেন্দ্রের শহর দিন — আবেদন চলছে এমন ইউনিট থেকে বাজেটের মধ্যে, একই দিনে পরীক্ষার সংঘর্ষ ছাড়া একটি সম্ভাব্য তালিকা সাজিয়ে দেবে। এটি শুধু পরামর্শ; যোগ্যতা বা আসনের নিশ্চয়তা নয় — বিষয়ভিত্তিক শর্ত অফিসিয়াল বিজ্ঞপ্তিতে মিলিয়ে নিন।</p>
-<form class="eligform" id="wizForm">
-<label>গ্রুপ<select id="wGrp"><option value="sci">বিজ্ঞান</option><option value="art">মানবিক</option><option value="com">ব্যবসায় শিক্ষা</option></select></label>
-<label>SSC GPA<input type="number" id="wSsc" step="0.01" min="0" max="5" placeholder="4.50" required></label>
-<label>HSC GPA<input type="number" id="wHsc" step="0.01" min="0" max="5" placeholder="4.25" required></label>
-<label>বাজেট (টাকা)<input type="number" id="wBudget" step="100" min="0" placeholder="5000" required></label>
-<label>পছন্দের কেন্দ্র<select id="wCentre"><option value="">যেকোনো</option><option>ঢাকা</option><option>রাজশাহী</option><option>চট্টগ্রাম</option><option>খুলনা</option><option>সিলেট</option><option>কুমিল্লা</option><option>দিনাজপুর</option></select></label>
-<button class="btn" type="submit">তালিকা সাজান</button>
-</form>
-<div id="wizOut"></div>
-</section>
-
-<section class="block" aria-labelledby="budH">
-<h2 id="budH">বাজেট পরিকল্পনা</h2>
-<p class="note" style="margin-top:0">বাজেট লিখলেই দেখাবে আপনার রোডম্যাপের তালিকা বাজেটে ধরছে কিনা, কত বাকি থাকবে, আর আবেদন চলছে এমন সবচেয়ে কম ফির ইউনিটগুলোর মধ্যে কোনগুলো এই বাজেটে ধরে।</p>
-<form class="eligform" id="budForm">
-<label>বাজেট (টাকা)<input type="number" id="budAmt" step="100" min="0" placeholder="5000" required></label>
-<button class="btn" type="submit">হিসাব করুন</button>
-</form>
-<div id="budOut"></div>
-</section>
-
-<section class="block" aria-labelledby="faqH">
-<h2 id="faqH">সাধারণ জিজ্ঞাসা</h2>
-<p class="note" style="margin-top:0">নিচের উত্তরগুলো সাধারণ ধারণা — প্রতিটি বিশ্ববিদ্যালয়ের অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত, আবেদনের আগে অবশ্যই মিলিয়ে নিন।</p>
+<section class="block" id="faqSec" aria-labelledby="faqH">
+<div class="sechead"><h2 id="faqH">❓ সাধারণ জিজ্ঞাসা</h2><p>অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত</p></div>
 <details class="faq"><summary>ছবি ও স্বাক্ষর কেমন লাগবে?</summary><p>সাধারণত সাম্প্রতিক রঙিন পাসপোর্ট সাইজের ছবি (সাদা/হালকা পটভূমি) ও নিজের স্বাক্ষরের স্ক্যান লাগে। আকার ও ফাইল সাইজ প্রতিটি পোর্টালে আলাদা করে লেখা থাকে — আপলোডের আগে ওই নির্দেশনা দেখুন। ছবি বাতিল হলে সাধারণত সংশোধনের সুযোগ দেওয়া হয়, তবে সময়সীমা থাকে।</p></details>
 <details class="faq"><summary>ফি কীভাবে পরিশোধ করব?</summary><p>বেশিরভাগ বিশ্ববিদ্যালয়ে মোবাইল ব্যাংকিং (বিকাশ/নগদ/রকেট), কার্ড বা ব্যাংকের মাধ্যমে অনলাইনে ফি দেওয়া যায়। কোন মাধ্যমে দেওয়া যাবে তা পেমেন্ট পেজেই দেখা যাবে — বিজ্ঞপ্তিতে লেখা থাকলেও পেমেন্ট পেজে মিলিয়ে নিন। পরিশোধের পর রসিদ/ট্রানজ্যাকশন আইডি সংরক্ষণ করুন।</p></details>
 <details class="faq"><summary>প্রবেশপত্র হারিয়ে গেলে কী করব?</summary><p>প্রায় সব বিশ্ববিদ্যালয়েই আবেদন পোর্টালে লগইন করে প্রবেশপত্র আবার ডাউনলোড করা যায়। তাই ইউজার আইডি ও পাসওয়ার্ড যত্নে রাখুন, আর প্রবেশপত্রের একাধিক প্রিন্ট ও ফোনে ছবি রাখুন।</p></details>
@@ -899,9 +1526,8 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <details class="faq"><summary>আবেদন করে ফি না দিলে কী হবে?</summary><p>সাধারণত ফি পরিশোধ না করলে আবেদন সম্পূর্ণ হয় না এবং প্রবেশপত্র পাওয়া যায় না। ফি দেওয়ার শেষ তারিখ আবেদনের শেষ তারিখের চেয়ে আলাদা হতে পারে — দুটোই খেয়াল রাখুন।</p></details>
 </section>
 
-<section class="block" aria-labelledby="examDayH">
-<h2 id="examDayH">পরীক্ষার দিনের চেকলিস্ট</h2>
-<p class="note" style="margin-top:0">এগুলো সাধারণ ধারণা — প্রতিটি বিশ্ববিদ্যালয়ের নিজের বিজ্ঞপ্তি/প্রবেশপত্রে যা লেখা আছে, সেটাই চূড়ান্ত। যাওয়ার আগে অবশ্যই মিলিয়ে নিন।</p>
+<section class="block" id="checklistSec" aria-labelledby="examDayH">
+<div class="sechead"><h2 id="examDayH">🎒 পরীক্ষার দিনের চেকলিস্ট</h2><p>প্রবেশপত্রের নির্দেশনাই চূড়ান্ত</p></div>
 <ul class="checklist">
 <li>প্রবেশপত্র (admit card) — রঙিন প্রিন্ট, প্রয়োজনে ২ কপি</li>
 <li>HSC পরীক্ষার প্রবেশপত্র বা রেজিস্ট্রেশন কার্ড (মূল কপি)</li>
@@ -916,17 +1542,15 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 </ul>
 </section>
 
-<section class="block" aria-labelledby="gstH">
-<h2 id="gstH">GST গুচ্ছের ২৩টি বিশ্ববিদ্যালয়</h2>
-<p class="note">একটি পরীক্ষা দিয়েই এই ২৩টি বিশ্ববিদ্যালয়ে ভর্তির সুযোগ। ফল প্রকাশের পর আলাদা করে বিশ্ববিদ্যালয় ও বিষয়ের পছন্দক্রম দিতে হয় — ওই ধাপটি ভুলে গেলে আসন হারাবেন।</p>
+<section class="block" id="gstSec" aria-labelledby="gstH">
+<div class="sechead"><h2 id="gstH">🏛️ GST গুচ্ছের ২৩টি বিশ্ববিদ্যালয়</h2><p>এক পরীক্ষায় ২৩ বিশ্ববিদ্যালয় · ফলের পর পছন্দক্রম দিতে ভুলো না</p></div>
 <ol class="members" id="gstList"></ol>
-<h2 style="margin-top:18px">কৃষি গুচ্ছের ৯টি বিশ্ববিদ্যালয় (মোট ৩,৭৯৫ আসন)</h2>
+<div class="sechead sub"><h2>🌾 কৃষি গুচ্ছের ৯টি বিশ্ববিদ্যালয়</h2><p>মোট ৩,৭৯৫ আসন</p></div>
 <ol class="members" id="agriList"></ol>
 </section>
 
 <footer>
 <p><b>খেয়াল রাখুন:</b> তারিখ ও ফি বিশ্ববিদ্যালয়ের অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী দেওয়া হয়েছে, তবে বিজ্ঞপ্তি বদলাতে পারে। টাকা পাঠানোর আগে প্রতিটি কার্ডের অফিসিয়াল আবেদন লিংকে গিয়ে তারিখ ও ফি মিলিয়ে নিন। যেখানে “যাচাই চলছে” লেখা, সেখানে তথ্য এখনো নিশ্চিত হয়নি — অনুমান করে কিছু বসানো হয়নি। সার্ভিস চার্জের কারণে পরিশোধের সময় ফি কিছুটা বেশি হতে পারে।</p>
-<p>আপনার “আবেদন করেছি” টিক ও ফি হিসাবের তালিকা শুধু আপনার নিজের ব্রাউজারেই থাকে। তবে নিচের বার থেকে “তালিকার লিংক কপি” করলে সেই লিংকে আপনার বাছাই করা ইউনিটগুলো থাকবে — বন্ধুকে পাঠালে সে একই তালিকা দেখতে পাবে।</p>
 <p><b>ভুল দেখলে জানান:</b> কোনো তারিখ, ফি বা তথ্য ভুল মনে হলে <a href="https://github.com/smhamim2007-arch/smhamim2007-arch.github.io/issues/new" target="_blank" rel="noopener">এখানে জানান (GitHub)</a> — অফিসিয়াল বিজ্ঞপ্তির লিংকসহ জানালে দ্রুত ঠিক করা যাবে।</p>
 </footer>
 </div>
@@ -944,24 +1568,23 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <button type="button" id="calcClear">তালিকা মুছুন</button>
 </div>
 </div>
-<nav class="actionbar" aria-label="খবর, আড্ডা ও রোডম্যাপ">
+<nav class="actionbar" aria-label="প্রধান নেভিগেশন">
+<button type="button" class="abtn abtn-home" id="topBtn" aria-label="হোমে যান"><span class="aicon" aria-hidden="true">🏠</span><span>হোম</span></button>
 <button type="button" class="abtn abtn-news" id="newsBtn" aria-haspopup="dialog" aria-expanded="false"><span class="aicon" aria-hidden="true">📰</span><span>খবর</span><span class="acount" id="newsCount" aria-label="আজকের খবরের সংখ্যা"></span></button>
 <button type="button" class="abtn abtn-chat" id="chatFab" aria-haspopup="dialog" aria-expanded="false"><span class="aicon" aria-hidden="true">💬</span><span>আড্ডা</span><span class="cbadge" id="chatBadge" aria-label="না-পড়া বার্তা"></span></button>
 <button type="button" class="abtn abtn-fun" id="funBtn"><span class="aicon" aria-hidden="true">🎮</span><span>মজা</span></button>
 <button type="button" class="abtn abtn-road" id="roadBtn"><span class="aicon" aria-hidden="true">🗺️</span><span>রোডম্যাপ</span></button>
-<button type="button" class="abtn abtn-top" id="topBtn" aria-label="উপরে যান"><span class="aicon" aria-hidden="true">⬆️</span><span>উপরে</span></button>
 </nav>
 <div class="newsbackdrop" id="newsBackdrop"></div>
 <section class="newspanel" id="newsPanel" role="dialog" aria-modal="false" aria-labelledby="newsH" hidden>
 <div class="newshead">
 <div>
 <h2 id="newsH">📰 আজকের আলোচিত খবর</h2>
-<p>২৪ ডিসেম্বর ২০২৬ · প্রতি ৬ ঘণ্টায় হালনাগাদ (সকাল ৬টা, দুপুর ১২টা, সন্ধ্যা ৬টা, রাত ১২টা)</p>
+<p>২৪ ডিসেম্বর ২০২৬ · প্রতি ৬ ঘণ্টায় হালনাগাদ</p>
 </div>
 <button type="button" class="newsclose" id="newsClose" aria-label="খবর বন্ধ করুন">✕</button>
 </div>
 <div class="newsbody">
-<p class="note">সব বিশ্ববিদ্যালয়ের আজকের সবচেয়ে আলোচিত ভর্তি খবর একসঙ্গে। শিরোনামে চাপ দিলে মূল খবর/বিজ্ঞপ্তি খুলবে।</p>
 <ol class="newslist" id="newsList"></ol>
 </div>
 </section>
@@ -1064,8 +1687,8 @@ canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:
 <div class="chatbarrow">
 <button type="button" class="chatattach" id="chatAttachBtn" aria-label="ছবি বা ভিডিও পাঠান" title="ছবি / ভিডিও পাঠান">📎</button>
 <button type="button" class="chatemoji" id="chatEmojiBtn" aria-label="ইমোজি যোগ করুন" aria-expanded="false">😀</button>
-<textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন… (📎 ছবি/ভিডিও, @ ট্যাগ)" aria-label="বার্তা লিখুন" aria-controls="chatMentionPick" aria-expanded="false"></textarea>
-<button type="submit" class="chatsend" id="chatSend">পাঠান ➤</button>
+<textarea id="chatInput" rows="1" maxlength="500" placeholder="বার্তা লিখুন…" aria-label="বার্তা লিখুন" aria-controls="chatMentionPick" aria-expanded="false"></textarea>
+<button type="submit" class="chatsend" id="chatSend" aria-label="বার্তা পাঠান" title="পাঠান">➤</button>
 </div>
 <div class="ccount"><span id="chatCount">০</span>/৫০০</div>
 </form>
@@ -1261,9 +1884,9 @@ var SYN={pharmacy:"ফার্মেসি",law:"আইন",english:"ইংর�
 function queryTerms(q){
  return q.split(/\s+/).filter(Boolean).map(function(w){return SYN[w]||w;});
 }
-var GROUPS=[["all","সব গ্রুপ"],["sci","বিজ্ঞান"],["art","মানবিক"],["com","ব্যবসায় শিক্ষা"]];
-var CATS=[["all","সব ধরন"],["general","সাধারণ বিশ্ববিদ্যালয়"],["engineering","ইঞ্জিনিয়ারিং"],["medical","মেডিকেল"],["cluster","গুচ্ছ (GST/কৃষি)"]];
-var STATS=[["all","সব অবস্থা"],["open","আবেদন চলছে"],["closed","আবেদন শেষ, পরীক্ষা বাকি"],["done","পরীক্ষা হয়ে গেছে"],["verify","যাচাই চলছে"]];
+var GROUPS=[["all","সব"],["sci","বিজ্ঞান"],["art","মানবিক"],["com","ব্যবসায় শিক্ষা"]];
+var CATS=[["all","সব"],["general","সাধারণ"],["engineering","ইঞ্জিনিয়ারিং"],["medical","মেডিকেল"],["cluster","গুচ্ছ"]];
+var STATS=[["all","সব"],["open","খোলা"],["closed","শেষ · পরীক্ষা বাকি"],["done","পরীক্ষা শেষ"],["verify","যাচাই চলছে"]];
 function chips(el,items,key){
  el.innerHTML="";
  items.forEach(function(it){
@@ -1378,18 +2001,18 @@ document.getElementById("roadBtn").addEventListener("click",function(){
 function badge(r){
  var st=status(r),de=daysTo(r.end),dx=daysTo(r.exam),out="";
  if(st==="open"){
-  if(de===0)out='<span class="badge urgent">আজই আবেদনের শেষ দিন!</span>';
-  else if(de<=3)out='<span class="badge urgent">আবেদনের আর মাত্র '+bn(de)+' দিন বাকি</span>';
-  else if(de<=7)out='<span class="badge soon">আবেদনের আর '+bn(de)+' দিন বাকি</span>';
-  else out='<span class="badge open">আবেদন চলছে — আর '+bn(de)+' দিন</span>';
- }else if(st==="upcoming")out='<span class="badge soon">আবেদন শুরু '+fmtD(r.start)+'</span>';
- else if(st==="closed")out='<span class="badge closed">আবেদন শেষ</span>'+(dx!==null?' <span class="badge soon">পরীক্ষার আর '+bn(dx)+' দিন</span>':"");
- else if(st==="done")out='<span class="badge closed">পরীক্ষা হয়ে গেছে</span>';
- else out='<span class="badge verify">বিজ্ঞপ্তি যাচাই চলছে</span>';
+  if(de===0)out='<span class="badge urgent pulse">⏰ আজই শেষ দিন</span>';
+  else if(de<=3)out='<span class="badge urgent pulse">⏰ আর '+bn(de)+' দিন</span>';
+  else if(de<=7)out='<span class="badge soon">⏳ আর '+bn(de)+' দিন</span>';
+  else out='<span class="badge open">● খোলা · আর '+bn(de)+' দিন</span>';
+ }else if(st==="upcoming")out='<span class="badge soon">শুরু '+fmtD(r.start)+'</span>';
+ else if(st==="closed")out='<span class="badge closed">আবেদন শেষ</span>'+(dx!==null&&dx>=0?' <span class="badge exam">📝 পরীক্ষা আর '+bn(dx)+' দিন</span>':"");
+ else if(st==="done")out='<span class="badge closed">পরীক্ষা শেষ</span>';
+ else out='<span class="badge verify">যাচাই চলছে</span>';
  if(r.ver&&st!=="verify")out+=' <span class="badge verify">কিছু তথ্য যাচাই চলছে</span>';
  var e=eligOf(r);
- if(e==="yes")out+=' <span class="badge eligok">আপনার GPA-তে আবেদন করা যাবে</span>';
- else if(e==="no")out+=' <span class="badge closed">GPA/গ্রুপে মিলছে না</span>';
+ if(e==="yes")out+=' <span class="badge eligok">✓ GPA-তে হবে</span>';
+ else if(e==="no")out+=' <span class="badge closed">GPA মিলছে না</span>';
  else if(e==="unknown")out+=' <span class="badge verify">যোগ্যতা যাচাই চলছে</span>';
  return out;
 }
@@ -1400,34 +2023,43 @@ function card(r){
  var examTxt=r.exam?fmtD(r.exam)+(r.time?' <span class="note">('+esc(r.time)+')</span>':""):(r.time?esc(r.time):"যাচাই চলছে");
  var eligTxt=(r.mt!=null)?"SSC+HSC মোট কমপক্ষে "+bn(r.mt.toFixed(2))+(r.me?", প্রতি পরীক্ষায় কমপক্ষে "+bn(r.me.toFixed(2)):""):"যাচাই চলছে — বিজ্ঞপ্তিতে দেখুন";
  var applyBtn=(st==="open"||st==="upcoming")
-  ?'<a class="apply" href="'+esc(r.link)+'" target="_blank" rel="noopener">অফিসিয়াল আবেদন লিংক</a>'
-  :'<a class="apply" href="'+esc(r.link)+'" target="_blank" rel="noopener" style="background:var(--chip);color:var(--ink)">অফিসিয়াল ওয়েবসাইট</a>';
+  ?'<a class="apply" href="'+esc(r.link)+'" target="_blank" rel="noopener">আবেদন করো ↗</a>'
+  :'<a class="apply ghost" href="'+esc(r.link)+'" target="_blank" rel="noopener">ওয়েবসাইট ↗</a>';
+ var deadline=r.end?fmtD(r.end):"যাচাই চলছে";
+ var feeTxt=r.fee!=null?taka(r.fee):"যাচাই চলছে";
+ var examShort=r.exam?fmtD(r.exam):"যাচাই চলছে";
  return '<article class="card'+(applied.has(r.id)?" done":"")+'">'
- +'<h3>'+esc(r.u)+'<br><span class="unit">'+esc(r.unit)+'</span></h3>'
+ +'<div class="cardhead"><h3>'+esc(r.u)+'</h3><span class="unit">'+esc(r.unit)+'</span></div>'
  +'<div class="badges">'+badge(r)+'</div>'
+ +'<div class="facts">'
+ +'<div class="fact"><span class="fic" aria-hidden="true">📅</span><small>শেষ তারিখ</small><b>'+deadline+'</b></div>'
+ +'<div class="fact"><span class="fic" aria-hidden="true">💰</span><small>ফি</small><b>'+feeTxt+'</b></div>'
+ +'<div class="fact"><span class="fic" aria-hidden="true">📝</span><small>পরীক্ষা</small><b>'+examShort+'</b></div>'
+ +'</div>'
+ +'<details class="cardmore"><summary>বিস্তারিত<span class="chev" aria-hidden="true">›</span></summary>'
  +'<dl class="rows">'
  +row("আবেদন",appWindow)
- +row("আবেদন ফি",r.fee!=null?'<span class="fee">'+taka(r.fee)+'</span>':"যাচাই চলছে")
  +row("পরীক্ষা",examTxt)
  +row("আসন",r.seats!=null?esc(bn(r.seats)):"যাচাই চলছে")
  +row("বিষয়",esc(r.subj))
  +row("যোগ্যতা",eligTxt)
  +row("প্রশ্নের ধরন",patternOf(r)?esc(patternOf(r)):"")
- +row("পরীক্ষার কেন্দ্র",centreOf(r)?esc(centreOf(r).join(", ")):"")
+ +row("কেন্দ্র",centreOf(r)?esc(centreOf(r).join(", ")):"")
  +row("প্রবেশপত্র",r.admit?esc(r.admit):"")
  +row("ফলাফল",r.result?esc(r.result):"")
  +'</dl>'
- +(r.note?'<p class="note" style="margin:0">'+esc(r.note)+'</p>':"")
+ +(r.note?'<p class="note cardnote">'+esc(r.note)+'</p>':"")
+ +'<p class="src">শেষ যাচাই: ২৪ ডিসেম্বর ২০২৬ · <a href="'+esc(r.link)+'" target="_blank" rel="noopener">অফিসিয়াল সূত্র</a>'
  +(/(গুচ্ছ|জাতীয় পরীক্ষা|জাতীয় বিশ্ববিদ্যালয়)/.test(r.u)?"":
-   '<p class="src" style="margin:0"><a href="https://www.google.com/maps/search/?api=1&query='+
+   ' · <a href="https://www.google.com/maps/search/?api=1&query='+
    encodeURIComponent(r.u.split(" (")[0]+" Bangladesh")+
-   '" target="_blank" rel="noopener">মানচিত্রে ক্যাম্পাস দেখুন</a></p>')
- +'<p class="src" style="margin:0">শেষ যাচাই: ২৪ ডিসেম্বর ২০২৬ · <a href="'+esc(r.link)+'" target="_blank" rel="noopener">অফিসিয়াল সূত্র</a></p>'
+   '" target="_blank" rel="noopener">ক্যাম্পাসের মানচিত্র</a>')
+ +'</p></details>'
  +'<div class="cardfoot">'+applyBtn
- +'<label class="tick"><input type="checkbox" data-pick="'+r.id+'"'+(picked.has(r.id)?" checked":"")+'> রোডম্যাপে যোগ (ফি হিসাবসহ)</label>'
- +'<label class="tick"><input type="checkbox" data-applied="'+r.id+'"'+(applied.has(r.id)?" checked":"")+'> আবেদন করেছি</label>'
- +'<label class="tick"><input type="checkbox" data-compare="'+r.id+'"'+(compared.has(r.id)?" checked":"")+'> তুলনা করুন</label>'
- +'<button type="button" class="mini" data-ics="'+r.id+'">ক্যালেন্ডারে যোগ</button>'
+ +'<label class="tick" title="রোডম্যাপে যোগ (ফি হিসাবসহ)"><input type="checkbox" data-pick="'+r.id+'"'+(picked.has(r.id)?" checked":"")+'> 🗺️ রোডম্যাপ</label>'
+ +'<label class="tick"><input type="checkbox" data-applied="'+r.id+'"'+(applied.has(r.id)?" checked":"")+'> ✓ আবেদন করেছি</label>'
+ +'<label class="tick"><input type="checkbox" data-compare="'+r.id+'"'+(compared.has(r.id)?" checked":"")+'> ⚖️ তুলনা</label>'
+ +'<button type="button" class="mini" data-ics="'+r.id+'" title="ক্যালেন্ডারে যোগ">📅</button>'
  +'</div></article>';
 }
 function filtered(){
@@ -1474,7 +2106,7 @@ function renderRoadmap(items){
  var sec=document.getElementById("roadmapSec");
  if(!items.length){
   document.getElementById("roadBody").innerHTML=
-   '<p class="note">এখনো কোনো ইউনিট বাছাই করা হয়নি। নিচের কার্ডগুলো থেকে যেগুলোতে পরীক্ষা দিতে চান, সেগুলোতে “রোডম্যাপে যোগ” টিক দিন — অথবা নিচের পরামর্শক (wizard) দিয়ে বাজেট অনুযায়ী তালিকা বানিয়ে নিন।</p>';
+   '<div class="empty small"><span class="emptyicon" aria-hidden="true">🗺️</span><b>রোডম্যাপ এখনো খালি</b><span>কার্ডে “🗺️ রোডম্যাপ” টিক দাও, বা পরামর্শক দিয়ে তালিকা বানাও।</span></div>';
   return;
  }
  var evs=roadmapEvents(items);
@@ -1555,8 +2187,8 @@ function render(){
  document.getElementById("grid").innerHTML=list.map(card).join("");
  document.getElementById("empty").hidden=list.length>0;
  document.getElementById("count").textContent=state.day
-  ?fmtD(state.day)+"-এর পরীক্ষা: "+bn(list.length)+"টি (সব দেখতে যেকোনো ফিল্টারে চাপ দিন)"
-  :"মোট "+bn(list.length)+"টি ইউনিট দেখানো হচ্ছে"+
+  ?fmtD(state.day)+"-এর পরীক্ষা: "+bn(list.length)+"টি · সব দেখতে ফিল্টারে চাপ দাও"
+  :""+bn(list.length)+"টি ইউনিট"+
    (state.centre!=="all"?" (শুধু যেসব ইউনিটের কেন্দ্র নিশ্চিতভাবে জানা আছে)":"");
  document.querySelectorAll("[data-pick]").forEach(function(cb){
   cb.onchange=function(){var id=+cb.getAttribute("data-pick");
@@ -1606,15 +2238,12 @@ function renderCompare(){
 }
 function renderStats(){
  var open=DATA.filter(function(r){return status(r)==="open";}).length;
- var unis=new Set(DATA.map(function(r){return r.u;})).size;
- var next=DATA.filter(function(r){return daysTo(r.end)>=0;})
-  .sort(function(a,b){return a.end<b.end?-1:1;})[0];
+ var closing=DATA.filter(function(r){var d=daysTo(r.end);return status(r)==="open"&&d!==null&&d<=7;}).length;
+ var exams=DATA.filter(function(r){var d=daysTo(r.exam);return d!==null&&d>=0&&d<=7;}).length;
  document.getElementById("stats").innerHTML=
-  '<span class="stat"><b>'+bn(DATA.length)+'</b>টি ইউনিটের তথ্য</span>'
- +'<span class="stat"><b>'+bn(unis)+'</b>টি বিশ্ববিদ্যালয়/গুচ্ছ</span>'
- +'<span class="stat">এখন আবেদন চলছে <b>'+bn(open)+'</b>টি ইউনিটে</span>'
- +(next?'<span class="stat">সবচেয়ে কাছের ডেডলাইন: <b>'+esc(next.u.split(" (")[0])+'</b> — '+fmtD(next.end)+'</span>':"")
- +'<span class="stat">প্রতিদিন রাত ১২টায় হালনাগাদ</span>';
+  '<span class="stat"><b>'+bn(open)+'</b><small>এখন খোলা</small></span>'
+ +'<span class="stat warn"><b>'+bn(closing)+'</b><small>৭ দিনে শেষ</small></span>'
+ +'<span class="stat"><b>'+bn(exams)+'</b><small>এ সপ্তাহে পরীক্ষা</small></span>';
 }
 function renderCal(){
  var byDay={};
@@ -1677,9 +2306,10 @@ function renderNext7(){
  if(!uniq.length){el.innerHTML='<p class="note">আগামী ৭ দিনে কোনো ডেডলাইন, প্রবেশপত্র, পরীক্ষা বা ফলাফল নেই।</p>';return;}
  el.innerHTML=uniq.map(function(e){
   var when=e.d===0?"আজ":e.d===1?"আগামীকাল":"আর "+bn(e.d)+" দিন";
-  return '<div class="ev'+(e.d<=1?" urgent":"")+'"><div class="when">'+when+" · "+fmtD(e.date)+'</div>'
-   +'<div class="what"><b>'+esc(e.r.u.split(" (")[0])+'</b> — '+esc(e.r.unit.split(" (")[0])
-   +'<br>'+esc(e.label)+'</div></div>';
+  var icons=["📅","🎫","📝","🏆"];
+  return '<div class="ev ev-k'+e.kind+(e.kind===0&&e.d<=1?" urgent":e.d<=1?" soon-ev":"")+'"><div class="when">'+icons[e.kind]+" "+when+" · "+fmtD(e.date)+'</div>'
+   +'<div class="what"><b>'+esc(e.r.u.split(" (")[0])+'</b><span>'+esc(e.r.unit.split(" (")[0])+'</span>'
+   +'<span class="evlabel">'+esc(e.label)+'</span></div></div>';
  }).join("");
 }
 /* ---- calendar (.ics) export ---- */
@@ -1777,7 +2407,7 @@ window.addEventListener("beforeprint",buildPrint);
   return document.documentElement.getAttribute("data-theme")||
    (window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
  }
- function label(){btn.textContent=effective()==="dark"?"☀️ লাইট":"🌙 ডার্ক";}
+ function label(){btn.textContent=effective()==="dark"?"☀️":"🌙";btn.title=effective()==="dark"?"লাইট মোড":"ডার্ক মোড";}
  label();
  btn.onclick=function(){
   var next=effective()==="dark"?"light":"dark";
@@ -1919,21 +2549,21 @@ document.getElementById("posterRoad").onclick=function(){
  var W=1080,lineH=64,H=300+Math.max(evs.length,1)*lineH+90;
  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
  var x=cv.getContext("2d");
- x.fillStyle="#046a38";x.fillRect(0,0,W,190);
+ x.fillStyle="#4338ca";x.fillRect(0,0,W,190);
  x.fillStyle="#ffffff";x.font="bold 54px 'Hind Siliguri',sans-serif";
  x.fillText("আমার ভর্তি রোডম্যাপ ২০২৬–২৭",50,90);
  x.font="34px 'Hind Siliguri',sans-serif";
  x.fillText(bn(items.length)+"টি ইউনিট · মোট ফি "+taka(total),50,150);
- x.fillStyle="#eef4f1";x.fillRect(0,190,W,H-190);
+ x.fillStyle="#f5f6fa";x.fillRect(0,190,W,H-190);
  var y=270;
- x.fillStyle="#12241c";
+ x.fillStyle="#191b2e";
  if(!evs.length){x.font="34px 'Hind Siliguri',sans-serif";
   x.fillText("সামনে কোনো তারিখ নেই / যাচাই চলছে",50,y);y+=lineH;}
  evs.forEach(function(e,i){
   var d=daysTo(e.date);
-  x.fillStyle=i===0?"#d92323":"#046a38";
+  x.fillStyle=i===0?"#dc2626":"#4f46e5";
   x.beginPath();x.arc(70,y-12,11,0,7);x.fill();
-  x.fillStyle="#12241c";x.font="bold 32px 'Hind Siliguri',sans-serif";
+  x.fillStyle="#191b2e";x.font="bold 32px 'Hind Siliguri',sans-serif";
   var head=fmtD(e.date)+" · "+(d===0?"আজ":d===1?"আগামীকাল":"আর "+bn(d)+" দিন");
   x.fillText(head,105,y);
   x.font="30px 'Hind Siliguri',sans-serif";
@@ -1942,7 +2572,7 @@ document.getElementById("posterRoad").onclick=function(){
   x.fillText(line,105,y+38);
   y+=lineH+18;
  });
- x.fillStyle="#5a6f66";x.font="26px 'Hind Siliguri',sans-serif";
+ x.fillStyle="#68708c";x.font="26px 'Hind Siliguri',sans-serif";
  x.fillText("তারিখ ও ফি অফিসিয়াল বিজ্ঞপ্তিতে মিলিয়ে নিন।",50,H-40);
  cv.toBlob(function(blob){
   var a=document.createElement("a");
@@ -1980,7 +2610,7 @@ document.getElementById("voiceRoad").onclick=function(){
  try{saved=localStorage.getItem("admission-font");}catch(e){}
  if(saved==="large")document.documentElement.setAttribute("data-font","large");
  function label(){
-  btn.textContent=document.documentElement.getAttribute("data-font")==="large"?"অ− স্বাভাবিক লেখা":"অ+ বড় লেখা";}
+  btn.textContent=document.documentElement.getAttribute("data-font")==="large"?"অ−":"অ+";btn.title=document.documentElement.getAttribute("data-font")==="large"?"স্বাভাবিক লেখা":"বড় লেখা";}
  label();
  btn.onclick=function(){
   var large=document.documentElement.getAttribute("data-font")==="large";
@@ -2215,10 +2845,7 @@ document.getElementById("openOnly").onclick=function(){
   var h=d.getHours(),m=d.getMinutes(),ap=h<12?"সকাল":h<17?"দুপুর":h<20?"সন্ধ্যা":"রাত";
   var h12=h%12;if(h12===0)h12=12;
   var time=ap+" "+bn(h12)+":"+(m<10?"০":"")+bn(m);
-  var now=new Date();
-  var sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
-  if(sameDay)return time;
-  return bn(d.getDate())+" "+MONTHS[d.getMonth()]+" · "+time;
+  return time;
  }
  function snippet(t,n){
   t=String(t||"").replace(/\s+/g," ").trim();
@@ -2804,26 +3431,46 @@ document.getElementById("openOnly").onclick=function(){
    p.textContent="এখনো কোনো বার্তা নেই। প্রথম বার্তাটা আপনিই লিখুন — যেমন কোন বিশ্ববিদ্যালয়ে আবেদন করলেন!";
    msgsEl.appendChild(p);return;
   }
+  var AV_COLORS=["#4f46e5","#0d9488","#b45309","#be185d","#0369a1","#6d28d9","#15803d","#c2410c"];
+  function avColor(key){var h=0;key=String(key||"?");for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
+  function dayKey(iso){var d=new Date(iso);return isNaN(d)?"":d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+  function dayLabel(iso){var d=new Date(iso);if(isNaN(d))return "";
+   var now=new Date();now.setHours(0,0,0,0);var dd=new Date(d);dd.setHours(0,0,0,0);
+   var diff=Math.round((now-dd)/86400000);
+   if(diff===0)return "আজ";if(diff===1)return "গতকাল";
+   return bn(d.getDate())+" "+MONTHS[d.getMonth()]+(d.getFullYear()!==now.getFullYear()?" "+bn(d.getFullYear()):"");}
+  var prevMsg=null,prevDay="";
   list.forEach(function(m){
    var own=isOwn(m),uid=normId(m.user_id);
+   var dk=dayKey(m.created_at);
+   if(dk&&dk!==prevDay){
+    prevDay=dk;prevMsg=null;
+    var sep=document.createElement("div");sep.className="chatdate";
+    sep.textContent=dayLabel(m.created_at);msgsEl.appendChild(sep);
+   }
+   var senderKey=uid||(m.name||"");
+   var grouped=!!prevMsg&&((normId(prevMsg.user_id)||(prevMsg.name||""))===senderKey)
+    &&(new Date(m.created_at)-new Date(prevMsg.created_at)<15*60*1000);
+   prevMsg=m;
    var wrap=document.createElement("div");
-   wrap.className="chatmsg"+(own?" own":"")+
+   wrap.className="chatmsg"+(own?" own":"")+(grouped?" grouped":"")+
     (!own&&mentionsMyId(m.body)?" mentioned":"");
    wrap.setAttribute("data-mid",String(m.id));
    var meta=document.createElement("p");meta.className="cmeta";
-   var nm;
+   var nm=null;
    if(own){
-    nm=document.createElement("b");nm.textContent=m.name||"অজানা";
+    nm=null;
    }else{
     nm=document.createElement("button");
     nm.type="button";nm.className="cnamebtn";
     nm.textContent=m.name||"অজানা";
+    nm.style.color=avColor(senderKey);
     nm.title="ট্যাগ করতে চাপুন";
     nm.setAttribute("aria-label",(m.name||"অজানা")+"-কে ট্যাগ করুন");
     (function(mm){nm.onclick=function(){insertTag(mm.name,mm.user_id);};})(m);
    }
-   meta.appendChild(nm);
-   if(uid){
+   if(nm)meta.appendChild(nm);
+   if(uid&&!own){
     var chip=document.createElement(own?"span":"button");
     if(!own)chip.type="button";
     chip.className="uidchip";chip.textContent="#"+uid;
@@ -2834,7 +3481,7 @@ document.getElementById("openOnly").onclick=function(){
     }
     meta.appendChild(chip);
    }
-   var tm=document.createElement("span");tm.textContent=fmtChatTime(m.created_at);
+   var tm=document.createElement("span");tm.className="ctime";tm.textContent=fmtChatTime(m.created_at);
    meta.appendChild(tm);
    var body=document.createElement("div");body.className="cbody";
    if(m.reply_to!=null){
@@ -2877,10 +3524,18 @@ document.getElementById("openOnly").onclick=function(){
     appendBodyWithMentions(btext,caption,mentionTargets);
     body.appendChild(btext);
    }
-   wrap.appendChild(meta);wrap.appendChild(body);
-   /* actions: reaction chips + react + reply */
-   var actions=document.createElement("div");actions.className="cactions";
+   var stack=document.createElement("div");stack.className="cstack";
+   if(!own){
+    var av=document.createElement("span");av.className="cavatar";av.setAttribute("aria-hidden","true");
+    av.textContent=((m.name||"?").trim().charAt(0)||"?").toUpperCase();
+    av.style.background=avColor(senderKey);
+    wrap.appendChild(av);
+   }
+   stack.appendChild(meta);stack.appendChild(body);
+   /* reaction chips always visible; action buttons on tap/hover */
    var mine=reactions[String(m.id)]||{};
+   var reacts=document.createElement("div");reacts.className="creacts";
+   var actions=document.createElement("div");actions.className="cactions";
    Object.keys(mine).sort(function(a,b){return mine[b].count-mine[a].count;})
    .forEach(function(emoji){
     var chip=document.createElement("button");
@@ -2891,11 +3546,11 @@ document.getElementById("openOnly").onclick=function(){
     chip.setAttribute("aria-label",emoji+" রিঅ্যাকশন "+bn(mine[emoji].count)+"টি"+
      (mine[emoji].mine?" (আপনি দিয়েছেন)":" — দিতে চাপুন"));
     chip.onclick=function(){addReaction(m,emoji);};
-    actions.appendChild(chip);
+    reacts.appendChild(chip);
    });
    var reactBtn=document.createElement("button");
    reactBtn.type="button";reactBtn.className="cactbtn";
-   reactBtn.textContent="😊+";
+   reactBtn.textContent="😊";reactBtn.title="রিঅ্যাকশন দিন";
    reactBtn.setAttribute("aria-label","রিঅ্যাকশন দিন");
    reactBtn.setAttribute("aria-expanded",reactOpenFor===String(m.id)?"true":"false");
    reactBtn.onclick=function(){
@@ -2905,19 +3560,27 @@ document.getElementById("openOnly").onclick=function(){
    actions.appendChild(reactBtn);
    var replyBtn=document.createElement("button");
    replyBtn.type="button";replyBtn.className="cactbtn";
-   replyBtn.textContent="↩ রিপ্লাই";
+   replyBtn.textContent="↩";replyBtn.title="রিপ্লাই দিন";
    replyBtn.setAttribute("aria-label",(m.name||"")+"-এর বার্তায় রিপ্লাই দিন");
    replyBtn.onclick=function(){setReplyTarget(m);};
    actions.appendChild(replyBtn);
    if(!own){
     var tagBtn=document.createElement("button");
     tagBtn.type="button";tagBtn.className="cactbtn";
-    tagBtn.textContent="@ ট্যাগ";
+    tagBtn.textContent="@";tagBtn.title="ট্যাগ করুন";
     tagBtn.setAttribute("aria-label",(m.name||"")+"-কে ট্যাগ করুন");
     (function(mm){tagBtn.onclick=function(){insertTag(mm.name,mm.user_id);};})(m);
     actions.appendChild(tagBtn);
    }
-   wrap.appendChild(actions);
+   if(reacts.childNodes.length)stack.appendChild(reacts);
+   stack.appendChild(actions);
+   wrap.appendChild(stack);
+   wrap.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("button,a,video,img,input,textarea"))return;
+    var was=wrap.classList.contains("show-actions");
+    msgsEl.querySelectorAll(".chatmsg.show-actions").forEach(function(x){x.classList.remove("show-actions");});
+    if(!was)wrap.classList.add("show-actions");
+   });
    if(reactOpenFor===String(m.id)){
     var row=document.createElement("div");row.className="reactrow";
     REACT_EMOJIS.forEach(function(emoji){
@@ -2927,7 +3590,7 @@ document.getElementById("openOnly").onclick=function(){
      eb.onclick=function(){addReaction(m,emoji);};
      row.appendChild(eb);
     });
-    wrap.appendChild(row);
+    stack.appendChild(row);
    }
    msgsEl.appendChild(wrap);
   });
@@ -3848,15 +4511,14 @@ function quizFinish(){
  var meta=QUIZ_TYPES[top];
  var name=(dreamName.value||"").trim()||myName;
  var html='<div class="quizresult"><div class="qmeta">'+
-  '<p style="font-size:1.25rem;font-weight:700;margin:4px 0">'+meta.emoji+' তুমি <span style="color:#db2777">'+
+  '<p style="font-size:1.25rem;font-weight:700;margin:4px 0">'+meta.emoji+' তুমি <span style="color:#4f46e5">'+
   bn(pct)+'%</span> '+esc(meta.name)+' টাইপ!</p>'+
   '<p style="margin:6px 0">'+esc(meta.desc)+'</p>';
  sorted.slice(0,4).forEach(function(k){
   var p=k===top?pct:Math.max(18,Math.round(pct*quizScore[k]/Math.max(1,quizScore[top])*0.92));
   html+='<div class="matchbar"><div class="mlabel"><span>'+QUIZ_TYPES[k].emoji+' '+
    esc(QUIZ_TYPES[k].name)+'</span><span>'+bn(p)+'%</span></div>'+
-   '<div class="track"><div class="fill" data-w="'+p+'" style="background:linear-gradient(90deg,'+
-   QUIZ_TYPES[k].pal[0]+','+QUIZ_TYPES[k].pal[1]+')"></div></div></div>';
+   '<div class="track"><div class="fill" data-w="'+p+'" style="background:'+QUIZ_TYPES[k].pal[1]+'"></div></div></div>';
  });
  html+='<div class="funbtns"><button type="button" class="primary" id="quizDownload">⬇️ রেজাল্ট কার্ড PNG</button>'+
   '<button type="button" id="quizShare">📤 শেয়ার করুন</button>'+
@@ -3911,7 +4573,7 @@ function drawQuizCard(name){
 }
 quizBody.innerHTML='<div style="text-align:center;padding:10px 0">'+
  '<p style="font-size:2.4rem;margin:0">🧠🎓</p>'+
- '<button type="button" class="btn" id="quizBegin" style="background:linear-gradient(120deg,#7c3aed,#db2777);font-size:1.05rem;padding:12px 26px">▶️ কুইজ শুরু করো</button></div>';
+ '<button type="button" class="btn" id="quizBegin" style="font-size:1.05rem;padding:12px 26px">▶️ কুইজ শুরু করো</button></div>';
 $("quizBegin").addEventListener("click",quizStart);
 
 /* ============================================================
@@ -4208,6 +4870,27 @@ $("fortuneBtn").addEventListener("click",function(){showFortune(true);});
 if(lsGet("admission-fortune-seen")===todayKey())showFortune(false);
 })();
 
+</script>
+<script>
+/* redesign helpers: tools compare jump + hero search enter */
+(function(){
+ var tc=document.getElementById("toolCompare");
+ if(tc)tc.addEventListener("click",function(){
+  var sec=document.getElementById("compareSec");
+  if(sec.hidden){
+   sec.hidden=false;
+   var hint=document.getElementById("cmpHint");
+   if(hint&&!document.getElementById("cmpGrid").children.length)
+    hint.textContent="কার্ডে “⚖️ তুলনা” টিক দিয়ে ২–৩টি ইউনিট বেছে নাও।";
+  }
+  sec.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ var q=document.getElementById("q");
+ if(q)q.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();
+   document.getElementById("count").scrollIntoView({behavior:"smooth",block:"start"});}
+ });
+})();
 </script>
 </body>
 </html>
