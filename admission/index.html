@@ -291,6 +291,8 @@ details.faq p{margin:6px 0}
  border:1px solid rgba(255,255,255,.4);border-radius:50%;width:36px;height:36px;
  min-height:36px;cursor:pointer;font-size:1.05rem;line-height:1}
 .chatname{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.chatname [hidden]{display:none!important}
+#chatAuthBox{overflow-y:auto;min-height:0;flex:0 1 auto;overscroll-behavior:contain}
 .chatname label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
 .chatnamerow{display:flex;gap:8px}
 .chatnamerow input{flex:1;min-width:0;padding:8px 11px;border:1.5px solid var(--line);
@@ -448,6 +450,79 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
  .chatmsg{max-width:88%}
 }
 @media(prefers-reduced-motion:reduce){.abtn:active{transform:none}.chatmsg.flash .cbody{animation:none;outline:3px solid var(--amber);outline-offset:2px}}
+/* ---- Fun Corner: dream card / quiz / study room / chance / fortune ---- */
+#funSec{scroll-margin-top:84px;padding:0;overflow:hidden}
+.funhead{background:linear-gradient(120deg,#7c3aed,#db2777 55%,#f59e0b);color:#fff;padding:16px}
+.funhead h2{margin:0;font-size:1.35rem}
+.funhead p{margin:4px 0 0;opacity:.95;font-size:.95rem}
+.funtabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 0}
+.funtab{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+ padding:7px 14px;font-weight:700;cursor:pointer;font-size:.94rem}
+.funtab[aria-selected=true]{background:linear-gradient(120deg,#7c3aed,#db2777);border-color:transparent;color:#fff}
+.funpanel{padding:14px 16px 18px}
+.funpanel[hidden]{display:none}
+.funpanel h3{margin:0 0 6px;font-size:1.12rem}
+.funpanel .note{margin-top:0}
+.funform{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.funform label{display:grid;gap:4px;font-weight:600;font-size:.92rem;flex:1 1 160px;min-width:0}
+.funform input,.funform select{width:100%;padding:9px 11px;border:1.5px solid var(--line);
+ border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.funbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.funbtns button,.funbtns a{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+ border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;text-decoration:none;
+ display:inline-flex;align-items:center;min-height:2.5rem;font-size:.94rem}
+.funbtns .primary{background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;border-color:transparent}
+.dreamwrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.dreamwrap .funform{flex:1 1 260px;margin:0}
+canvas.fun-card{width:min(320px,100%);height:auto;border-radius:18px;box-shadow:0 12px 32px rgba(60,10,90,.28);
+ display:block;background:#312e81}
+.quizprog{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:10px 0}
+.quizprog .fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);
+ border-radius:999px;transition:width .35s}
+.quizq{font-size:1.12rem;font-weight:700;margin:8px 0 12px}
+.quizopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:560px){.quizopts{grid-template-columns:1fr}}
+.quizopt{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+ border-radius:14px;padding:13px 14px;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.45}
+.quizopt:hover,.quizopt:focus-visible{border-color:#db2777;background:var(--chip)}
+.quizresult{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.quizresult .qmeta{flex:1 1 240px;min-width:0}
+.matchbar{margin:8px 0}
+.matchbar .mlabel{display:flex;justify-content:space-between;font-weight:600;font-size:.93rem;gap:8px}
+.matchbar .track{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:3px}
+.matchbar .fill{height:100%;width:0;border-radius:999px;transition:width .9s ease}
+.studywrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.timer-ring{width:190px;height:190px;border-radius:50%;flex:0 0 auto;margin:0 auto;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:conic-gradient(#7c3aed 0deg,var(--chip) 0deg);position:relative}
+.timer-ring:before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--card)}
+.timer-ring .ttime{position:relative;font-size:2.3rem;font-weight:700;line-height:1.1;
+ font-variant-numeric:tabular-nums}
+.timer-ring .tmode{position:relative;font-weight:700;color:var(--mut)}
+.studyinfo{flex:1 1 240px;min-width:0}
+.studystats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.studystats .sstat{background:var(--bg);border:1px solid var(--line);border-radius:12px;
+ padding:7px 12px;font-size:.93rem}
+.studystats .sstat b{font-size:1.05rem}
+.presencelist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.presencelist li{background:var(--greenbg);border:1px solid var(--brand2);border-radius:10px;
+ padding:7px 12px;font-weight:600;font-size:.94rem;overflow-wrap:anywhere}
+.chanceform input[type=range]{padding:0;accent-color:#db2777}
+.fortunecard{background:linear-gradient(135deg,#1e1b4b,#7c3aed 60%,#db2777);color:#fff;
+ border-radius:18px;padding:22px 18px;text-align:center;max-width:520px;margin:12px auto 0;
+ box-shadow:0 12px 32px rgba(60,10,90,.3)}
+.fortunecard .femoji{font-size:2.6rem;line-height:1.2}
+.fortunecard .ftext{font-size:1.18rem;font-weight:700;line-height:1.6;margin:8px 0}
+.fortunecard .flucky{opacity:.93;font-size:.94rem}
+@keyframes fortunepop{0%{transform:scale(.92) rotate(-1.5deg);opacity:.3}60%{transform:scale(1.03) rotate(.6deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.fortunecard.reveal{animation:fortunepop .55s ease}
+.funbtns.center{justify-content:center}
+.abtn-fun{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff}
+@media(max-width:760px){.abtn{font-size:.86rem}.abtn .aicon{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){
+ .quizprog .fill,.matchbar .fill{transition:none}
+ .fortunecard.reveal{animation:none}
+}
 @media print{
  body{background:#fff;color:#000;padding:0}
  header.hero,.wrap,.calcbar,.newsbar,.actionbar,.newspanel,.newsbackdrop,.chatpanel,.chatbackdrop{display:none!important}
@@ -494,6 +569,96 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
 <a id="waShare" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a>
 <a id="msShare" target="_blank" rel="noopener">Messenger-এ পাঠান</a>
 <span class="note" id="copyMsg" role="status"></span>
+</div>
+</section>
+
+<section class="block" id="funSec" aria-labelledby="funH">
+<div class="funhead">
+<h2 id="funH">🎮 মজার কর্নার</h2>
+<p>পড়ার ফাঁকে একটু মজা — স্বপ্নের ক্যাম্পাস কার্ড বানাও, কুইজ খেলো, বন্ধুদের সঙ্গে পড়তে বসো, চান্স মাপো আর আজকের ভাগ্য দেখো!</p>
+</div>
+<div class="funtabs" role="tablist" aria-label="মজার কর্নারের অংশ">
+<button type="button" class="funtab" role="tab" id="tab-dream" aria-selected="true" aria-controls="panel-dream" data-panel="panel-dream">🎓 Dream Card</button>
+<button type="button" class="funtab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-panel="panel-quiz">🧠 Personality Quiz</button>
+<button type="button" class="funtab" role="tab" id="tab-study" aria-selected="false" aria-controls="panel-study" data-panel="panel-study">📚 Study Room</button>
+<button type="button" class="funtab" role="tab" id="tab-chance" aria-selected="false" aria-controls="panel-chance" data-panel="panel-chance">🎯 Chance Meter</button>
+<button type="button" class="funtab" role="tab" id="tab-fortune" aria-selected="false" aria-controls="panel-fortune" data-panel="panel-fortune">🔮 আজকের ভাগ্য</button>
+</div>
+
+<div class="funpanel" id="panel-dream" role="tabpanel" aria-labelledby="tab-dream">
+<h3>🎓 Dream Campus Card</h3>
+<p class="note">নাম আর স্বপ্নের বিশ্ববিদ্যালয় বাছো — তোমার নামে ঝকঝকে কার্ড তৈরি! ডাউনলোড করে Facebook/WhatsApp-এ শেয়ার করো, বন্ধুদেরও বানাতে বলো।</p>
+<div class="dreamwrap">
+<form class="funform" id="dreamForm">
+<label>তোমার নাম<input type="text" id="dreamName" maxlength="30" placeholder="যেমন: হামিম" autocomplete="nickname"></label>
+<label>স্বপ্নের বিশ্ববিদ্যালয়<select id="dreamUni"></select></label>
+<label>পছন্দের বিষয় (ইচ্ছা হলে)<input type="text" id="dreamSubj" maxlength="40" placeholder="যেমন: CSE / আইন / ফার্মেসি"></label>
+</form>
+<div>
+<canvas class="fun-card" id="dreamCanvas" width="1080" height="1350" role="img" aria-label="তোমার Dream Campus Card-এর ছবি"></canvas>
+<div class="funbtns">
+<button type="button" class="primary" id="dreamDownload">⬇️ PNG ডাউনলোড</button>
+<button type="button" id="dreamShare">📤 শেয়ার করুন</button>
+<a id="dreamWa" target="_blank" rel="noopener">WhatsApp</a>
+<a id="dreamFb" target="_blank" rel="noopener">Facebook</a>
+</div>
+<p class="note" id="dreamMsg" role="status"></p>
+</div>
+</div>
+</div>
+
+<div class="funpanel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+<h3>🧠 কোন University তোমার জন্য?</h3>
+<p class="note">১০টা মজার প্রশ্নের উত্তর দাও — তোমার স্বভাবের সঙ্গে কোন বিশ্ববিদ্যালয় সবচেয়ে বেশি মেলে, জেনে নাও!</p>
+<div id="quizBody"></div>
+</div>
+
+<div class="funpanel" id="panel-study" role="tabpanel" aria-labelledby="tab-study" hidden>
+<h3>📚 Live Study Room</h3>
+<p class="note">২৫ মিনিট মন দিয়ে পড়ো, তারপর ৫ মিনিট বিরতি — এই হলো Pomodoro নিয়ম। টাইমার চালু করলেই তোমার নাম “এখন কে পড়ছে” তালিকায় উঠবে, বন্ধুরাও দেখতে পাবে!</p>
+<div class="studywrap">
+<div class="timer-ring" id="studyRing" role="timer" aria-label="পড়ার টাইমার">
+<span class="ttime" id="studyTime">২৫:০০</span>
+<span class="tmode" id="studyMode">📖 পড়ার সময়</span>
+</div>
+<div class="studyinfo">
+<div class="funbtns" style="margin-top:0">
+<button type="button" class="primary" id="studyStart">▶️ পড়া শুরু করো</button>
+<button type="button" id="studyReset">↺ রিসেট</button>
+<button type="button" id="studyModeBtn">☕ বিরতি নাও (৫ মিনিট)</button>
+</div>
+<div class="studystats">
+<span class="sstat">আজ পড়েছো: <b id="studyToday">০ মিনিট</b></span>
+<span class="sstat">আজকের সেশন: <b id="studySessions">০</b></span>
+<span class="sstat">🔥 স্ট্রিক: <b id="studyStreak">০ দিন</b></span>
+</div>
+<p style="font-weight:700;margin:12px 0 4px">🟢 এখন কে পড়ছে <span class="note" id="presenceCount"></span></p>
+<ul class="presencelist" id="presenceList"></ul>
+<p class="note" id="presenceMsg" role="status">লাইভ তালিকা লোড হচ্ছে…</p>
+</div>
+</div>
+</div>
+
+<div class="funpanel" id="panel-chance" role="tabpanel" aria-labelledby="tab-chance" hidden>
+<h3>🎯 Chance Meter</h3>
+<p class="note">SSC/HSC GPA আর ভর্তি পরীক্ষায় আশা করা নম্বর (%) দাও — কোন ধরনের বিশ্ববিদ্যালয়ে তোমার চান্স কেমন হতে পারে, মিটার দেখাবে।</p>
+<form class="funform chanceform" id="chanceForm">
+<label>SSC GPA<input type="number" id="chanceSsc" step="0.01" min="0" max="5" placeholder="যেমন 5.00" required></label>
+<label>HSC GPA<input type="number" id="chanceHsc" step="0.01" min="0" max="5" placeholder="যেমন 4.75" required></label>
+<label>পরীক্ষায় আশা করা নম্বর: <b id="chanceMarksOut">৭০%</b><input type="range" id="chanceMarks" min="30" max="100" step="1" value="70"></label>
+<button class="btn" type="submit" style="background:linear-gradient(120deg,#7c3aed,#db2777)">🎯 চান্স মাপো</button>
+</form>
+<div id="chanceOut"></div>
+<p class="warnbox" style="margin-bottom:0">⚠️ <b>এটা শুধুই আনুমানিক ধারণা, কোনো গ্যারান্টি না।</b> আসল চান্স নির্ভর করে ওই বছরের প্রশ্ন, কাট মার্ক, আসন আর প্রতিযোগীদের ওপর। যোগ্যতার শর্ত (বিষয়ভিত্তিক GPA ইত্যাদি) অফিসিয়াল বিজ্ঞপ্তিতে অবশ্যই মিলিয়ে নাও।</p>
+</div>
+
+<div class="funpanel" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden>
+<h3>🔮 Admission Fortune — আজকের ভাগ্য</h3>
+<p class="note">প্রতিদিন তোমার জন্য একটা করে মজার ভাগ্য — সারাদিন একই থাকবে, কাল আবার নতুন! বন্ধুদের সঙ্গে মিলিয়ে দেখো কার ভাগ্য কেমন।</p>
+<div style="text-align:center">
+<button type="button" class="btn" id="fortuneBtn" style="background:linear-gradient(120deg,#7c3aed,#db2777);font-size:1.05rem;padding:12px 26px">🔮 আজকের ভাগ্য দেখো</button>
+</div>
+<div id="fortuneOut"></div>
 </div>
 </section>
 
@@ -652,6 +817,7 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
 <nav class="actionbar" aria-label="খবর, আড্ডা ও রোডম্যাপ">
 <button type="button" class="abtn abtn-news" id="newsBtn" aria-haspopup="dialog" aria-expanded="false"><span class="aicon" aria-hidden="true">📰</span><span>খবর</span><span class="acount" id="newsCount" aria-label="আজকের খবরের সংখ্যা"></span></button>
 <button type="button" class="abtn abtn-chat" id="chatFab" aria-haspopup="dialog" aria-expanded="false"><span class="aicon" aria-hidden="true">💬</span><span>আড্ডা</span><span class="cbadge" id="chatBadge" aria-label="না-পড়া বার্তা"></span></button>
+<button type="button" class="abtn abtn-fun" id="funBtn"><span class="aicon" aria-hidden="true">🎮</span><span>মজা</span></button>
 <button type="button" class="abtn abtn-road" id="roadBtn"><span class="aicon" aria-hidden="true">🗺️</span><span>রোডম্যাপ</span></button>
 <button type="button" class="abtn abtn-top" id="topBtn" aria-label="উপরে যান"><span class="aicon" aria-hidden="true">⬆️</span><span>উপরে</span></button>
 </nav>
@@ -680,6 +846,8 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
 <p>কেউ আপনার বার্তায় রিপ্লাই দিলে বা @নাম#ID লিখে ট্যাগ করলে ব্রাউজার নোটিফিকেশন পাবেন। সাইটের ট্যাব খোলা বা ব্যাকগ্রাউন্ডে থাকলেই এটা কাজ করবে; ট্যাব পুরোপুরি বন্ধ থাকলে নোটিফিকেশন আসবে না।</p>
 </div>
 <p class="chatmyid">আপনার ID: <b id="chatMyId">#------</b> — ট্যাগ করতে কারও নামে চাপুন বা @ লিখুন।</p>
+<p class="chatmyid" id="chatAccountLine" hidden></p>
+<p class="chatmyid" id="chatHeaderIdentityNote">🔒 আপনার নাম ও ID এই ডিভাইসে মনে রাখা হয়েছে — পরের বার এলে অটো-লগইন হয়ে যাবে, আবার নাম লিখতে হবে না।</p>
 </div>
 <button type="button" class="chatclose" id="chatClose" aria-label="চ্যাট বন্ধ করুন">✕</button>
 </div>
@@ -689,11 +857,47 @@ button.uidchip:hover,button.uidchip:focus-visible{color:var(--brand);border-colo
 <input type="text" id="chatNameInput" maxlength="40" placeholder="যেমন: রাফি, ঢাকা" autocomplete="nickname">
 <button type="button" class="btn" id="chatNameSave">ঠিক আছে</button>
 </div>
-<p class="note" style="margin:7px 0 0">নামটা শুধু আপনার ব্রাউজারে থাকবে; পরের বার আবার লিখতে হবে না।</p>
+<p class="note" style="margin:7px 0 0">নাম ও ID এই ডিভাইসে মনে রাখা হবে — পরের বার অটো-লগইন হবে। প্রথম বার্তা পাঠানোর পর নামটা লক হয়ে যাবে; তখন নাম বদলানো যাবে সপ্তাহে মাত্র একবার, তবে ID একই থাকবে। তাই আসল/স্থায়ী নামটাই দিন।</p>
 </div>
 <div class="chatname" id="chatWhoBox" hidden>
-<div class="chatwho"><span>আপনি লিখছেন <b id="chatWhoName"></b> <span class="uidchip" id="chatWhoId"></span> নামে</span>
-<button type="button" id="chatChangeName">নাম বদলান</button></div>
+<div class="chatwho"><span id="chatWhoLabel">নাম: <b id="chatWhoName"></b> <span class="uidchip" id="chatWhoId"></span></span>
+<button type="button" id="chatChangeName">নাম বদলাও</button><button type="button" id="chatLoginBtn">🔐 লগইন</button></div>
+<p class="note" style="margin:6px 0 0" id="chatIdentityNote">🔒 এই ডিভাইসে মনে রাখা হয়েছে — পরের বার অটো-লগইন হবে।</p>
+<div id="chatRenameConfirm" hidden style="margin-top:9px;background:var(--amberbg);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px">
+<p style="margin:0 0 8px;font-size:.92rem"><b>সত্যিই নাম বদলাবেন?</b> ID (<span class="uidchip" id="chatRenameId"></span>) একই থাকবে, তাই সবাই বুঝবে আপনিই সেই ব্যক্তি। নাম বদলানো যায় <b>সপ্তাহে মাত্র একবার</b> — ভেবেচিন্তে বদলান।</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn" id="chatRenameYes">হ্যাঁ, নাম বদলাবো</button>
+<button type="button" class="btn" id="chatRenameNo" style="background:var(--chip);color:var(--ink)">না, থাক</button>
+</div>
+</div>
+</div>
+<div class="chatname" id="chatAuthBox" hidden>
+<p style="margin:0 0 4px;font-weight:700;font-size:1.02rem">👋 আড্ডায় স্বাগতম!</p>
+<p class="note" style="margin:0 0 10px">অ্যাকাউন্ট খুললে নাম আর ID সব ডিভাইসে একই থাকবে — আর একবার লগইন করলেই এই ডিভাইসে বারবার লগইন করতে হবে না।</p>
+<div id="chatAuthChoice" style="display:grid;gap:8px">
+<button type="button" class="btn" id="authShowSignup" style="padding:13px;font-size:1.02rem">🆕 নতুন অ্যাকাউন্ট খুলো</button>
+<button type="button" class="btn" id="authShowLogin" style="padding:13px;font-size:1.02rem;background:var(--chip);color:var(--ink)">🔐 লগইন করো</button>
+<button type="button" id="authGuest" style="border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:8px">অ্যাকাউন্ট ছাড়াই অতিথি হিসেবে ঢুকো →</button>
+</div>
+<form id="chatSignupForm" hidden>
+<label style="font-weight:700;font-size:.92rem;display:block;margin-bottom:8px">তোমার নাম (সবাই এই নামে দেখবে)
+<input type="text" id="authDisplayName" maxlength="40" placeholder="যেমন: হামিম" autocomplete="nickname" style="width:100%;margin-top:4px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"></label>
+<label style="font-weight:700;font-size:.92rem;display:block;margin-bottom:8px">Username (ইংরেজি ছোট হাতের অক্ষর/সংখ্যা, ৩–২০টা)
+<input type="text" id="authSignupUser" maxlength="20" placeholder="যেমন: hamim123" autocomplete="username" autocapitalize="none" style="width:100%;margin-top:4px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"></label>
+<label style="font-weight:700;font-size:.92rem;display:block;margin-bottom:8px">৬ সংখ্যার PIN (মনে রেখো!)
+<span style="display:flex;gap:6px;margin-top:4px"><input type="password" id="authSignupPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="যেমন: 123456" autocomplete="new-password" style="flex:1;min-width:0;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"><button type="button" class="btn" data-pin-toggle="authSignupPin" style="background:var(--chip);color:var(--ink)" aria-label="PIN দেখাও বা লুকাও">👁️</button></span></label>
+<button type="submit" class="btn" id="authSignupSubmit" style="width:100%;padding:13px;font-size:1.02rem">✅ অ্যাকাউন্ট খুলো</button>
+<button type="button" class="authBack" style="border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:8px;width:100%">← পেছনে যাও</button>
+</form>
+<form id="chatLoginForm" hidden>
+<label style="font-weight:700;font-size:.92rem;display:block;margin-bottom:8px">Username
+<input type="text" id="authLoginUser" maxlength="20" placeholder="তোমার username" autocomplete="username" autocapitalize="none" style="width:100%;margin-top:4px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"></label>
+<label style="font-weight:700;font-size:.92rem;display:block;margin-bottom:8px">৬ সংখ্যার PIN
+<span style="display:flex;gap:6px;margin-top:4px"><input type="password" id="authLoginPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="তোমার PIN" autocomplete="current-password" style="flex:1;min-width:0;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"><button type="button" class="btn" data-pin-toggle="authLoginPin" style="background:var(--chip);color:var(--ink)" aria-label="PIN দেখাও বা লুকাও">👁️</button></span></label>
+<button type="submit" class="btn" id="authLoginSubmit" style="width:100%;padding:13px;font-size:1.02rem">🔐 লগইন করো</button>
+<button type="button" class="authBack" style="border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:8px;width:100%">← পেছনে যাও</button>
+</form>
+<p class="note" id="authMsg" role="status" style="margin:8px 0 0;font-weight:600"></p>
 </div>
 <div class="chaterror" id="chatError" role="alert">
 <span id="chatErrorText">দুঃখিত, চ্যাট সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</span><br>
@@ -1759,6 +1963,70 @@ document.getElementById("openOnly").onclick=function(){
   myId=genUserId();
   try{localStorage.setItem("admission-chat-uid-v1",myId);}catch(e){}
  }
+ /* ---- device-remembered identity: name + ID saved together,
+    auto-loaded on every later visit (auto-login). After the first
+    message the name locks; renaming needs confirmation and is
+    limited to once per 7 days, and the ID never changes. ---- */
+ var identity={name:"",id:myId,locked:false,lastChangeAt:0};
+ try{
+  var savedIdentity=JSON.parse(localStorage.getItem("admission-chat-identity-v1")||"null");
+  if(savedIdentity&&typeof savedIdentity==="object")identity=savedIdentity;
+ }catch(e){}
+ if(identity.id&&/^[A-Z0-9]{6}$/.test(String(identity.id).toUpperCase())){
+  myId=String(identity.id).toUpperCase();
+  try{localStorage.setItem("admission-chat-uid-v1",myId);}catch(e){}
+ }
+ if(identity.name)myName=String(identity.name).trim();
+ identity.id=myId;identity.name=myName;
+ if(myName&&ownIds.size>0)identity.locked=true;
+ function persistIdentity(){
+  if(accountMode){
+   try{
+    if(myName)localStorage.setItem("admission-chat-name-v1",myName);
+    localStorage.setItem("admission-chat-uid-v1",myId);
+   }catch(e){}
+   return;
+  }
+  identity.name=myName;identity.id=myId;
+  try{
+   localStorage.setItem("admission-chat-identity-v1",JSON.stringify(identity));
+   if(myName)localStorage.setItem("admission-chat-name-v1",myName);
+   localStorage.setItem("admission-chat-uid-v1",myId);
+  }catch(e){}
+ }
+ persistIdentity();
+ /* ---- easy account login (username + 6-digit PIN, no email shown).
+    Internally Supabase Auth with email username@admission.adda.
+    Session is remembered on this device and auto-refreshed, so
+    login is needed only once per device; the session stays permanently (no logout option, per user request). Account
+    identity takes precedence over the guest device identity. ---- */
+ var guestName=myName,guestId=myId,accountMode=false,accountSession=null;
+ try{
+  var savedAccount=JSON.parse(localStorage.getItem("admission-chat-account-v1")||"null");
+  if(savedAccount&&savedAccount.shortId&&savedAccount.displayName)
+   accountSession=savedAccount;
+ }catch(e){}
+ if(accountSession){
+  accountMode=true;
+  myName=accountSession.displayName;myId=accountSession.shortId;
+  identity.locked=true;
+  try{
+   localStorage.setItem("admission-chat-name-v1",myName);
+   localStorage.setItem("admission-chat-uid-v1",myId);
+  }catch(e){}
+ }
+ function persistAccount(){
+  try{
+   if(accountSession)
+    localStorage.setItem("admission-chat-account-v1",JSON.stringify(accountSession));
+   else localStorage.removeItem("admission-chat-account-v1");
+  }catch(e){}
+ }
+ var RENAME_WAIT_MS=7*24*60*60*1000;
+ function renameWaitLeft(){
+  if(!identity.locked||!identity.lastChangeAt)return 0;
+  return Math.max(0,identity.lastChangeAt+RENAME_WAIT_MS-Date.now());
+ }
  function normId(v){return v?String(v).trim().toUpperCase():"";}
  function isOwn(m){
   return ownIds.has(String(m.id))||(!!m.user_id&&normId(m.user_id)===myId);
@@ -2485,22 +2753,248 @@ document.getElementById("openOnly").onclick=function(){
    if(!isOpen)refresh(false,true);
   },15000);
  }
+
+ /* ---- account login UI + Supabase Auth REST ---- */
+ var authBox=document.getElementById("chatAuthBox"),
+     authChoice=document.getElementById("chatAuthChoice"),
+     signupForm=document.getElementById("chatSignupForm"),
+     loginForm=document.getElementById("chatLoginForm"),
+     authMsg=document.getElementById("authMsg"),
+     accountLine=document.getElementById("chatAccountLine"),
+     authBusy=false;
+ function authSay(t,ok){
+  authMsg.textContent=t||"";
+  authMsg.style.color=ok?"var(--brand)":"var(--accent)";
+ }
+ function showAuth(view){
+  authBox.hidden=false;
+  authChoice.hidden=view!=="choice";
+  signupForm.hidden=view!=="signup";
+  loginForm.hidden=view!=="login";
+  if(view==="choice")authSay("");
+ }
+ function hideAuth(){authBox.hidden=true;authSay("");}
+ function syncAccountUI(){
+  var loginBtn=document.getElementById("chatLoginBtn");
+  if(loginBtn)loginBtn.hidden=accountMode;
+  if(accountMode&&accountSession){
+   accountLine.hidden=false;
+   accountLine.innerHTML="";
+   accountLine.textContent="✅ লগইন করা: "+accountSession.displayName+" #"+accountSession.shortId+
+    " (@" + accountSession.username + ") — এই ডিভাইসে লগইন স্থায়ীভাবে মনে রাখা হয়েছে।";
+  }else{
+   accountLine.hidden=true;accountLine.innerHTML="";
+  }
+ }
+ function applyAccount(session,username,displayName){
+  var user=session.user||{};
+  var meta=user.user_metadata||{};
+  var name=displayName||meta.display_name||username;
+  var shortId=String(user.id||"").replace(/-/g,"").slice(0,6).toUpperCase();
+  if(!shortId)return false;
+  accountSession={
+   access_token:session.access_token||"",
+   refresh_token:session.refresh_token||"",
+   expires_at:session.expires_at||
+    (session.expires_in?Math.floor(Date.now()/1000)+session.expires_in:0),
+   username:username,displayName:name,shortId:shortId,userId:user.id||""
+  };
+  accountMode=true;identity.locked=true;
+  myName=name;myId=shortId;
+  persistAccount();persistIdentity();
+  hideAuth();syncNameUI();syncAccountUI();
+  warn("স্বাগতম, "+name+"! ✅ এই ডিভাইসে লগইন মনে রাখা হয়েছে — আর বারবার লগইন লাগবে না।");
+  refresh(false,true);
+  scheduleTokenRefresh();
+  return true;
+ }
+ function authFetch(path,body,token){
+  var h=headers({"Content-Type":"application/json"});
+  if(token)h["Authorization"]="Bearer "+token;
+  return fetch(CHAT_CONFIG.url+path,{method:"POST",headers:h,body:JSON.stringify(body)});
+ }
+ function validUsername(u){return /^[a-z0-9]{3,20}$/.test(u);}
+ function validPin(pin){return /^\d{6}$/.test(pin);}
+ function authErrorText(data,status,mode){
+  var msg=String((data&&(data.msg||data.message||data.error_description||data.error))||"").toLowerCase();
+  if(mode==="signup"&&(msg.indexOf("already")>=0||msg.indexOf("registered")>=0||status===422))
+   return "এই username আগেই কেউ নিয়েছে 😅 অন্য একটা username দাও, অথবা ওটা তোমারই হলে লগইন করো।";
+  if(mode==="login")
+   return "username বা PIN ভুল হয়েছে 🤔 ঠিকমতো লিখে আবার চেষ্টা করো।";
+  if(msg.indexOf("password")>=0)
+   return "PIN ঠিক ৬ সংখ্যার হতে হবে।";
+  return "কিছু একটা সমস্যা হয়েছে — ইন্টারনেট দেখে আবার চেষ্টা করো।";
+ }
+ function doSignup(e){
+  e.preventDefault();
+  if(authBusy)return;
+  var name=document.getElementById("authDisplayName").value.trim()
+   .replace(/[@#]/g,"").replace(/\s+/g," ");
+  var username=document.getElementById("authSignupUser").value.trim().toLowerCase();
+  var pin=document.getElementById("authSignupPin").value.trim();
+  if(!name){authSay("আগে তোমার নামটা লিখো।");return;}
+  if(badWord(name)){authSay("দুঃখিত, এই নাম ব্যবহার করা যাবে না। অন্য নাম লিখো।");return;}
+  if(!validUsername(username)){
+   authSay("Username হতে হবে ইংরেজি ছোট হাতের অক্ষর/সংখ্যা দিয়ে ৩–২০টা — যেমন: hamim123");return;}
+  if(!validPin(pin)){authSay("PIN ঠিক ৬ সংখ্যার দাও — যেমন: 123456");return;}
+  authBusy=true;
+  var btn=document.getElementById("authSignupSubmit");
+  btn.disabled=true;btn.textContent="অ্যাকাউন্ট খোলা হচ্ছে…";authSay("");
+  var email=username+"@admission.adda";
+  authFetch("/auth/v1/signup",
+   {email:email,password:pin,data:{display_name:name,username:username}})
+  .then(function(r){return r.json().catch(function(){return {};})
+   .then(function(d){return {ok:r.ok,status:r.status,data:d};});})
+  .then(function(res){
+   if(res.ok&&res.data.access_token){
+    if(!applyAccount(res.data,username,name))authSay("অ্যাকাউন্ট হয়েছে, এবার লগইন করো।",true);
+    return;
+   }
+   if(res.ok&&(res.data.id||res.data.user)){
+    /* account created but no session returned: log in right away */
+    return authFetch("/auth/v1/token?grant_type=password",{email:email,password:pin})
+     .then(function(r){return r.json().catch(function(){return {};})
+      .then(function(d){return {ok:r.ok,status:r.status,data:d};});})
+     .then(function(res2){
+      if(res2.ok&&res2.data.access_token)applyAccount(res2.data,username,name);
+      else{showAuth("login");authSay("অ্যাকাউন্ট তৈরি হয়ে গেছে ✅ এবার username আর PIN দিয়ে লগইন করো।",true);}
+     });
+   }
+   authSay(authErrorText(res.data,res.status,"signup"));
+  })
+  .catch(function(){authSay("সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করো।");})
+  .then(function(){
+   authBusy=false;btn.disabled=false;btn.textContent="✅ অ্যাকাউন্ট খুলো";
+  });
+ }
+ function doLogin(e){
+  e.preventDefault();
+  if(authBusy)return;
+  var username=document.getElementById("authLoginUser").value.trim().toLowerCase();
+  var pin=document.getElementById("authLoginPin").value.trim();
+  if(!validUsername(username)){authSay("Username ঠিকমতো লিখো (ইংরেজি ছোট হাতের অক্ষর/সংখ্যা)।");return;}
+  if(!validPin(pin)){authSay("PIN ঠিক ৬ সংখ্যার দাও।");return;}
+  authBusy=true;
+  var btn=document.getElementById("authLoginSubmit");
+  btn.disabled=true;btn.textContent="লগইন হচ্ছে…";authSay("");
+  authFetch("/auth/v1/token?grant_type=password",
+   {email:username+"@admission.adda",password:pin})
+  .then(function(r){return r.json().catch(function(){return {};})
+   .then(function(d){return {ok:r.ok,status:r.status,data:d};});})
+  .then(function(res){
+   if(res.ok&&res.data.access_token){
+    if(!applyAccount(res.data,username,null))
+     authSay("লগইন হয়েছে, কিন্তু তথ্য পড়া যায়নি — আবার চেষ্টা করো।");
+   }else authSay(authErrorText(res.data,res.status,"login"));
+  })
+  .catch(function(){authSay("সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট দেখে আবার চেষ্টা করো।");})
+  .then(function(){
+   authBusy=false;btn.disabled=false;btn.textContent="🔐 লগইন করো";
+  });
+ }
+ var refreshTimer=null;
+ function scheduleTokenRefresh(){
+  if(refreshTimer){clearTimeout(refreshTimer);refreshTimer=null;}
+  if(!accountMode||!accountSession||!accountSession.refresh_token)return;
+  var ms=accountSession.expires_at?
+   accountSession.expires_at*1000-Date.now()-60000:30*60000;
+  if(ms<5000)ms=5000;
+  if(ms>6*60*60000)ms=6*60*60000;
+  refreshTimer=setTimeout(refreshToken,ms);
+ }
+ function refreshToken(){
+  if(!accountMode||!accountSession||!accountSession.refresh_token)return;
+  authFetch("/auth/v1/token?grant_type=refresh_token",
+   {refresh_token:accountSession.refresh_token})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(d){
+   if(d&&d.access_token){
+    accountSession.access_token=d.access_token;
+    if(d.refresh_token)accountSession.refresh_token=d.refresh_token;
+    accountSession.expires_at=d.expires_at||
+     (d.expires_in?Math.floor(Date.now()/1000)+d.expires_in:0);
+    persistAccount();
+   }
+   /* on failure stay logged in locally; identity is name+ID and
+      chat posting uses the publishable key, so nobody is forced
+      to log in again on this device */
+   scheduleTokenRefresh();
+  })
+  .catch(function(){scheduleTokenRefresh();});
+ }
+ document.getElementById("authShowSignup").onclick=function(){showAuth("signup");};
+ document.getElementById("authShowLogin").onclick=function(){showAuth("login");};
+ document.getElementById("authGuest").onclick=function(){
+  hideAuth();syncNameUI();
+  if(!myName)nameInput.focus();else input.focus();
+ };
+ Array.prototype.forEach.call(document.querySelectorAll(".authBack"),function(b){
+  b.onclick=function(){showAuth("choice");};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-pin-toggle]"),function(b){
+  b.onclick=function(){
+   var inp=document.getElementById(b.getAttribute("data-pin-toggle"));
+   inp.type=inp.type==="password"?"text":"password";
+   inp.focus();
+  };
+ });
+ signupForm.addEventListener("submit",doSignup);
+ loginForm.addEventListener("submit",doLogin);
+ document.getElementById("chatLoginBtn").onclick=function(){showAuth("choice");};
+ var editingName=false;
  function syncNameUI(){
   showMyId();
-  if(myName){
+  var confirmBox=document.getElementById("chatRenameConfirm");
+  if(confirmBox&&!editingName)confirmBox.hidden=true;
+  if(myName&&!editingName){
    nameBox.hidden=true;whoBox.hidden=false;whoName.textContent=myName;
+   var label=document.getElementById("chatWhoLabel");
+   if(label&&label.firstChild)
+    label.firstChild.textContent=identity.locked?"🔒 নাম: ":"নাম: ";
+   var headNote=document.getElementById("chatHeaderIdentityNote");
+   if(headNote)headNote.textContent=myName?
+    "🔒 আপনার নাম ও ID এই ডিভাইসে মনে রাখা হয়েছে — পরের বার এলে অটো-লগইন হয়ে যাবে, আবার নাম লিখতে হবে না।":
+    "🔒 নাম দিলে নাম ও ID এই ডিভাইসে মনে রাখা হবে — পরের বার অটো-লগইন হয়ে যাবে।";
+   var note=document.getElementById("chatIdentityNote");
+   if(note)note.textContent=identity.locked?
+    "🔒 নাম লক করা — এই ডিভাইসে মনে রাখা হয়েছে, পরের বার অটো-লগইন হবে। নাম বদলানো যায় সপ্তাহে একবার, ID একই থাকবে।":
+    "এই ডিভাইসে মনে রাখা হয়েছে — পরের বার অটো-লগইন হবে। প্রথম বার্তা পাঠালেই নামটা লক হয়ে যাবে।";
   }else{
    nameBox.hidden=false;whoBox.hidden=true;
   }
+  syncAccountUI();
+  if(!accountMode&&!myName&&authBox.hidden)showAuth("choice");
+  if(!myName&&!editingName)nameBox.hidden=!authBox.hidden;
  }
  function saveName(){
   var n=nameInput.value.trim().replace(/[@#]/g,"").replace(/\s+/g," ");
   if(!n){warn("আগে আপনার নামটা লিখুন।");nameInput.focus();return false;}
   if(n.length>40){warn("নাম ৪০ অক্ষরের মধ্যে রাখুন।");return false;}
   if(badWord(n)){warn("দুঃখিত, এই নাম ব্যবহার করা যাবে না। অন্য নাম লিখুন।");return false;}
-  myName=n;
-  try{localStorage.setItem("admission-chat-name-v1",n);}catch(e){}
-  warn("");syncNameUI();input.focus();
+  var prevName=myName;
+  if(prevName&&prevName!==n&&identity.locked){
+   var wait=renameWaitLeft();
+   if(wait>0){
+    warn("নাম বদলানো যায় সপ্তাহে মাত্র একবার — আরও "+
+     bn(Math.ceil(wait/86400000))+" দিন পর আবার বদলাতে পারবেন। ID #"+myId+" একই আছে।");
+    return false;
+   }
+   identity.lastChangeAt=Date.now();
+  }
+  myName=n;editingName=false;
+  if(accountMode&&accountSession){
+   accountSession.displayName=n;persistAccount();
+   if(accountSession.access_token){
+    fetch(CHAT_CONFIG.url+"/auth/v1/user",{method:"PUT",
+     headers:headers({"Content-Type":"application/json",
+      "Authorization":"Bearer "+accountSession.access_token}),
+     body:JSON.stringify({data:{display_name:n}})}).catch(function(){});
+   }
+  }
+  persistIdentity();
+  warn(prevName&&prevName!==n?
+   "নাম বদলে গেছে — ID #"+myId+" একই আছে, তাই সবাই চিনতে পারবে।":"");
+  syncNameUI();input.focus();
   refresh(false,true); /* re-mark which reactions are mine under this name */
   return true;
  }
@@ -2509,7 +3003,29 @@ document.getElementById("openOnly").onclick=function(){
   if(e.key==="Enter"){e.preventDefault();saveName();}
  });
  document.getElementById("chatChangeName").onclick=function(){
-  nameInput.value=myName;myName="";syncNameUI();nameInput.focus();
+  var wait=renameWaitLeft();
+  if(wait>0){
+   warn("নাম বদলানো যায় সপ্তাহে মাত্র একবার — আরও "+
+    bn(Math.ceil(wait/86400000))+" দিন পর আবার বদলাতে পারবেন। ততদিন নাম: "+
+    myName+" #"+myId);
+   return;
+  }
+  if(identity.locked){
+   var confirmBox=document.getElementById("chatRenameConfirm");
+   document.getElementById("chatRenameId").textContent="#"+myId;
+   confirmBox.hidden=false;
+   document.getElementById("chatRenameYes").focus();
+   return;
+  }
+  editingName=true;nameInput.value=myName;syncNameUI();nameInput.focus();
+ };
+ document.getElementById("chatRenameNo").onclick=function(){
+  document.getElementById("chatRenameConfirm").hidden=true;
+ };
+ document.getElementById("chatRenameYes").onclick=function(){
+  document.getElementById("chatRenameConfirm").hidden=true;
+  editingName=true;nameInput.value=myName;syncNameUI();
+  nameInput.focus();nameInput.select();
  };
  /* ---- profanity / spam filter (client-side first line of defence) ---- */
  var BAD_LATIN=/\b(fuck|fucking|shit|bitch|bastard|asshole|dick|pussy|madarchod|maderchod|chod|choda|chudi|khanki|khankir|randi|haramjada|haramzada|abal|balchal)\b/i;
@@ -2674,6 +3190,7 @@ document.getElementById("openOnly").onclick=function(){
    emojiPick.classList.remove("show");
    emojiBtn.setAttribute("aria-expanded","false");
    hideError();
+   if(!identity.locked){identity.locked=true;persistIdentity();syncNameUI();}
    var row=rows&&rows[0];
    if(row){
     ownIds.add(String(row.id));seenIds.add(String(row.id));
@@ -2700,11 +3217,674 @@ document.getElementById("openOnly").onclick=function(){
  document.addEventListener("visibilitychange",function(){
   if(!document.hidden)refresh(false,true);
  });
- syncNameUI();updateBadge();updateNotifyUI();
+ syncNameUI();syncAccountUI();scheduleTokenRefresh();updateBadge();updateNotifyUI();
  /* baseline fetch so old messages do not count as unread */
  refresh(false,true);startBg();
 })();
 renderNews();renderStats();renderCal();renderNext7();refreshShare();render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
+<script>
+/* ============================================================
+   FUN CORNER — Dream Campus Card, Personality Quiz, Live Study
+   Room (Pomodoro + Supabase Realtime presence), Chance Meter,
+   Admission Fortune. Chat REST code above is untouched; presence
+   uses supabase-js CDN with the same publishable key.
+   ============================================================ */
+(function(){
+"use strict";
+var SITE_URL="https://smhamim2007-arch.github.io/";
+var SB_URL="https://vwnkhghnffzyrntfxeza.supabase.co";
+var SB_KEY="sb_publishable_M49p85TeCIZXN2hK1wzj-g_XqpHzRMR";
+function $(id){return document.getElementById(id);}
+function lsGet(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+var myName=(lsGet("admission-chat-name-v1")||"").trim();
+var myId=(lsGet("admission-chat-uid-v1")||"").trim().toUpperCase();
+if(!/^[A-Z0-9]{6}$/.test(myId))myId="GUEST1";
+function displayName(){return myName||("নামহীন পাঠক #"+myId);}
+
+/* ---------- tabs + action-bar button ---------- */
+var tabs=Array.prototype.slice.call(document.querySelectorAll(".funtab"));
+function openPanel(id){
+ tabs.forEach(function(t){
+  var on=t.getAttribute("data-panel")===id;
+  t.setAttribute("aria-selected",on?"true":"false");
+  $(t.getAttribute("data-panel")).hidden=!on;
+ });
+ if(id==="panel-study")initPresence();
+}
+tabs.forEach(function(t){
+ t.addEventListener("click",function(){openPanel(t.getAttribute("data-panel"));});
+});
+var funBtn=$("funBtn");
+if(funBtn)funBtn.addEventListener("click",function(){
+ $("funSec").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- shared card drawing helpers ---------- */
+var PALETTES=[
+ ["#064e3b","#059669","#a7f3d0"],["#1e3a8a","#2563eb","#bfdbfe"],
+ ["#7c2d12","#ea580c","#fed7aa"],["#581c87","#9333ea","#e9d5ff"],
+ ["#831843","#db2777","#fbcfe8"],["#713f12","#ca8a04","#fef08a"],
+ ["#134e4a","#0d9488","#99f6e4"],["#7f1d1d","#dc2626","#fecaca"],
+ ["#312e81","#6366f1","#c7d2fe"],["#3b0764","#7c3aed","#ddd6fe"]
+];
+function hashStr(s){var h=0,i;for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+function wrapText(ctx,text,maxW){
+ var words=String(text).split(/\s+/),lines=[],cur="",i;
+ for(i=0;i<words.length;i++){
+  var t=cur?cur+" "+words[i]:words[i];
+  if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}
+  else cur=t;
+ }
+ if(cur)lines.push(cur);
+ return lines;
+}
+function drawCardBase(ctx,W,H,pal){
+ var g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ /* soft circles */
+ ctx.globalAlpha=.16;ctx.fillStyle="#ffffff";
+ [[W*.88,H*.10,190],[W*.06,H*.30,120],[W*.95,H*.62,150],[W*.12,H*.88,210]].forEach(function(c){
+  ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ /* campus skyline silhouette */
+ ctx.fillStyle="rgba(0,0,0,.28)";
+ var base=H-150;
+ ctx.fillRect(0,base,W,150);
+ ctx.fillRect(70,base-170,150,170);ctx.fillRect(300,base-250,190,250);
+ ctx.fillRect(560,base-180,150,180);ctx.fillRect(790,base-230,200,230);
+ /* dome + tower */
+ ctx.beginPath();ctx.arc(395,base-250,95,Math.PI,0);ctx.fill();
+ ctx.fillRect(388,base-400,14,60);
+ ctx.beginPath();ctx.moveTo(860,base-230);ctx.lineTo(890,base-330);ctx.lineTo(920,base-230);ctx.fill();
+ /* lit windows */
+ ctx.fillStyle="rgba(255,235,170,.9)";
+ for(var x=95;x<W-60;x+=52)for(var y=base-140;y<base-24;y+=44){
+  if(hashStr(x+"_"+y)%3!==0)ctx.fillRect(x,y,20,26);
+ }
+ /* frame */
+ ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=6;
+ ctx.strokeRect(34,34,W-68,H-68);
+ ctx.textAlign="center";ctx.fillStyle="#ffffff";
+}
+function downloadCanvas(cv,filename){
+ cv.toBlob(function(blob){
+  if(!blob)return;
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ },"image/png");
+}
+function shareCard(cv,filename,text,msgEl){
+ function fallback(){
+  if(navigator.share){
+   navigator.share({title:"বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭",text:text,url:SITE_URL})
+    .catch(function(){});
+  }else if(msgEl){
+   msgEl.textContent="এই ব্রাউজারে সরাসরি শেয়ার চলবে না — PNG ডাউনলোড করে পাঠাও, অথবা WhatsApp/Facebook বোতাম ব্যবহার করো।";
+  }
+ }
+ if(cv&&navigator.share&&navigator.canShare&&window.File){
+  cv.toBlob(function(blob){
+   if(!blob){fallback();return;}
+   var file=new File([blob],filename,{type:"image/png"});
+   if(navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).catch(function(){});
+   }else fallback();
+  },"image/png");
+ }else fallback();
+}
+function setShareLinks(waEl,fbEl,text){
+ if(waEl)waEl.href="https://wa.me/?text="+encodeURIComponent(text+" "+SITE_URL);
+ if(fbEl)fbEl.href="https://www.facebook.com/sharer/sharer.php?u="+
+  encodeURIComponent(SITE_URL)+"&quote="+encodeURIComponent(text);
+}
+
+/* ============================================================
+   1) DREAM CAMPUS CARD
+   ============================================================ */
+var FUTURE_NAME=[
+ [/BUET/,"Future BUETian"],[/KUET/,"Future KUETian"],[/RUET/,"Future RUETian"],
+ [/CUET/,"Future CUETian"],[/BUTEX/,"Future BUTEXian"],[/MIST/,"Future MISTian"],
+ [/IUT/,"Future IUTian"],[/মেডিকেল|AFMC/,"Future Doctor 🩺"],
+ [/ঢাকা বিশ্ববিদ্যালয়/,"ভবিষ্যৎ ঢাবিয়ান"],[/জাহাঙ্গীরনগর/,"ভবিষ্যৎ জাবিয়ান"],
+ [/জগন্নাথ/,"ভবিষ্যৎ জবিয়ান"],[/রাজশাহী বিশ্ববিদ্যালয়/,"ভবিষ্যৎ রাবিয়ান"],
+ [/চট্টগ্রাম বিশ্ববিদ্যালয়/,"ভবিষ্যৎ চবিয়ান"],[/খুলনা বিশ্ববিদ্যালয়/,"ভবিষ্যৎ খুবিয়ান"],
+ [/শাহজালাল|SUST/,"ভবিষ্যৎ সাস্টিয়ান"],[/কুমিল্লা/,"ভবিষ্যৎ কুবিয়ান"],
+ [/কৃষি গুচ্ছ/,"Future Agriculturist 🌾"],[/GST/,"Future GSTian"],
+ [/BUP|প্রফেশনালস/,"Future BUPian"],[/মেরিটাইম/,"Future Mariner ⚓"],
+ [/হাজী মোহাম্মদ|HSTU/,"ভবিষ্যৎ হাবিপ্রবিয়ান"],[/জাতীয় বিশ্ববিদ্যালয়/,"Future Graduate"],
+ [/কেন্দ্রীয়/,"Future Graduate"],[/ইসলামী বিশ্ববিদ্যালয়/,"ভবিষ্যৎ ইবিয়ান"]
+];
+function futureName(uni){
+ for(var i=0;i<FUTURE_NAME.length;i++)
+  if(FUTURE_NAME[i][0].test(uni))return FUTURE_NAME[i][1];
+ return "Future Graduate";
+}
+/* unique universities from site data, earliest upcoming exam first */
+var uniMap={},uniList=[];
+DATA.forEach(function(r){
+ if(!uniMap[r.u]){uniMap[r.u]={name:r.u,exam:null};uniList.push(uniMap[r.u]);}
+ var d=daysTo(r.exam);
+ if(d!==null&&d>=0&&(uniMap[r.u].exam===null||r.exam<uniMap[r.u].exam))
+  uniMap[r.u].exam=r.exam;
+});
+uniList.sort(function(a,b){
+ if(a.exam&&b.exam)return a.exam<b.exam?-1:1;
+ if(a.exam)return -1;if(b.exam)return 1;
+ return a.name<b.name?-1:1;
+});
+var dreamUni=$("dreamUni"),dreamName=$("dreamName"),dreamSubj=$("dreamSubj"),
+    dreamCanvas=$("dreamCanvas");
+uniList.forEach(function(u){
+ var o=document.createElement("option");o.value=u.name;o.textContent=u.name;
+ dreamUni.appendChild(o);
+});
+if(myName)dreamName.value=myName;
+function dreamText(){
+ var name=(dreamName.value||"").trim()||"তোমার নাম";
+ return "🎓 আমার স্বপ্নের ক্যাম্পাস: "+dreamUni.value+"! আমি "+name+" — "+
+  futureName(dreamUni.value)+" ইনশাআল্লাহ 💪 তুমিও তোমার Dream Campus Card বানাও:";
+}
+function drawDream(){
+ var ctx=dreamCanvas.getContext("2d"),W=1080,H=1350;
+ var uni=dreamUni.value||"",pal=PALETTES[hashStr(uni)%PALETTES.length];
+ drawCardBase(ctx,W,H,pal);
+ var name=(dreamName.value||"").trim()||"তোমার নাম";
+ var subj=(dreamSubj.value||"").trim();
+ ctx.font="90px serif";ctx.fillText("🎓",W/2,190);
+ ctx.font="700 46px 'Hind Siliguri',sans-serif";
+ ctx.globalAlpha=.92;ctx.fillText("আমার স্বপ্নের ক্যাম্পাস",W/2,272);ctx.globalAlpha=1;
+ ctx.font="700 104px 'Hind Siliguri',sans-serif";
+ var nameLines=wrapText(ctx,name,W-180).slice(0,2),y=410;
+ nameLines.forEach(function(l){ctx.fillText(l,W/2,y);y+=118;});
+ ctx.font="700 62px 'Hind Siliguri',sans-serif";ctx.fillStyle=pal[2];
+ ctx.fillText(futureName(uni),W/2,y+6);y+=104;
+ ctx.fillStyle="#ffffff";ctx.font="600 54px 'Hind Siliguri',sans-serif";
+ wrapText(ctx,uni,W-170).slice(0,3).forEach(function(l){ctx.fillText(l,W/2,y);y+=70;});
+ if(subj){
+  ctx.font="600 48px 'Hind Siliguri',sans-serif";ctx.globalAlpha=.95;
+  ctx.fillText("📚 স্বপ্নের বিষয়: "+subj,W/2,y+16);ctx.globalAlpha=1;y+=84;
+ }
+ var info=uniMap[uni],line;
+ if(info&&info.exam){
+  var d=daysTo(info.exam);
+  line="📅 পরীক্ষা: "+fmtD(info.exam)+(d===0?" — আজই! 🔥":d===1?" — আগামীকাল! 🔥":" — আর মাত্র "+bn(d)+" দিন! 🔥");
+ }else line="📅 পরীক্ষার তারিখ শীঘ্রই — প্রস্তুতি চলুক! 🔥";
+ ctx.font="700 50px 'Hind Siliguri',sans-serif";
+ wrapText(ctx,line,W-170).slice(0,2).forEach(function(l){ctx.fillText(l,W/2,Math.max(y+30,980));y+=66;});
+ ctx.font="600 40px 'Hind Siliguri',sans-serif";ctx.globalAlpha=.92;
+ ctx.fillText("বিশ্ববিদ্যালয় ভর্তি তথ্য ২০২৬–২৭",W/2,H-196);
+ ctx.font="700 42px ui-monospace,monospace";
+ ctx.fillText(SITE_URL.replace("https://",""),W/2,H-138);
+ ctx.globalAlpha=1;
+ setShareLinks($("dreamWa"),$("dreamFb"),dreamText());
+}
+["input","change"].forEach(function(ev){
+ dreamName.addEventListener(ev,drawDream);
+ dreamUni.addEventListener(ev,drawDream);
+ dreamSubj.addEventListener(ev,drawDream);
+});
+$("dreamForm").addEventListener("submit",function(e){e.preventDefault();drawDream();});
+$("dreamDownload").addEventListener("click",function(){
+ drawDream();downloadCanvas(dreamCanvas,"dream-campus-card.png");
+ $("dreamMsg").textContent="কার্ড ডাউনলোড হচ্ছে — এবার স্টোরি/পোস্টে দাও! 🎉";
+});
+$("dreamShare").addEventListener("click",function(){
+ drawDream();
+ shareCard(dreamCanvas,"dream-campus-card.png",dreamText(),$("dreamMsg"));
+});
+drawDream();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawDream);
+
+/* ============================================================
+   2) PERSONALITY QUIZ — কোন University তোমার জন্য?
+   ============================================================ */
+var QUIZ_TYPES={
+ du:{name:"ঢাকা বিশ্ববিদ্যালয় (DU)",emoji:"🏛️",pal:["#1e3a8a","#2563eb","#bfdbfe"],
+  desc:"তুমি আড্ডা, বিতর্ক আর বইয়ের মানুষ! TSC-র চা, বইমেলা আর ইতিহাসের গলি — ঢাবির প্রাণবন্ত ক্যাম্পাসই তোমার আসল ঠিকানা।"},
+ eng:{name:"ইঞ্জিনিয়ারিং (BUET/KUET/RUET/CUET)",emoji:"⚙️",pal:["#7c2d12","#ea580c","#fed7aa"],
+  desc:"তোমার মাথায় সবসময় হিসাব আর যন্ত্রপাতি ঘোরে! ভাঙা জিনিস ঠিক করা থেকে কোড লেখা — ইঞ্জিনিয়ারিং ক্যাম্পাসে তুমি রাজা/রানি।"},
+ med:{name:"মেডিকেল কলেজ (MBBS)",emoji:"🩺",pal:["#831843","#db2777","#fbcfe8"],
+  desc:"মানুষের সেবাই তোমার ডাক! সাদা অ্যাপ্রন, স্টেথোস্কোপ আর রোগীর হাসি — ডাক্তার হওয়ার স্বপ্ন তোমাকে ডাকছে।"},
+ agri:{name:"কৃষি বিশ্ববিদ্যালয় (কৃষি গুচ্ছ)",emoji:"🌾",pal:["#064e3b","#059669","#a7f3d0"],
+  desc:"প্রকৃতি আর মাটির টান তোমার রক্তে! সবুজ মাঠ, গবেষণা আর দেশের খাদ্য নিরাপত্তা — কৃষি বিশ্ববিদ্যালয় তোমার জন্য পারফেক্ট।"},
+ ju:{name:"জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)",emoji:"🦋",pal:["#134e4a","#0d9488","#99f6e4"],
+  desc:"তুমি শান্ত, সৃজনশীল আর প্রকৃতিপ্রেমী! লেক, অতিথি পাখি আর সবুজে ঘেরা জাবির ক্যাম্পাস তোমার মনের মতোই সুন্দর।"},
+ ru:{name:"রাজশাহী বিশ্ববিদ্যালয় (RU)",emoji:"🌸",pal:["#581c87","#9333ea","#e9d5ff"],
+  desc:"তুমি ধীরস্থির, গভীর আর স্বপ্নবাজ! মতিহারের সবুজ চত্বর আর পদ্মার হাওয়া — রাবির শান্ত ক্যাম্পাসে তুমি ফুটে উঠবে।"},
+ gst:{name:"GST গুচ্ছ (২৩ বিশ্ববিদ্যালয়)",emoji:"🚀",pal:["#312e81","#6366f1","#c7d2fe"],
+  desc:"তুমি সুযোগসন্ধানী আর বাস্তববাদী! এক পরীক্ষায় ২৩ বিশ্ববিদ্যালয়ের দরজা — GST গুচ্ছেই তোমার স্মার্ট ক্যারিয়ার শুরু।"}
+};
+var QUIZ=[
+ ["সকালে ঘুম থেকে উঠে প্রথমে কী করো?",
+  ["📰 খবর/বিতর্কের ভিডিও দেখি","du"],["🧮 গণিতের ধাঁধা মেলাই","eng"],
+  ["🩺 শরীরটা কেমন আছে খেয়াল করি","med"],["🌱 গাছে পানি দিই","agri"]],
+ ["বন্ধুরা তোমাকে কী বলে ডাকে?",
+  ["🎤 আড্ডার প্রাণ","ju"],["🔧 টেকি/মেকানিক","eng"],
+  ["📚 বইপোকা","ru"],["💡 স্মার্ট প্ল্যানার","gst"]],
+ ["তোমার প্রিয় জায়গা কোনটা?",
+  ["🏛️ পুরনো শহর, বইমেলা","du"],["🦆 লেকের ধার, সবুজ মাঠ","ju"],
+  ["🔬 ল্যাবরেটরি","med"],["🌾 খোলা মাঠ, নদীর পাড়","agri"]],
+ ["কোন বিষয়টা পড়তে সবচেয়ে ভালো লাগে?",
+  ["📖 বাংলা/ইংরেজি সাহিত্য","du"],["➗ উচ্চতর গণিত","eng"],
+  ["🧬 জীববিজ্ঞান","med"],["🌍 ভূগোল/পরিবেশ","ru"]],
+ ["ভবিষ্যতে নিজেকে কোথায় দেখো?",
+  ["⚖️ আদালত/প্রশাসন/গণমাধ্যমে","du"],["💻 সফটওয়্যার/প্রকৌশল ফার্মে","eng"],
+  ["🏥 হাসপাতালে রোগীর পাশে","med"],["🎨 সৃজনশীল পেশায়","ju"]],
+ ["ছুটির দিনে কী করতে মন চায়?",
+  ["☕ বন্ধুদের সঙ্গে আড্ডা","ju"],["🛠️ নতুন কিছু বানানো/কোডিং","gst"],
+  ["📺 ডকুমেন্টারি/সায়েন্স শো","med"],["🚶 প্রকৃতিতে হাঁটাহাঁটি","ru"]],
+ ["তোমার সবচেয়ে বড় শক্তি কোনটা?",
+  ["🗣️ কথা বলা ও যুক্তি","du"],["🧠 লজিক ও হিসাব","eng"],
+  ["❤️ ধৈর্য ও মমতা","med"],["🎯 সুযোগ বুঝে সিদ্ধান্ত","gst"]],
+ ["ক্যাম্পাস কেমন হলে খুশি হবে?",
+  ["🌳 বিশাল সবুজ, পাখির ডাক","ju"],["🏙️ শহরের প্রাণকেন্দ্রে","du"],
+  ["🌸 শান্ত, ছিমছাম, গোছানো","ru"],["🔭 আধুনিক ল্যাব আর প্রযুক্তি","gst"]],
+ ["কোন কথাটা তোমার সঙ্গে সবচেয়ে মেলে?",
+  ["✊ “জ্ঞানই শক্তি, প্রতিবাদই প্রাণ”","du"],["⚙️ “সমস্যা মানেই সমাধান আছে”","eng"],
+  ["🤲 “মানুষের সেবাই ধর্ম”","med"],["🌱 “মাটি আর মানুষই আসল”","agri"]],
+ ["পরীক্ষার আগের রাতে তুমি কেমন?",
+  ["😎 আড্ডা দিয়ে রিল্যাক্স","ju"],["📝 সূত্রের খাতা ঝালাই","eng"],
+  ["📖 শেষ মুহূর্তের রিভিশন","med"],["😴 তাড়াতাড়ি ঘুম, সকালে ফ্রেশ","gst"]]
+];
+var quizBody=$("quizBody"),quizIdx=0,quizScore={},quizCanvas=null,quizResult=null;
+function quizStart(){
+ quizIdx=0;quizScore={};quizResult=null;
+ Object.keys(QUIZ_TYPES).forEach(function(k){quizScore[k]=0;});
+ quizRender();
+}
+function quizRender(){
+ if(quizIdx>=QUIZ.length){quizFinish();return;}
+ var q=QUIZ[quizIdx];
+ var html='<div class="quizprog"><div class="fill" style="width:'+
+  Math.round(quizIdx/QUIZ.length*100)+'%"></div></div>'+
+  '<p class="note" style="margin:0">প্রশ্ন '+bn(quizIdx+1)+' / '+bn(QUIZ.length)+'</p>'+
+  '<p class="quizq">'+esc(q[0])+'</p><div class="quizopts">';
+ for(var i=1;i<q.length;i++)
+  html+='<button type="button" class="quizopt" data-type="'+q[i][1]+'">'+esc(q[i][0])+'</button>';
+ html+='</div>';
+ quizBody.innerHTML=html;
+ Array.prototype.forEach.call(quizBody.querySelectorAll(".quizopt"),function(b){
+  b.addEventListener("click",function(){
+   quizScore[b.getAttribute("data-type")]+=2;
+   quizIdx++;quizRender();
+  });
+ });
+}
+function quizFinish(){
+ var sorted=Object.keys(QUIZ_TYPES).sort(function(a,b){return quizScore[b]-quizScore[a];});
+ var top=sorted[0],total=QUIZ.length*2;
+ var pct=Math.min(97,Math.round(58+(quizScore[top]/total)*52));
+ quizResult={type:top,pct:pct,sorted:sorted};
+ var meta=QUIZ_TYPES[top];
+ var name=(dreamName.value||"").trim()||myName;
+ var html='<div class="quizresult"><div class="qmeta">'+
+  '<p style="font-size:1.25rem;font-weight:700;margin:4px 0">'+meta.emoji+' তুমি <span style="color:#db2777">'+
+  bn(pct)+'%</span> '+esc(meta.name)+' টাইপ!</p>'+
+  '<p style="margin:6px 0">'+esc(meta.desc)+'</p>';
+ sorted.slice(0,4).forEach(function(k){
+  var p=k===top?pct:Math.max(18,Math.round(pct*quizScore[k]/Math.max(1,quizScore[top])*0.92));
+  html+='<div class="matchbar"><div class="mlabel"><span>'+QUIZ_TYPES[k].emoji+' '+
+   esc(QUIZ_TYPES[k].name)+'</span><span>'+bn(p)+'%</span></div>'+
+   '<div class="track"><div class="fill" data-w="'+p+'" style="background:linear-gradient(90deg,'+
+   QUIZ_TYPES[k].pal[0]+','+QUIZ_TYPES[k].pal[1]+')"></div></div></div>';
+ });
+ html+='<div class="funbtns"><button type="button" class="primary" id="quizDownload">⬇️ রেজাল্ট কার্ড PNG</button>'+
+  '<button type="button" id="quizShare">📤 শেয়ার করুন</button>'+
+  '<a id="quizWa" target="_blank" rel="noopener">WhatsApp</a>'+
+  '<a id="quizFb" target="_blank" rel="noopener">Facebook</a>'+
+  '<button type="button" id="quizRetake">🔄 আবার খেলো</button></div>'+
+  '<p class="note" id="quizMsg" role="status"></p></div>'+
+  '<canvas class="fun-card" id="quizCanvas" width="1080" height="1350" role="img" aria-label="কুইজের রেজাল্ট কার্ড"></canvas></div>';
+ quizBody.innerHTML=html;
+ quizCanvas=$("quizCanvas");
+ drawQuizCard(name);
+ setShareLinks($("quizWa"),$("quizFb"),quizText());
+ requestAnimationFrame(function(){
+  Array.prototype.forEach.call(quizBody.querySelectorAll(".matchbar .fill"),function(f){
+   f.style.width=f.getAttribute("data-w")+"%";
+  });
+ });
+ $("quizDownload").addEventListener("click",function(){
+  downloadCanvas(quizCanvas,"personality-quiz-result.png");
+ });
+ $("quizShare").addEventListener("click",function(){
+  shareCard(quizCanvas,"personality-quiz-result.png",quizText(),$("quizMsg"));
+ });
+ $("quizRetake").addEventListener("click",quizStart);
+}
+function quizText(){
+ var meta=QUIZ_TYPES[quizResult.type];
+ return "🧠 আমি "+bn(quizResult.pct)+"% "+meta.name+" টাইপ! তুমি কোন University টাইপ? কুইজটা খেলে দেখো:";
+}
+function drawQuizCard(name){
+ var ctx=quizCanvas.getContext("2d"),W=1080,H=1350;
+ var meta=QUIZ_TYPES[quizResult.type];
+ drawCardBase(ctx,W,H,meta.pal);
+ ctx.font="100px serif";ctx.fillText(meta.emoji,W/2,210);
+ ctx.font="700 48px 'Hind Siliguri',sans-serif";ctx.globalAlpha=.92;
+ ctx.fillText(name?(name+" — তুমি"):"তুমি",W/2,310);ctx.globalAlpha=1;
+ ctx.font="700 190px 'Hind Siliguri',sans-serif";ctx.fillStyle=meta.pal[2];
+ ctx.fillText(bn(quizResult.pct)+"%",W/2,520);
+ ctx.fillStyle="#ffffff";ctx.font="700 66px 'Hind Siliguri',sans-serif";
+ var y=640;
+ wrapText(ctx,meta.name,W-170).slice(0,2).forEach(function(l){ctx.fillText(l,W/2,y);y+=82;});
+ ctx.font="700 52px 'Hind Siliguri',sans-serif";
+ ctx.fillText("টাইপ! 🎉",W/2,y+8);y+=110;
+ ctx.font="500 44px 'Hind Siliguri',sans-serif";ctx.globalAlpha=.95;
+ wrapText(ctx,meta.desc,W-220).slice(0,4).forEach(function(l){ctx.fillText(l,W/2,y);y+=60;});
+ ctx.globalAlpha=1;
+ ctx.font="600 40px 'Hind Siliguri',sans-serif";ctx.globalAlpha=.92;
+ ctx.fillText("কোন University তোমার জন্য? — কুইজ খেলো",W/2,H-196);
+ ctx.font="700 42px ui-monospace,monospace";
+ ctx.fillText(SITE_URL.replace("https://",""),W/2,H-138);
+ ctx.globalAlpha=1;
+}
+quizBody.innerHTML='<div style="text-align:center;padding:10px 0">'+
+ '<p style="font-size:2.4rem;margin:0">🧠🎓</p>'+
+ '<button type="button" class="btn" id="quizBegin" style="background:linear-gradient(120deg,#7c3aed,#db2777);font-size:1.05rem;padding:12px 26px">▶️ কুইজ শুরু করো</button></div>';
+$("quizBegin").addEventListener("click",quizStart);
+
+/* ============================================================
+   3) LIVE STUDY ROOM — Pomodoro + Supabase presence
+   ============================================================ */
+var FOCUS_SEC=25*60,BREAK_SEC=5*60;
+var studyMode="focus",studyLeft=FOCUS_SEC,studyTimer=null,studyRunning=false,
+    studySecCarry=0;
+function todayKey(){var d=new Date();
+ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function yesterdayKey(){var d=new Date();d.setDate(d.getDate()-1);
+ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+var studyStore={day:todayKey(),mins:0,sessions:0,streak:0,lastDay:""};
+try{
+ var raw=JSON.parse(lsGet("admission-study-v1")||"null");
+ if(raw&&typeof raw==="object")studyStore=raw;
+}catch(e){}
+if(studyStore.day!==todayKey()){
+ studyStore.day=todayKey();studyStore.mins=0;studyStore.sessions=0;
+ if(studyStore.lastDay!==yesterdayKey()&&studyStore.lastDay!==todayKey())
+  studyStore.streak=0;
+}
+function saveStudy(){lsSet("admission-study-v1",JSON.stringify(studyStore));}
+function renderStudyStats(){
+ $("studyToday").textContent=bn(studyStore.mins)+" মিনিট";
+ $("studySessions").textContent=bn(studyStore.sessions);
+ $("studyStreak").textContent=bn(studyStore.streak)+" দিন";
+}
+function renderTimer(){
+ var m=Math.floor(studyLeft/60),s=studyLeft%60;
+ $("studyTime").textContent=bn(m<10?"0"+m:m)+":"+(s<10?"০":"")+bn(s);
+ var total=studyMode==="focus"?FOCUS_SEC:BREAK_SEC;
+ var deg=Math.round((1-studyLeft/total)*360);
+ $("studyRing").style.background="conic-gradient("+
+  (studyMode==="focus"?"#7c3aed":"#059669")+" "+deg+"deg,var(--chip) "+deg+"deg)";
+ $("studyMode").textContent=studyMode==="focus"?"📖 পড়ার সময়":"☕ বিরতি";
+ $("studyStart").textContent=studyRunning?"⏸️ থামাও":
+  (studyMode==="focus"?"▶️ পড়া শুরু করো":"▶️ বিরতি শুরু করো");
+ $("studyModeBtn").textContent=studyMode==="focus"?"☕ বিরতি নাও (৫ মিনিট)":"📖 পড়ায় ফেরো (২৫ মিনিট)";
+}
+function beep(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var ac=new AC(),o=ac.createOscillator(),g=ac.createGain();
+  o.connect(g);g.connect(ac.destination);o.frequency.value=880;
+  g.gain.setValueAtTime(.18,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);
+  o.start();o.stop(ac.currentTime+.75);
+ }catch(e){}
+}
+function creditStudyMinute(){
+ if(studyStore.day!==todayKey()){
+  studyStore.day=todayKey();studyStore.mins=0;studyStore.sessions=0;
+ }
+ if(studyStore.lastDay!==todayKey()){
+  studyStore.streak=(studyStore.lastDay===yesterdayKey()?studyStore.streak+1:1);
+  studyStore.lastDay=todayKey();
+ }
+ studyStore.mins++;saveStudy();renderStudyStats();
+}
+function studyTick(){
+ studyLeft--;
+ if(studyMode==="focus"){
+  studySecCarry++;
+  if(studySecCarry>=60){studySecCarry=0;creditStudyMinute();}
+ }
+ if(studyLeft<=0){
+  stopTimer();beep();
+  if(studyMode==="focus"){
+   studyStore.sessions++;saveStudy();renderStudyStats();
+   studyMode="break";studyLeft=BREAK_SEC;
+   $("presenceMsg").textContent="🎉 এক সেশন শেষ! এবার ৫ মিনিট বিরতি নাও — পানি খাও, হাঁটো।";
+  }else{
+   studyMode="focus";studyLeft=FOCUS_SEC;
+   $("presenceMsg").textContent="⏰ বিরতি শেষ! আবার পড়ায় বসো, তুমি পারবে 💪";
+  }
+  trackPresence(false);
+ }
+ renderTimer();
+}
+function stopTimer(){
+ studyRunning=false;
+ if(studyTimer){clearInterval(studyTimer);studyTimer=null;}
+}
+$("studyStart").addEventListener("click",function(){
+ initPresence();
+ if(studyRunning){
+  stopTimer();trackPresence(false);
+ }else{
+  studyRunning=true;
+  studyTimer=setInterval(studyTick,1000);
+  trackPresence(studyMode==="focus");
+ }
+ renderTimer();
+});
+$("studyReset").addEventListener("click",function(){
+ stopTimer();studySecCarry=0;
+ studyLeft=studyMode==="focus"?FOCUS_SEC:BREAK_SEC;
+ trackPresence(false);renderTimer();
+});
+$("studyModeBtn").addEventListener("click",function(){
+ stopTimer();studySecCarry=0;
+ studyMode=studyMode==="focus"?"break":"focus";
+ studyLeft=studyMode==="focus"?FOCUS_SEC:BREAK_SEC;
+ trackPresence(false);renderTimer();
+});
+renderTimer();renderStudyStats();
+
+/* ---- presence via supabase-js (graceful fallback) ---- */
+var presenceChannel=null,presenceReady=false,presenceFailed=false,presenceInit=false;
+function initPresence(){
+ if(presenceInit)return;presenceInit=true;
+ if(!window.supabase||!window.supabase.createClient){
+  presenceFailed=true;
+  $("presenceMsg").textContent="লাইভ তালিকা এখন পাওয়া যাচ্ছে না — তবে টাইমার ঠিকই চলবে, পড়া চালিয়ে যাও! 📚";
+  return;
+ }
+ try{
+  var client=window.supabase.createClient(SB_URL,SB_KEY);
+  presenceChannel=client.channel("study-room",{config:{presence:{key:myId}}});
+  presenceChannel.on("presence",{event:"sync"},renderPresence);
+  presenceChannel.subscribe(function(status){
+   if(status==="SUBSCRIBED"){
+    presenceReady=true;
+    if(studyRunning&&studyMode==="focus")trackPresence(true);
+    else renderPresence();
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    presenceFailed=true;
+    $("presenceMsg").textContent="লাইভ তালিকা এখন পাওয়া যাচ্ছে না — তবে টাইমার ঠিকই চলবে, পড়া চালিয়ে যাও! 📚";
+   }
+  });
+ }catch(e){
+  presenceFailed=true;
+  $("presenceMsg").textContent="লাইভ তালিকা এখন পাওয়া যাচ্ছে না — তবে টাইমার ঠিকই চলবে, পড়া চালিয়ে যাও! 📚";
+ }
+}
+function trackPresence(studying){
+ if(!presenceChannel||!presenceReady)return;
+ presenceChannel.track({name:displayName(),id:myId,studying:!!studying,
+  at:new Date().toISOString()}).catch(function(){});
+}
+function renderPresence(){
+ if(!presenceChannel)return;
+ var state=presenceChannel.presenceState(),people=[];
+ Object.keys(state).forEach(function(k){
+  (state[k]||[]).forEach(function(p){if(p&&p.studying)people.push(p);});
+ });
+ var seen={},uniq=[];
+ people.forEach(function(p){
+  var key=p.id||p.name;
+  if(!seen[key]){seen[key]=1;uniq.push(p);}
+ });
+ var list=$("presenceList");list.innerHTML="";
+ uniq.forEach(function(p){
+  var li=document.createElement("li");
+  li.textContent="📖 "+(p.name||"নামহীন পাঠক")+
+   (p.id&&String(p.name).indexOf("#"+p.id)===-1?" #"+p.id:"")+
+   (p.id===myId?" (তুমি)":"");
+  list.appendChild(li);
+ });
+ $("presenceCount").textContent=uniq.length?"("+bn(uniq.length)+" জন)":"";
+ if(!presenceFailed)
+  $("presenceMsg").textContent=uniq.length?
+   "সবাই মিলে পড়লে মন বসে বেশি — চালিয়ে যাও! 🔥":
+   "এখন কেউ পড়ছে না — টাইমার চালু করে প্রথমজন হও! 💪";
+}
+
+/* ============================================================
+   4) CHANCE METER (indicative only)
+   ============================================================ */
+var CHANCE_GROUPS=[
+ {name:"🩺 মেডিকেল (MBBS/BDS)",need:8.50,diff:-18,color:"#db2777"},
+ {name:"⚙️ ইঞ্জিনিয়ারিং (BUET/KUET/RUET/CUET)",need:9.00,diff:-16,color:"#ea580c"},
+ {name:"🏛️ ঢাকা বিশ্ববিদ্যালয়",need:8.00,diff:-12,color:"#2563eb"},
+ {name:"🦋 জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",need:7.50,diff:-8,color:"#0d9488"},
+ {name:"🌾 কৃষি গুচ্ছ",need:8.00,diff:-9,color:"#059669"},
+ {name:"🌸 রাজশাহী/চট্টগ্রাম/খুলনা বিশ্ববিদ্যালয়",need:7.00,diff:-5,color:"#9333ea"},
+ {name:"🔭 SUST / BUP / MIST",need:7.50,diff:-7,color:"#ca8a04"},
+ {name:"🚀 GST গুচ্ছ (২৩ বিশ্ববিদ্যালয়)",need:6.50,diff:-2,color:"#6366f1"}
+];
+$("chanceMarks").addEventListener("input",function(){
+ $("chanceMarksOut").textContent=bn(this.value)+"%";
+});
+$("chanceForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var ssc=parseFloat($("chanceSsc").value),hsc=parseFloat($("chanceHsc").value),
+     marks=parseFloat($("chanceMarks").value);
+ var out=$("chanceOut");
+ if(isNaN(ssc)||isNaN(hsc)||ssc<0||ssc>5||hsc<0||hsc>5){
+  out.innerHTML='<p class="note" style="color:var(--accent);font-weight:700">SSC ও HSC GPA ০–৫.০০-এর মধ্যে ঠিকমতো দাও।</p>';
+  return;
+ }
+ var total=ssc+hsc,base=(total/10)*45+marks*0.55;
+ var html='<p style="font-weight:700;margin:12px 0 4px">তোমার মোট GPA '+bn(total.toFixed(2))+
+  ' আর আশা করা নম্বর '+bn(marks)+'% ধরে আনুমানিক চান্স:</p>';
+ CHANCE_GROUPS.forEach(function(g){
+  var eligible=total>=g.need;
+  var pct=Math.round(base+g.diff);
+  if(!eligible)pct=Math.min(pct,12);
+  pct=Math.max(3,Math.min(97,pct));
+  var label=pct>=75?"খুব ভালো 🔥":pct>=55?"ভালো 👍":pct>=35?"মোটামুটি 🤔":"কঠিন 😬";
+  html+='<div class="matchbar"><div class="mlabel"><span>'+esc(g.name)+
+   (eligible?"":' <span style="color:var(--accent)">(GPA শর্ত: মোট '+bn(g.need.toFixed(2))+' লাগে)</span>')+
+   '</span><span>'+bn(pct)+'% · '+label+'</span></div>'+
+   '<div class="track"><div class="fill" data-w="'+pct+'" style="background:'+g.color+'"></div></div></div>';
+ });
+ html+='<p class="note">মনে রেখো — এটা শুধু মজার আনুমানিক হিসাব, গ্যারান্টি না। আসল ফল নির্ভর করবে পরীক্ষার দিনের পারফরম্যান্সের ওপর। 💪</p>';
+ out.innerHTML=html;
+ requestAnimationFrame(function(){
+  Array.prototype.forEach.call(out.querySelectorAll(".matchbar .fill"),function(f){
+   f.style.width=f.getAttribute("data-w")+"%";
+  });
+ });
+});
+
+/* ============================================================
+   5) ADMISSION FORTUNE — daily, seeded by date + user ID
+   ============================================================ */
+var FORTUNES=[
+ "আজ পদার্থবিজ্ঞানে মন বসবে — কঠিন অধ্যায়টাই আজ সহজ লাগবে! ⚡",
+ "পুরনো বন্ধুর খবর পাবে, আর সেই আড্ডা থেকেই একটা দারুণ টিপস মিলবে। ☕",
+ "আজ গণিতের ভয় কাটবে — একটা অঙ্ক মিললেই আত্মবিশ্বাস দ্বিগুণ! ➗",
+ "মায়ের হাতের খাবার আজ মন ভালো করে দেবে, পড়াও জমবে। 🍚",
+ "আজ ইংরেজি ভোকাবুলারি মুখস্থ হবে ঝড়ের গতিতে। 📖",
+ "হঠাৎ একটা পুরনো নোট খুঁজে পাবে, যেটা পরীক্ষায় কাজে লাগবে। 🗒️",
+ "আজ জীববিজ্ঞানের ছবিগুলো চোখে গেঁথে যাবে। 🧬",
+ "বন্ধুর সঙ্গে গ্রুপ স্টাডিতে আজ একটা কঠিন টপিক পরিষ্কার হবে। 👥",
+ "আজ রসায়নের বিক্রিয়াগুলো গল্পের মতো মনে থাকবে। 🧪",
+ "একটু হাঁটাহাঁটি করলেই মাথা খুলবে — আজ বিকেলের হাওয়া তোমার বন্ধু। 🌤️",
+ "আজ বাংলা ব্যাকরণের ফাঁদগুলো নিজে থেকেই ধরা পড়বে। ✍️",
+ "ঘুমটা আজ ভালো হবে, কাল সকালে মাথা থাকবে একদম ফ্রেশ। 🌙",
+ "আজ একটা মডেল টেস্টে নিজের রেকর্ড ভাঙবে! 🏆",
+ "শিক্ষকের একটা কথা আজ মনে গেঁথে যাবে সারাজীবনের জন্য। 🎓",
+ "আজ সাধারণ জ্ঞানের প্রশ্নগুলো যেন তোমার জন্যই সাজানো। 🌍",
+ "চায়ের কাপে চুমুক, আর মাথায় নতুন পড়ার প্ল্যান — আজ দিনটা তোমার। 🍵",
+ "আজ ভুলগুলো থেকে শিখবে সবচেয়ে বেশি — ভুলকে ভয় পেয়ো না। 💡",
+ "পরিবারের কেউ আজ তোমার পরিশ্রম দেখে গর্ব করবে। ❤️",
+ "আজ ICT-র অধ্যায়টা এক বসাতেই শেষ হবে। 💻",
+ "মোবাইলটা দূরে রাখলেই আজ পড়া হবে দ্বিগুণ — চেষ্টা করে দেখো। 📵",
+ "আজ একটা কঠিন সূত্র নিজে নিজে বের করে ফেলবে! 🔍",
+ "বৃষ্টি/হাওয়ার মতো মনটাও আজ হালকা থাকবে, পড়ায় মন বসবে। 🌈",
+ "আজ কারও সাহায্য পাবে অপ্রত্যাশিতভাবে — কৃতজ্ঞ থেকো। 🤲",
+ "পুরনো প্রশ্নপত্র ঘাঁটলেই আজ কমন পড়ার মতো প্রশ্ন চোখে পড়বে। 📄",
+ "আজ তোমার ধৈর্য পরীক্ষা হবে, কিন্তু তুমি জিতবে। 🐢",
+ "একটা ভালো গান শুনে মন চাঙা হবে, তারপর পড়া জমবে। 🎵",
+ "আজ উচ্চতর গণিতের গ্রাফগুলো চোখের সামনে নাচবে। 📈",
+ "স্বপ্নের ক্যাম্পাসের ছবি দেখলেই আজ নতুন উদ্যম আসবে। 🏫",
+ "আজ ছোট ছোট টার্গেট পূরণ হবে একে একে — তালিকা বানাও। ✅",
+ "কারও সঙ্গে তুলনা নয় — আজ শুধু গতকালের নিজেকে হারাও। 🪞",
+ "আজ মেমোরি টেকনিকে পড়লে অনেকদিন মনে থাকবে। 🧠",
+ "বাবা-মায়ের দোয়া আজ তোমার সবচেয়ে বড় শক্তি। 🤲",
+ "আজ একটা বিষয়ে দুর্বলতা কাটানোর দিন — শুরু করলেই অর্ধেক জয়। 💪",
+ "হঠাৎ মন খারাপ হলে আকাশের দিকে তাকাও — স্বপ্নটা মনে পড়বে। ☁️",
+ "আজ রিভিশনের দিন — পুরনো পড়া ঝালাই করলেই নম্বর বাড়বে। 🔄",
+ "বন্ধুকে পড়া বোঝালে আজ নিজের বোঝাটাও পাকা হবে। 🗣️",
+ "আজ সময় ব্যবস্থাপনায় জিতবে — ঘড়ি ধরে পড়ো। ⏰",
+ "এক কাপ পানি, গভীর শ্বাস — আজ মনোযোগ থাকবে তুঙ্গে। 💧",
+ "আজ তোমার পরিশ্রম কারও চোখে পড়বে, প্রশংসা পাবে। 🌟",
+ "মনে রেখো: কাট মার্ক যাই হোক, তোমার চেষ্টাই তোমার পরিচয়। 🔥"
+];
+var LUCKY_SUBJECTS=["পদার্থবিজ্ঞান","রসায়ন","উচ্চতর গণিত","জীববিজ্ঞান","ইংরেজি","বাংলা","ICT","সাধারণ জ্ঞান"];
+var LUCKY_COLORS=["সবুজ 💚","লাল ❤️","নীল 💙","হলুদ 💛","বেগুনি 💜","কমলা 🧡","গোলাপি 🩷"];
+function todaysFortune(){
+ var seed=hashStr(todayKey()+"|"+myId);
+ return {
+  text:FORTUNES[seed%FORTUNES.length],
+  subject:LUCKY_SUBJECTS[Math.floor(seed/7)%LUCKY_SUBJECTS.length],
+  color:LUCKY_COLORS[Math.floor(seed/13)%LUCKY_COLORS.length],
+  number:(seed%9)+1
+ };
+}
+function showFortune(animate){
+ var f=todaysFortune();
+ var text="🔮 আজকের Admission Fortune: "+f.text+" তোমার ভাগ্য কেমন? দেখে নাও:";
+ $("fortuneOut").innerHTML=
+  '<div class="fortunecard'+(animate?" reveal":"")+'">'+
+  '<div class="femoji">🔮</div>'+
+  '<p class="ftext">'+esc(f.text)+'</p>'+
+  '<p class="flucky">🍀 আজকের ভাগ্যবান বিষয়: <b>'+esc(f.subject)+'</b> · রং: <b>'+esc(f.color)+
+  '</b> · সংখ্যা: <b>'+bn(f.number)+'</b></p></div>'+
+  '<div class="funbtns center"><button type="button" class="primary" id="fortuneShare">📤 শেয়ার করুন</button>'+
+  '<a id="fortuneWa" target="_blank" rel="noopener">WhatsApp</a>'+
+  '<a id="fortuneFb" target="_blank" rel="noopener">Facebook</a></div>'+
+  '<p class="note" style="text-align:center">কাল আবার নতুন ভাগ্য আসবে — প্রতিদিন এসে দেখো! ✨</p>';
+ setShareLinks($("fortuneWa"),$("fortuneFb"),text);
+ $("fortuneShare").addEventListener("click",function(){
+  if(navigator.share){
+   navigator.share({title:"আজকের Admission Fortune",text:text,url:SITE_URL}).catch(function(){});
+  }
+ });
+ lsSet("admission-fortune-seen",todayKey());
+}
+$("fortuneBtn").addEventListener("click",function(){showFortune(true);});
+if(lsGet("admission-fortune-seen")===todayKey())showFortune(false);
+})();
+
 </script>
 </body>
 </html>
