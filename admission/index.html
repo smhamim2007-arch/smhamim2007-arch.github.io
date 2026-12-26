@@ -1400,6 +1400,167 @@ section.block,#roadmapSec,#funSec{scroll-margin-top:78px}
  .toolbar.open .filterpanel{animation:none}
 }
 
+
+/* ===== HSC/SSC rich modes (2026-12-26) ===== */
+.modeswitch{position:sticky;top:8px;z-index:35;border-radius:18px;padding:6px;
+ box-shadow:0 10px 28px rgba(10,40,25,.18)}
+.modeswitch button{display:grid;gap:1px;place-items:center;line-height:1.25;padding:10px 6px}
+.modeswitch button small{font-size:.74rem;font-weight:600;opacity:.85}
+body[data-mode=hsc] .herosearch,body[data-mode=hsc] .stats,body[data-mode=hsc] .heroshare,
+body[data-mode=hsc] .herofloat,body[data-mode=ssc] .herosearch,body[data-mode=ssc] .stats,
+body[data-mode=ssc] .heroshare,body[data-mode=ssc] .herofloat{display:none}
+body[data-mode=hsc] #prepSec,body[data-mode=hsc] #featSec,body[data-mode=hsc] #toolsHubSec,
+body[data-mode=hsc] #faqSec,body[data-mode=hsc] #checklistSec,body[data-mode=hsc] #gstSec,
+body[data-mode=ssc] #prepSec,body[data-mode=ssc] #featSec,body[data-mode=ssc] #toolsHubSec,
+body[data-mode=ssc] #faqSec,body[data-mode=ssc] #checklistSec,body[data-mode=ssc] #gstSec,
+body[data-mode=hsc] .calcbar,body[data-mode=ssc] .calcbar{display:none!important}
+#hscSec,#sscSec,#schoolSec{scroll-margin-top:96px}
+#sscSec,#schoolSec{background:var(--card);border:1px solid var(--line);border-radius:20px;
+ padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+#sscSec>h2,#schoolSec>h2{margin:0 0 6px;font-size:1.35rem}
+#sscSec .sub,#schoolSec .sub{color:var(--mut);margin:0 0 8px}
+.modegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));
+ gap:10px;margin:14px 0 6px}
+.modecard{display:grid;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--bg);
+ color:var(--ink);border-radius:16px;padding:13px 12px;cursor:pointer;min-height:86px}
+.modecard .mi{font-size:1.45rem;line-height:1.1}
+.modecard b{font-size:.98rem;line-height:1.3}
+.modecard span:last-child{color:var(--mut);font-size:.82rem;line-height:1.35}
+.modecard:hover,.modecard:focus-visible{border-color:var(--brand);background:var(--chip)}
+.prepnote{color:var(--mut);font-size:.92rem}
+.prepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin:10px 0}
+.prepgrid label{display:grid;gap:4px;font-weight:600;font-size:.92rem;min-width:0}
+.prepgrid input,.prepgrid select,.preppanel>label select{width:100%;padding:9px 11px;
+ border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.preppanel>label{display:grid;gap:4px;font-weight:600;font-size:.92rem;margin:10px 0;max-width:520px}
+.prepbtn{border:1.5px solid var(--brand);background:var(--brand);color:var(--onbrand);
+ border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:2.6rem}
+.prepbtn.ghost{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.prepout{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 15px;margin:10px 0}
+.prepbar{height:9px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.prepbar>span{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.sylsub{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sylsub p{margin:6px 0}
+.checkitem{display:flex;gap:9px;align-items:flex-start;justify-content:space-between;
+ padding:7px 2px;border-bottom:1px dashed var(--line)}
+.checkitem:last-child{border-bottom:0}
+.checkitem input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--brand)}
+.checkitem span{flex:1}
+.formulalist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:9px;margin:10px 0}
+.formulacard{border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:11px 13px}
+.formulacard b{display:block;color:var(--brand);margin-bottom:3px}
+.vocabgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:9px;margin:10px 0}
+.vocabcard{border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:11px 13px}
+.vocabcard b{font-size:1.08rem}
+.vocabcard .vm{color:var(--brand);font-weight:700}
+.vocabcard p{margin:4px 0 0;color:var(--mut);font-size:.9rem;font-style:italic}
+.exampattern{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+.exampattern th,.exampattern td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.exampattern th{background:var(--chip)}
+.routinetable{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}
+.routinetable th,.routinetable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.routinetable th{background:var(--chip)}
+@media(max-width:560px){.modegrid{grid-template-columns:1fr 1fr}
+ .modeswitch button{font-size:.9rem;padding:8px 3px}.modeswitch button small{font-size:.66rem}
+ #sscSec,#schoolSec{padding:15px 13px}}
+@media(prefers-reduced-motion:reduce){.prepbar>span{transition:none}}
+
+/* video classes, cq guide, topper, pdf notes, countdown */
+.changrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px;margin:12px 0}
+.chancard{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:14px}
+.chancard b{font-size:1.05rem;display:block}
+.chancard p{margin:5px 0 10px;color:var(--mut);font-size:.9rem}
+.chancard a{display:inline-flex;align-items:center;min-height:2.5rem;padding:7px 14px;border-radius:10px;
+ background:#c81e1e;color:#fff;font-weight:700;text-decoration:none}
+.vidrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);
+ background:var(--bg);border-radius:13px;padding:10px 12px;margin:8px 0}
+.vidrow .vch{flex:1 1 170px;font-weight:700}
+.vidrow a{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
+ padding:6px 12px;font-weight:700;text-decoration:none;font-size:.88rem;min-height:2.3rem;
+ display:inline-flex;align-items:center}
+.vidrow a:hover{border-color:#c81e1e;color:#c81e1e}
+.guidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;margin:12px 0}
+.guidecard{border:1px solid var(--line);background:var(--bg);border-radius:15px;padding:14px}
+.guidecard h4{margin:0 0 7px}
+.guidecard ul{margin:0;padding-left:19px}
+.guidecard li{margin:5px 0}
+.countbig{font-size:2.5rem;font-weight:800;color:var(--brand);line-height:1.15;text-align:center;margin:10px 0 2px}
+.revrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);
+ background:var(--bg);border-radius:13px;padding:9px 12px;margin:8px 0}
+.revrow .rch{flex:1 1 170px;font-weight:600}
+.revbtns{display:flex;gap:5px}
+.revbtns button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;min-height:2.3rem}
+.revbtns button[aria-pressed=true]{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.notesheet{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:18px;margin:12px 0}
+.notesheet h4{margin:0 0 4px;font-size:1.2rem}
+.notesheet ul{margin:8px 0;padding-left:20px}
+.notesheet li{margin:6px 0}
+#printArea{display:none}
+@media print{body.print-note>*{display:none!important}
+ body.print-note #printArea{display:block!important}
+ body.print-note #printArea .notesheet{border:0;page-break-inside:avoid}}
+
+.flashcard{border:2px solid var(--brand);background:var(--bg);border-radius:18px;
+ padding:26px 18px;text-align:center;margin:12px 0;cursor:pointer;min-height:150px;
+ display:grid;place-items:center}
+.flashcard b{font-size:1.35rem}
+.flashcard .fback{color:var(--brand);font-weight:700;font-size:1.15rem}
+.battlebar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.battlebar .bscore{flex:1 1 140px;border:1px solid var(--line);background:var(--bg);
+ border-radius:14px;padding:12px;text-align:center}
+.battlebar .bscore b{font-size:1.6rem;display:block}
+.weakrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);
+ background:var(--bg);border-radius:13px;padding:9px 12px;margin:8px 0}
+.weakrow .wch{flex:1 1 160px;font-weight:600}
+.weakrow button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;min-height:2.3rem}
+.weakrow button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.weakrow button.ok[aria-pressed=true]{background:var(--brand);border-color:var(--brand)}
+details.writing{border:1px solid var(--line);background:var(--bg);border-radius:13px;
+ padding:11px 14px;margin:8px 0}
+details.writing summary{font-weight:700;cursor:pointer}
+
+/* ===== সহজ বড় ডিজাইন: নতুন মোবাইল ব্যবহারকারীর জন্য ===== */
+#hscSec,#sscSec,#schoolSec{font-size:1.06rem;line-height:1.65}
+#hscSec h2,#sscSec h2,#schoolSec h2{font-size:1.55rem}
+#hscSec h3,#sscSec h3,#schoolSec h3{font-size:1.22rem}
+.modegrid{grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:12px}
+.modecard{min-height:118px;padding:16px 14px;border-width:2px;border-radius:18px}
+.modecard .mi{font-size:2rem}
+.modecard b{font-size:1.08rem}
+.modecard span:last-child{font-size:.92rem}
+@media(max-width:560px){.modegrid{grid-template-columns:1fr 1fr}
+ .modecard{min-height:112px;padding:14px 11px}.modecard b{font-size:1rem}}
+.preptab{padding:12px 17px;font-size:1.02rem;min-height:50px;border-width:2px}
+.prepbtn,.prepbtns button,.prepbtns a{min-height:52px;padding:12px 20px;font-size:1.02rem}
+.quizopt,.qbopt{padding:15px 16px;font-size:1.04rem;min-height:54px}
+.prepgrid input,.prepgrid select,.prepform input,.prepform select{
+ padding:13px 12px;font-size:1.04rem;min-height:52px}
+.modeswitch button{min-height:64px;font-size:1.08rem}
+.modeswitch button small{font-size:.82rem}
+.stepguide{background:var(--greenbg);border:2px solid var(--brand);border-radius:18px;
+ padding:16px 18px;margin:14px 0}
+.stepguide b{font-size:1.12rem}
+.stepguide ol{margin:8px 0 0;padding-left:24px}
+.stepguide li{margin:7px 0;font-size:1.04rem}
+.datanote{background:var(--amberbg);border:1.5px solid var(--amber);border-radius:14px;
+ padding:12px 15px;margin:12px 0;font-size:.98rem}
+.vidrow a{min-height:48px;padding:10px 15px;font-size:.95rem}
+.chancard a{min-height:52px;padding:12px 18px;font-size:1rem}
+.checkitem{padding:11px 2px}
+.checkitem input[type=checkbox]{width:26px;height:26px}
+.revbtns button,.weakrow button{min-height:48px;padding:10px 14px}
+
+.accessbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.accessbar button{min-height:64px;border:2px solid var(--brand);background:var(--card);
+ color:var(--ink);border-radius:16px;font-weight:700;font-size:1.05rem;cursor:pointer;padding:12px}
+.accessbar button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
+body.bigfont #hscSec,body.bigfont #sscSec,body.bigfont #schoolSec{font-size:1.28rem}
+body.bigfont .modecard b{font-size:1.22rem}
+body.bigfont .preptab,body.bigfont .prepbtn{font-size:1.18rem}
+body.lowdata img,body.lowdata canvas.poster-card,body.lowdata .herofloat{display:none!important}
+body.lowdata *{animation:none!important;transition:none!important}
 </style>
 <style>
 /* ---- admit-card / seat-plan alert banner ---- */
@@ -1530,8 +1691,8 @@ body[data-mode=hsc] #resultBanner{display:none}
 <div class="appbar"><span class="logo"><span class="logomark" aria-hidden="true">🎓</span>ভর্তি তথ্য <b>২০২৬–২৭</b></span>
 <span class="appbtns"><button type="button" class="themebtn" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান">🌙</button><button type="button" class="fontbtn" id="fontBtn" aria-label="লেখার আকার বদলান">অ+</button></span></div>
 <div class="herofloat" aria-hidden="true"><span>DU</span><span>BUET</span><span>MBBS</span><span>GST</span><span>KUET</span></div>
-<h1>সব বিশ্ববিদ্যালয়ের ভর্তি,<br>এক জায়গায়।</h1>
-<p class="herosub">ডেডলাইন, ফি আর পরীক্ষার তারিখ — পরিষ্কার, গোছানো, সবসময় হালনাগাদ।</p>
+<h1 id="heroTitle">সব বিশ্ববিদ্যালয়ের ভর্তি,<br>এক জায়গায়।</h1>
+<p class="herosub" id="heroSub">ডেডলাইন, ফি আর পরীক্ষার তারিখ — পরিষ্কার, গোছানো, সবসময় হালনাগাদ।</p>
 <div class="herosearch"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="বিশ্ববিদ্যালয়, ইউনিট বা বিষয় খুঁজুন…" aria-label="খুঁজুন"></div>
 <div class="stats" id="stats"></div>
 <div class="heroshare" aria-label="বন্ধুদের শেয়ার করো">
@@ -1546,10 +1707,10 @@ body[data-mode=hsc] #resultBanner{display:none}
 </div></header>
 <div class="wrap">
 
-<div class="modeswitch" role="group" aria-label="মোড বাছুন: ভর্তি নাকি HSC">
-<button type="button" id="modeAdmission" aria-pressed="true">🎓 ভর্তি মোড</button>
-<button type="button" id="modeHsc" aria-pressed="false">🎒 HSC মোড</button>
-<button type="button" id="modeSsc" aria-pressed="false">📗 SSC মোড</button>
+<div class="modeswitch" role="group" aria-label="মোড বাছুন: ভর্তি, HSC নাকি SSC">
+<button type="button" id="modeAdmission" aria-pressed="true"><span>🎓 ভর্তি মোড</span><small>বিশ্ববিদ্যালয় · ডেডলাইন · ফি</small></button>
+<button type="button" id="modeHsc" aria-pressed="false"><span>🎒 HSC মোড</span><small>সিলেবাস · কুইজ · বোর্ড প্রস্তুতি</small></button>
+<button type="button" id="modeSsc" aria-pressed="false"><span>📗 SSC মোড</span><small>সিলেবাস · কুইজ · বোর্ড প্রস্তুতি</small></button>
 </div>
 <script>
 try{document.body.setAttribute("data-mode",
@@ -1564,6 +1725,729 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 </div>
 <div class="admitbanner" id="admitBanner" role="alert" hidden></div>
 <div class="admitbanner" id="resultBanner" role="alert" hidden></div>
+
+<section class="block" id="hscSec" aria-labelledby="hscH">
+<div class="sechead"><h2 id="hscH">🎒 HSC ২৭–২৮ কর্নার</h2><p>সিলেবাস · অধ্যায় অনুশীলন · বোর্ড পরীক্ষার মতো টেস্ট · সূত্র · ইংরেজি শব্দ শেখা · রুটিন · GPA — সব এক জায়গায়</p></div>
+<div class="accessbar" role="group" aria-label="সহজ ব্যবহারের বাটন">
+<button type="button" id="hscVoiceBtn">🔊 শুনে বুঝো<br><small>কীভাবে ব্যবহার করবে, বলে দিই</small></button>
+<button type="button" id="hscLowDataBtn" aria-pressed="false">📶 কম ডেটা মোড<br><small>ছবি বন্ধ, ডেটা বাঁচবে</small></button>
+<button type="button" id="hscBigFontBtn" aria-pressed="false">🔠 বড় লেখা<br><small>চোখে কম দেখলে চালু করো</small></button>
+<button type="button" id="hscHomeBtn">🏠 সব ফিচার<br><small>এক চাপে সব কার্ড</small></button>
+</div>
+<div class="stepguide"><b>👋 কীভাবে ব্যবহার করবে?</b><ol>
+<li>নিচের বড় কার্ডগুলোর যেকোনো একটায় চাপ দাও।</li>
+<li>আজকের প্রশ্ন খেলা দিয়ে শুরু করো — প্রতিদিন মাত্র ১০টা প্রশ্ন।</li>
+<li>যে অধ্যায় বুঝতে পারছ না, “বিনামূল্যে ভিডিও ক্লাস”-এ গিয়ে সেই অধ্যায়ের ক্লাস দেখো।</li>
+<li>পড়া শেষ হলে কোন অধ্যায় শেষ হলোে টিক দাও।</li></ol></div>
+<div class="datanote">📶 <b>ডেটা বাঁচাও:</b> কুইজ, সূত্র, নোট — এগুলোতে খুব কম ডেটা লাগে। শুধু ভিডিও ক্লাস দেখতে বেশি ডেটা লাগবে, তাই ভিডিও Wi-Fi পেলে দেখো।</div>
+<div class="modegrid">
+<button type="button" class="modecard" data-goto-h="hpanel-daily"><span class="mi" aria-hidden="true">📝</span><b>আজকের প্রশ্ন খেলা</b><span>প্রতিদিন নতুন ১০ প্রশ্ন</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-syllabus"><span class="mi" aria-hidden="true">📚</span><b>কোন অধ্যায় শেষ হলো</b><span>বিষয়ভিত্তিক অধ্যায়ের তালিকা</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-cq"><span class="mi" aria-hidden="true">✍️</span><b>অধ্যায়ের প্রশ্ন অনুশীলন</b><span>সৃজনশীল + বিষয়ভিত্তিক MCQ</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-board"><span class="mi" aria-hidden="true">📄</span><b>বোর্ড পরীক্ষার মতো টেস্ট</b><span>২৫ MCQ + পরীক্ষার কাঠামো</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-formula"><span class="mi" aria-hidden="true">📐</span><b>সব সূত্র একসঙ্গে</b><span>বিষয় অনুযায়ী সব সূত্র</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-vocab"><span class="mi" aria-hidden="true">📖</span><b>ইংরেজি শব্দ শেখা</b><span>প্রতিদিন ১০টি English শব্দ</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-routine"><span class="mi" aria-hidden="true">🗓️</span><b>কখন কোনটা পড়বে</b><span>নিজের রুটিন + তৈরি প্ল্যান</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-gpatarget"><span class="mi" aria-hidden="true">🎯</span><b>কত নম্বর লাগবে হিসাব</b><span>লক্ষ্য GPA-র হিসাব</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-road"><span class="mi" aria-hidden="true">🛣️</span><b>HSC-র পর কোথায় যাবে</b><span>HSC থেকে বিশ্ববিদ্যালয়</span></button>
+<button type="button" class="modecard" data-goto-h="k:model"><span class="mi" aria-hidden="true">⏱️</span><b>ঘড়ি ধরে পরীক্ষা</b><span>বোর্ডের মতো সময় ধরে</span></button>
+<button type="button" class="modecard" data-goto-h="k:suggest"><span class="mi" aria-hidden="true">⭐</span><b>গুরুত্বপূর্ণ অধ্যায়</b><span>গুরুত্বপূর্ণ অধ্যায় আগে</span></button>
+<button type="button" class="modecard" data-goto-h="k:notes"><span class="mi" aria-hidden="true">🖼️</span><b>হাতে লেখা নোট</b><span>ডাউনলোডযোগ্য নোট কার্ড</span></button>
+<button type="button" class="modecard" data-goto-h="k:shortcut"><span class="mi" aria-hidden="true">🧮</span><b>গণিতের সহজ ট্রিক</b><span>সময় বাঁচানোর ট্রিক</span></button>
+<button type="button" class="modecard" data-goto-h="k:grammar"><span class="mi" aria-hidden="true">📘</span><b>ইংরেজি ব্যাকরণ</b><span>প্রতিদিন একটা নিয়ম</span></button>
+<button type="button" class="modecard" data-goto-h="k:sahitto"><span class="mi" aria-hidden="true">📚</span><b>বাংলা গল্প-কবিতা খেলা</b><span>লেখক-কবি যাচাই</span></button>
+<button type="button" class="modecard" data-goto-h="k:ict"><span class="mi" aria-hidden="true">💻</span><b>ICT প্রশ্ন অনুশীলন</b><span>১০ প্রশ্নের সেট</span></button>
+<button type="button" class="modecard" data-goto-h="k:practical"><span class="mi" aria-hidden="true">🧪</span><b>ব্যবহারিক খাতার নিয়ম</b><span>খাতা সাজানোর নিয়ম</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-video"><span class="mi" aria-hidden="true">🎬</span><b>বিনামূল্যে ভিডিও ক্লাস</b><span>ACS · বন্দি · 10MS · Rakib's</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-cqguide"><span class="mi" aria-hidden="true">✍️</span><b>সৃজনশীল উত্তর লেখার নিয়ম</b><span>ক/খ/গ/ঘ-তে পূর্ণ নম্বর</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-topper"><span class="mi" aria-hidden="true">🏆</span><b>ভালো ছাত্রদের রুটিন</b><span>বোর্ড টপারদের দিনযাপন</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-pdf"><span class="mi" aria-hidden="true">📄</span><b>নোট ডাউনলোড</b><span>বিষয়ভিত্তিক নোট শিট</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-count"><span class="mi" aria-hidden="true">⏳</span><b>পরীক্ষা কত দিন বাকি</b><span>পরীক্ষা পর্যন্ত দিন গোনা</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-battle"><span class="mi" aria-hidden="true">⚔️</span><b>প্রশ্নের লড়াই খেলা</b><span>বটের সঙ্গে লড়াই + সাহিত্য কুইজ</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-flash"><span class="mi" aria-hidden="true">🃏</span><b>কার্ড উল্টে সূত্র শেখা</b><span>সূত্র মুখস্থ খেলতে খেলতে</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-weak"><span class="mi" aria-hidden="true">🎯</span><b>কোন অধ্যায়ে দুর্বল</b><span>দুর্বলতা চিহ্নিত করো</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-writing"><span class="mi" aria-hidden="true">📝</span><b>গুরুত্বপূর্ণ প্রশ্ন ও রচনা</b><span>কমন টপিক ও Paragraph</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-solve"><span class="mi" aria-hidden="true">🎬</span><b>বোর্ড প্রশ্নের সমাধান ভিডিও</b><span>সলভ ক্লাস + আসন পরিকল্পনা</span></button>
+<button type="button" class="modecard" data-goto-h="hpanel-room"><span class="mi" aria-hidden="true">🤝</span><b>বন্ধুদের সঙ্গে পড়া ও রিপোর্ট</b><span>ডাউট, রিপোর্ট, অফলাইন প্যাক</span></button>
+</div>
+<div class="preptabs" role="tablist" aria-label="HSC কর্নারের অংশ">
+<button type="button" class="preptab" role="tab" aria-selected="true" data-hpanel="hpanel-syllabus">📚 কোন অধ্যায় শেষ হলো</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-routine">🗓️ কখন কোনটা পড়বে</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-cq">✍️ অধ্যায়ের প্রশ্ন অনুশীলন</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-road">🛣️ HSC-র পর কোথায় যাবে</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-gpatarget">🎯 কত নম্বর লাগবে হিসাব</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-daily">📝 আজকের প্রশ্ন খেলা</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-board">📄 বোর্ড পরীক্ষার মতো টেস্ট</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-formula">📐 সব সূত্র একসঙ্গে</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-vocab">📖 ইংরেজি শব্দ শেখা</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-video">🎬 বিনামূল্যে ভিডিও ক্লাস</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-cqguide">✍️ সৃজনশীল উত্তর লেখার নিয়ম</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-topper">🏆 ভালো ছাত্রদের রুটিন</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-pdf">📄 নোট ডাউনলোড</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-count">⏳ পরীক্ষা কত দিন বাকি</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-battle">⚔️ প্রশ্নের লড়াই খেলা</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-flash">🃏 কার্ড উল্টে সূত্র শেখা</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-weak">🎯 কোন অধ্যায়ে দুর্বল</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-writing">📝 গুরুত্বপূর্ণ প্রশ্ন ও রচনা</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-solve">🎬 বোর্ড প্রশ্নের সমাধান ভিডিও</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-room">🤝 বন্ধুদের সঙ্গে পড়া ও রিপোর্ট</button>
+</div>
+
+<div class="preppanel" id="hpanel-syllabus">
+<h3 style="margin:6px 0">📚 কোন অধ্যায় শেষ হলো</h3>
+<p class="note" style="margin-top:0">বিষয় বেছে অধ্যায় শেষ হলেই টিক দাও — অগ্রগতি এই ডিভাইসেই মনে থাকবে।</p>
+<form class="prepform" id="syllabusForm">
+<label>বিষয়<select id="syllabusSubject"></select></label>
+</form>
+<div id="syllabusOut"></div>
+</div>
+
+<div class="preppanel" id="hpanel-routine" hidden>
+<h3 style="margin:6px 0">🗓️ সাপ্তাহিক পড়ার রুটিন</h3>
+<p class="note" style="margin-top:0">নিজের কলেজ/কোচিংয়ের সময় অনুযায়ী রুটিন বানাও — এই ডিভাইসেই সেভ থাকবে।</p>
+<form class="prepform" id="routineForm">
+<label>বার<select id="routineDay"></select></label>
+<label>বিষয়<input type="text" id="routineSubject" maxlength="40" placeholder="যেমন: পদার্থ ১ম"></label>
+<label>সময়<input type="text" id="routineTime" maxlength="30" placeholder="যেমন: সন্ধ্যা ৭টা–৮:৩০"></label>
+<button class="btn" type="submit">➕ রুটিনে যোগ করো</button>
+</form>
+<div id="routineOut"></div>
+<h4 style="margin:16px 0 4px">⚡ তৈরি সাপ্তাহিক প্ল্যান বানিয়ে দিই</h4>
+<form class="prepform"><label>প্রতিদিন কত ঘণ্টা পড়তে পারবে?<select id="hscPlanHours"><option value="2">২ ঘণ্টা</option><option value="3" selected>৩ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option><option value="5">৫ ঘণ্টা</option></select></label><button class="btn" type="button" id="hscPlanBtn">🗓️ প্ল্যান বানাও</button></form>
+<div id="hscPlanOut"></div>
+</div>
+
+<div class="preppanel" id="hpanel-cq" hidden>
+<h3 style="margin:6px 0">✍️ অধ্যায়ভিত্তিক CQ ও বোর্ড-ধাঁচের MCQ</h3>
+<p class="note" style="margin-top:0">সৃজনশীল প্রশ্ন (CQ) আর বোর্ড-ধাঁচের MCQ — সবই নিজস্ব তৈরি অনুশীলনী প্রশ্ন, কোনো বোর্ডের হুবহু প্রশ্ন নয়।</p>
+<form class="prepform" id="cqForm">
+<label>সৃজনশীল প্রশ্ন বাছো<select id="cqSelect"></select></label>
+</form>
+<div id="cqOut"></div>
+<h4 style="margin:16px 0 4px">🎯 বিষয়ভিত্তিক MCQ অনুশীলন</h4>
+<form class="prepform"><label>বিষয়<select id="hscSubjMcqSel"></select></label><button class="btn" type="button" id="hscSubjMcqStart">▶️ এই বিষয়ের MCQ শুরু</button></form>
+<div id="hscSubjMcqBox"></div>
+<h4 style="margin:16px 0 4px">📝 বোর্ড-ধাঁচের MCQ সেট (১০টি)</h4>
+<form class="prepform" id="boardForm">
+<label>বিষয়<select id="boardUnit"><option value="mixed">🌐 সব বিষয় মিশ্র</option></select></label>
+<button class="btn" type="button" id="boardMcqBtn">▶️ MCQ সেট শুরু করো</button>
+</form>
+<div id="boardOut"></div>
+</div>
+
+<div class="preppanel" id="hpanel-road" hidden>
+<h3 style="margin:6px 0">🛣️ HSC-র পর কোথায় যাবে (HSC থেকে বিশ্ববিদ্যালয়)</h3>
+<div class="road">
+<div class="step"><span class="when">এখন — ভিত গড়ো</span><br>বোর্ড বইয়ের ধারণা পরিষ্কার করো, অধ্যায় শেষ করে কোন অধ্যায় শেষ হলোে টিক দাও। ভর্তি পরীক্ষার প্রশ্নও বোর্ড বই থেকেই আসে।</div>
+<div class="step"><span class="when">কলেজ পরীক্ষার ফাঁকে</span><br>কখন কোনটা পড়বেে প্রতিদিন অন্তত একটা বিষয়ের MCQ অনুশীলন রাখো; ইংরেজি ইংরেজি শব্দ শেখা প্রতিদিন ১০টি।</div>
+<div class="step"><span class="when">টেস্ট পরীক্ষার আগে</span><br>পুরো সিলেবাস একবার শেষ করে মডেল টেস্ট দাও, দুর্বল টপিকের তালিকা বানাও।</div>
+<div class="step"><span class="when">HSC পরীক্ষা</span><br>GPA-ই ভর্তির যোগ্যতার ভিত্তি — বোর্ড পরীক্ষাকে সর্বোচ্চ গুরুত্ব দাও।</div>
+<div class="step"><span class="when">HSC-র পরপরই</span><br>লক্ষ্য বিশ্ববিদ্যালয়ের ইউনিট অনুযায়ী বিষয়ভিত্তিক প্রস্তুতি: মেডিকেল/কৃষিতে জীববিজ্ঞান, প্রকৌশলে গণিত-পদার্থ, মানবিকে বাংলা-ইংরেজি-GK।</div>
+<div class="step"><span class="when">আবেদনের মৌসুম</span><br>এই পেজেই সব বিশ্ববিদ্যালয়ের আবেদনের তারিখ, ফি আর পরীক্ষার তারিখ পাবে — ডেডলাইন নোটিফিকেশন চালু করে রাখো।</div>
+<div class="step"><span class="when">পরীক্ষার আগের সপ্তাহ</span><br>শেষ ৭ দিনের রিভিশন প্ল্যান টুল দিয়ে দিনভিত্তিক পরিকল্পনা বানাও, মক টেস্টে গতি যাচাই করো।</div>
+</div>
+<p class="note">তারিখগুলো প্রতি বছর বদলায় — অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত। এই রোডম্যাপটা ধাপ বোঝার জন্য।</p>
+</div>
+
+<div class="preppanel" id="hpanel-gpatarget" hidden>
+<h3 style="margin:6px 0">🎯 কত নম্বর লাগবে হিসাব ক্যালকুলেটর</h3>
+<p class="note" style="margin-top:0">লক্ষ্য GPA পেতে বাকি বিষয়গুলোতে গড়ে কত লাগবে, হিসাব করে দেখো।</p>
+<form class="prepform" id="gpaTargetForm">
+<label>লক্ষ্য GPA<input type="number" id="gtTarget" step="0.01" min="0" max="5" placeholder="যেমন 5.00" required></label>
+<label>মোট বিষয়<input type="number" id="gtTotal" step="1" min="1" max="20" placeholder="যেমন 7" required></label>
+<label>শেষ হওয়া বিষয়<input type="number" id="gtDoneCount" step="1" min="0" max="20" placeholder="যেমন 3" required></label>
+<label>শেষ হওয়া বিষয়ে মোট পয়েন্ট<input type="number" id="gtDonePoints" step="0.5" min="0" placeholder="যেমন 14.5" required></label>
+<button class="btn" type="submit">🎯 হিসাব করো</button>
+</form>
+<div id="gtOut"></div>
+<h4 style="margin:16px 0 4px">🧮 নম্বর থেকে GPA হিসাব</h4>
+<p class="note" style="margin-top:0">প্রতিটি বিষয়ের নম্বর কমা দিয়ে লেখো (যেমন: 85, 78, 92, 66) — গ্রেড পয়েন্ট ও GPA বের করে দেব।</p>
+<form class="prepform"><label>বিষয়ভিত্তিক নম্বর<input type="text" id="hscMarksInput" placeholder="85, 78, 92, 66, 81"></label><button class="btn" type="button" id="hscMarksBtn">🧮 GPA বের করো</button></form>
+<div id="hscMarksOut"></div>
+</div>
+
+<div class="preppanel" id="hpanel-daily" hidden>
+<h3 style="margin:6px 0">📝 আজকের HSC কুইজ — ১০ প্রশ্ন</h3>
+<p class="note" style="margin-top:0">প্রতিদিন তারিখ অনুযায়ী নতুন সেট — পদার্থ, রসায়ন, গণিত, জীববিজ্ঞান, বাংলা, English, ICT মিশিয়ে। উত্তর দিলেই ব্যাখ্যাসহ ফল।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscDailyStart">▶️ আজকের প্রশ্ন খেলা (১০টি)</button><button type="button" class="prepbtn ghost" id="hscDaily20">🔥 আজকের ২০ MCQ চ্যালেঞ্জ</button></div>
+<div id="hscDailyBox"></div>
+</div>
+
+<div class="preppanel" id="hpanel-board" hidden>
+<h3 style="margin:6px 0">📄 বোর্ড পরীক্ষার মতো টেস্ট ও পরীক্ষার কাঠামো</h3>
+<p class="note" style="margin-top:0">বোর্ডের হুবহু প্রশ্ন কপিরাইটের কারণে দেওয়া হয় না — নিচে বোর্ড-স্টাইলে সাইটে বানানো অনুশীলনী। আসল বোর্ড প্রশ্নের জন্য নিজের বোর্ডের অফিসিয়াল ওয়েবসাইট দেখো।</p>
+<table class="exampattern">
+<tr><th>অংশ</th><th>সাধারণ কাঠামো*</th><th>সময়</th></tr>
+<tr><td>MCQ (বহুনির্বাচনি)</td><td>২৫–৩০টি প্রশ্ন, প্রতিটি ১ নম্বর</td><td>২৫–৩০ মিনিট</td></tr>
+<tr><td>CQ (সৃজনশীল)</td><td>উদ্দীপকভিত্তিক প্রশ্ন: জ্ঞান ১ + অনুধাবন ২ + প্রয়োগ ৩ + উচ্চতর দক্ষতা ৪ = ১০</td><td>২ ঘণ্টা ৩০ মিনিট</td></tr>
+<tr><td>ব্যবহারিক (প্রযোজ্য বিষয়ে)</td><td>খাতা + পরীক্ষা + মৌখিক</td><td>বোর্ডের সূচি অনুযায়ী</td></tr>
+</table>
+<p class="note">*বিষয়ভেদে নম্বর বণ্টন বদলায় — নিজের বিষয়ের বোর্ড নির্দেশনা মিলিয়ে নাও। টাইমার ধরে দিতে নিচের “ঘড়ি ধরে পরীক্ষা” কার্ড ব্যবহার করো।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscModelStart">▶️ বোর্ড-স্টাইল MCQ মডেল টেস্ট (২৫টি)</button></div>
+<div id="hscModelBox"></div>
+</div>
+
+<div class="preppanel" id="hpanel-formula" hidden>
+<h3 style="margin:6px 0">📐 HSC সব সূত্র একসঙ্গে</h3>
+<p class="note" style="margin-top:0">বিষয় বাছলেই ওই বিষয়ের গুরুত্বপূর্ণ সূত্র একসঙ্গে। পরীক্ষার আগের রাতে চোখ বুলিয়ে নাও।</p>
+<form class="prepform"><label>বিষয়<select id="hscFormulaSel"></select></label></form>
+<div id="hscFormulaBox"></div>
+</div>
+
+<div class="preppanel" id="hpanel-vocab" hidden>
+<h3 style="margin:6px 0">📖 আজকের ১০টি English শব্দ</h3>
+<p class="note" style="margin-top:0">প্রতিদিন নতুন ১০টি — অর্থ আর বাক্যসহ। খাতায় লিখে নিজের বাক্য বানালে মনে থাকবে।</p>
+<div id="hscVocabBox"></div>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="hscVocabNext">আরও ১০টি শব্দ দেখাও</button></div>
+</div>
+
+
+<div class="preppanel" id="hpanel-video" hidden>
+<h3 style="margin:6px 0">🎬 বিনামূল্যে ভিডিও ক্লাস — অধ্যায়ভিত্তিক</h3>
+<p class="prepnote">একটা সোর্সে আটকে থেকো না — যার বোঝানো তোমার কাছে সহজ লাগে, তার ক্লাসই দেখো। নিচে বিষয় বাছলে প্রতিটি অধ্যায়ের জন্য সব চ্যানেলের ক্লাস খোঁজার লিংক পাবে (YouTube-এ খুলবে, সম্পূর্ণ ফ্রি)।</p>
+
+<div class="changrid">
+<div class="chancard"><b>🎓 Apar's Classroom (ACS)</b><p>HSC পদার্থ, গণিত, রসায়ন, বাংলা-English-ICT — অধ্যায়ভিত্তিক ও One Shot ক্লাস।</p><a href="https://www.youtube.com/@aparsclassroom" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>📚 বন্দি পাঠশালা</b><p>SSC ও HSC-র সব বিষয়ে ফ্রি লাইভ ও রেকর্ডেড ক্লাস, Powerplay রিভিশন।</p><a href="https://www.youtube.com/@bondipathshala" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>⏱️ 10 Minute School</b><p>SSC/HSC অধ্যায়ভিত্তিক ক্লাস, সাজেশন ও ফাইনাল রিভিশন — বাংলা, English, ICT-তে শক্তিশালী।</p><a href="https://www.youtube.com/channel/UCMJQF8yqDIEItHw7FT1cXNw" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a> <a href="https://www.youtube.com/playlist?list=PLoec5Zz2evp0jvgiKuThKPzaEmumjU2wm" target="_blank" rel="noopener">▶️ HSC ২৭ প্লেলিস্ট</a></div>
+<div class="chancard"><b>🧮 Rakib's Classroom</b><p>HSC গণিত ও ICT-র বিখ্যাত One Shot (Basic+CQ+MCQ), SSC-র আলাদা প্লেলিস্টও আছে।</p><a href="https://www.youtube.com/@rakibs_hsc" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>💪 HulkenStein HSC</b><p>HSC বিজ্ঞান বিষয়ের অধ্যায়ভিত্তিক ক্লাস ও ম্যারাথন সেশন।</p><a href="https://www.youtube.com/@hulkensteinhsc" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+</div>
+
+<div class="prepgrid"><label>বিষয় বাছো<select id="hscVideoSel"></select></label></div>
+<div id="hscVideoBox"></div>
+</div>
+<div class="preppanel" id="hpanel-cqguide" hidden>
+<h3 style="margin:6px 0">✍️ CQ উত্তর লেখার গাইড</h3>
+
+<div class="guidegrid">
+<div class="guidecard"><h4>ক) জ্ঞানমূলক — ১ নম্বর</h4><ul><li>এক লাইনে সরাসরি উত্তর: সংজ্ঞা/নাম/মান।</li><li>ব্যাখ্যা টেনে লম্বা করো না — সময় নষ্ট।</li><li>একক থাকলে এককসহ লেখো।</li></ul></div>
+<div class="guidecard"><h4>খ) অনুধাবনমূলক — ২ নম্বর</h4><ul><li>২–৩ লাইন: মূল কথাটা + কেন/কীভাবে।</li><li>উদ্দীপকের সঙ্গে মিল থাকলে এক লাইনে উল্লেখ করো।</li><li>“ব্যাখ্যা করো” মানে উদাহরণ বা কারণ দাও।</li></ul></div>
+<div class="guidecard"><h4>গ) প্রয়োগমূলক — ৩ নম্বর</h4><ul><li>দেওয়া আছে → সূত্র → মান বসানো → হিসাব → উত্তর (এককসহ)।</li><li>প্রতিটি ধাপ আলাদা লাইনে; লাফ দিয়ে উত্তর নয়।</li><li>চিত্র লাগলে পেন্সিলে পরিষ্কার করে আঁকো, লেবেল দাও।</li></ul></div>
+<div class="guidecard"><h4>ঘ) উচ্চতর দক্ষতা — ৪ নম্বর</h4><ul><li>আগে গ-এর ফল ব্যবহার করে তুলনা/বিশ্লেষণ করো।</li><li>“মতামত দাও” হলে পক্ষে যুক্তি + সংখ্যা দিয়ে প্রমাণ।</li><li>শেষ লাইনে সিদ্ধান্ত স্পষ্ট করে লেখো।</li></ul></div>
+<div class="guidecard"><h4>⏱️ সময় বণ্টন</h4><ul><li>একটা CQ-তে সর্বোচ্চ ২০–২২ মিনিট।</li><li>প্রথম ৫ মিনিট সব প্রশ্ন পড়ে সহজগুলো বেছে নাও।</li><li>আটকে গেলে ছেড়ে পরেরটায় যাও, শেষে ফিরে আসো।</li><li>শেষ ১০ মিনিট শুধু মিলিয়ে দেখার জন্য রাখো।</li></ul></div>
+<div class="guidecard"><h4>⚠️ সাধারণ ভুল</h4><ul><li>উদ্দীপক না পড়ে মুখস্থ উত্তর বসানো।</li><li>একক ও চিহ্ন ভুল — এতেই নম্বর কাটে।</li><li>কাটাকাটি ও অস্পষ্ট হাতের লেখা।</li><li>এক প্রশ্নে অতিরিক্ত সময় দিয়ে শেষেরটা ছেড়ে দেওয়া।</li></ul></div>
+</div>
+<p class="prepnote">খাতায় লেখার সময়: প্রশ্ন নম্বর স্পষ্ট করে লেখো, প্রতিটি অংশ (ক/খ/গ/ঘ) আলাদা অনুচ্ছেদে, গুরুত্বপূর্ণ ফলাফলের নিচে দাগ দাও।</p>
+
+</div>
+<div class="preppanel" id="hpanel-topper" hidden>
+<h3 style="margin:6px 0">🏆 বোর্ড ভালো ছাত্রদের রুটিন</h3>
+
+<p class="prepnote">এটা একটা উদাহরণ রুটিন — টপারদের সাধারণ অভ্যাস থেকে সাজানো। নিজের স্কুল/কলেজের সময় অনুযায়ী বদলে নাও; ঘুম আর বিশ্রাম বাদ দিয়ে রুটিন হয় না।</p>
+<table class="routinetable">
+<tr><th>সময়</th><th>কাজ</th><th>কৌশল</th></tr>
+<tr><td>ভোর ৫:৩০–৭:০০</td><td>কঠিন বিষয় (গণিত/পদার্থ)</td><td>মাথা সবচেয়ে সতেজ — নতুন অধ্যায় বা অঙ্ক অনুশীলন</td></tr>
+<tr><td>সকাল–দুপুর</td><td>স্কুল/কলেজ + ক্লাস নোট</td><td>ক্লাসেই বুঝে নাও, বাসায় এসে শুধু ঝালাই</td></tr>
+<tr><td>বিকেল ৪:০০–৫:৩০</td><td>সেদিনের পড়া রিভিশন</td><td>২৪ ঘণ্টার মধ্যে রিভিশন দিলে মনে থাকে অনেক বেশি</td></tr>
+<tr><td>সন্ধ্যা ৬:৩০–৮:০০</td><td>দ্বিতীয় বিষয় + CQ লেখা</td><td>খাতায় সময় ধরে লেখো, শুধু পড়ে যেও না</td></tr>
+<tr><td>রাত ৮:৩০–১০:০০</td><td>MCQ অনুশীলন + ভুলের খাতা</td><td>ভুলগুলো আলাদা খাতায় লিখে রাখো, সপ্তাহে একবার দেখো</td></tr>
+<tr><td>রাত ১০:৩০</td><td>ঘুম</td><td>৬–৭ ঘণ্টা ঘুম ছাড়া স্মৃতি জমে না</td></tr>
+</table>
+<div class="guidegrid">
+<div class="guidecard"><h4>🔁 রিভিশনের নিয়ম (১-৩-৭-৩০)</h4><ul><li>নতুন অধ্যায়: ১ দিন, ৩ দিন, ৭ দিন, ৩০ দিন পর আবার দেখো।</li><li>প্রতিবার সময় কম লাগবে, মনে থাকবে বেশি।</li><li>নিচের রিভিশন ট্র্যাকারে টিক দিয়ে রাখো।</li></ul></div>
+<div class="guidecard"><h4>📓 ভুলের খাতা</h4><ul><li>মডেল টেস্টে ভুল হলেই কারণসহ লিখে রাখো।</li><li>পরীক্ষার আগের সপ্তাহে শুধু এই খাতাটাই পড়ো।</li></ul></div>
+<div class="guidecard"><h4>📵 মনোযোগ</h4><ul><li>পড়ার সময় ফোন অন্য ঘরে বা সাইলেন্ট।</li><li>২৫ মিনিট পড়া + ৫ মিনিট বিরতি (Pomodoro)।</li></ul></div>
+<div class="guidecard"><h4>🗓️ সাপ্তাহিক ছক</h4><ul><li>প্রতিদিন অন্তত ২টা বিষয়, একটা কঠিন একটা সহজ।</li><li>শুক্রবার: সাপ্তাহিক মডেল টেস্ট + ভুল বিশ্লেষণ।</li></ul></div>
+</div>
+
+</div>
+<div class="preppanel" id="hpanel-pdf" hidden>
+<h3 style="margin:6px 0">📄 বিষয়ভিত্তিক নোট শিট (PDF/PNG)</h3>
+<p class="prepnote">বিষয় বাছলেই সূত্র ও মূল পয়েন্টের নোট শিট তৈরি হবে — ছবি (PNG) ডাউনলোড করে রাখতে পারো, অথবা প্রিন্ট করে PDF সেভ করতে পারো।</p>
+<div class="prepgrid"><label>বিষয় বাছো<select id="hscPdfSel"></select></label></div>
+<div id="hscPdfBox"></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="hscPdfPng">⬇️ নোট শিট PNG ডাউনলোড</button>
+<button type="button" class="prepbtn ghost" id="hscPdfPrint">🖨️ প্রিন্ট / PDF সেভ</button>
+</div>
+<canvas id="hscPdfCanvas" width="1080" height="1350" hidden></canvas>
+</div>
+<div class="preppanel" id="hpanel-count" hidden>
+<h3 style="margin:6px 0">⏳ পরীক্ষার কাউন্টডাউন ও রিভিশন ট্র্যাকার</h3>
+<p class="prepnote">তোমার পরীক্ষার তারিখ বসাও — কত দিন বাকি আর প্রতিদিন কয়টা অধ্যায় রিভিশন দিলে শেষ হবে, হিসাব করে দেব। তারিখ এই ডিভাইসেই সেভ থাকবে।</p>
+<div class="prepgrid"><label>পরীক্ষার তারিখ<input type="date" id="hscExamDate"></label></div>
+<div id="hscCountBox"></div>
+<h4 style="margin:16px 0 4px">🔁 রিভিশন ট্র্যাকার — বিষয় বাছো</h4>
+<div class="prepgrid"><label>বিষয়<select id="hscRevSel"></select></label></div>
+<div id="hscRevBox"></div>
+</div>
+
+
+<div class="preppanel" id="hpanel-battle" hidden>
+<h3 style="margin:6px 0">⚔️ অধ্যায় প্রশ্নের লড়াই খেলা</h3>
+<p class="prepnote">বিষয় বেছে বটের সঙ্গে ১০ প্রশ্নের লড়াই — তুমি ঠিক উত্তর দিলে পয়েন্ট, বটও নিজের মতো উত্তর দেয়। কে জেতে দেখা যাক!</p>
+<div class="prepgrid"><label>বিষয়<select id="hscBattleSel"></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscBattleStart">⚔️ ব্যাটল শুরু</button>
+<button type="button" class="prepbtn ghost" id="hscKobitaStart">📚 বাংলা কবিতা-গল্প কুইজ</button></div>
+<div id="hscBattleBox"></div>
+</div>
+<div class="preppanel" id="hpanel-flash" hidden>
+<h3 style="margin:6px 0">🃏 সূত্র কার্ড উল্টে সূত্র শেখা</h3>
+<p class="prepnote">কার্ডে চাপ দিলে উত্তর উল্টে দেখাবে। জানলে “জানি”, না জানলে “জানি না” — শেষে স্কোর।</p>
+<div class="prepgrid"><label>বিষয়<select id="hscFlashSel"></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscFlashStart">🃏 খেলা শুরু</button></div>
+<div id="hscFlashBox"></div>
+<h4 style="margin:18px 0 4px">🎤 প্র্যাকটিক্যাল ভাইভা প্রস্তুতি</h4>
+<p class="prepnote">ভাইভায় সাধারণত যা জিজ্ঞেস করা হয় — কার্ড উল্টে উত্তর মিলিয়ে নাও।</p>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="hscVivaStart">🎤 ভাইভা প্রশ্ন দেখাও</button></div>
+<div id="hscVivaBox"></div>
+</div>
+<div class="preppanel" id="hpanel-weak" hidden>
+<h3 style="margin:6px 0">🎯 দুর্বল অধ্যায় ট্র্যাকার</h3>
+<p class="prepnote">যে অধ্যায়ে দুর্বল, চিহ্নিত করে রাখো — রিভিশনের সময় আগে এগুলোই ধরবে।</p>
+<div class="prepgrid"><label>বিষয়<select id="hscWeakSel"></select></label></div>
+<div id="hscWeakBox"></div>
+<h4 style="margin:18px 0 4px">🔥 রিভিশন স্ট্রিক</h4>
+<div id="hscStreakBox"></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscStreakBtn">✅ আজ রিভিশন দিয়েছি</button></div>
+<h4 style="margin:18px 0 4px">⏱️ স্টাডি টাইমার ও লিডারবোর্ড</h4>
+<p class="prepnote">২৫ মিনিট ফোকাস সেশন শেষ হলে এই ডিভাইসের লিডারবোর্ডে মিনিট জমা হবে।</p>
+<div class="modeltimer" id="hscStudyClock">২৫:০০</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscStudyStart">▶️ ফোকাস শুরু</button>
+<button type="button" class="prepbtn ghost" id="hscStudyReset">↺ রিসেট</button></div>
+<div id="hscStudyLb"></div>
+</div>
+<div class="preppanel" id="hpanel-writing" hidden>
+<h3 style="margin:6px 0">📝 CQ কমন টপিক তালিকা</h3>
+<p class="prepnote">গুরুত্ব অনুযায়ী সাজানো সাধারণ তালিকা — কোনো বোর্ডের অফিসিয়াল কমন নয়, পুরো সিলেবাসই পড়তে হবে।</p>
+<div id="hscCqCommonBox"></div>
+<h4 style="margin:18px 0 4px">✍️ English Paragraph / Essay ব্যাংক</h4>
+<p class="prepnote">বিষয়ে চাপ দিলে পয়েন্ট আকারে কাঠামো পাবে — নিজের ভাষায় সাজিয়ে লেখো, হুবহু মুখস্থ নয়।</p>
+<div id="hscWritingBox"></div>
+</div>
+<div class="preppanel" id="hpanel-solve" hidden>
+<h3 style="margin:6px 0">🎬 বোর্ড প্রশ্ন সলভ ভিডিও</h3>
+<p class="prepnote">বিষয় অনুযায়ী বোর্ড প্রশ্ন সলভ ক্লাসের লিংক — সব চ্যানেলেরটা একসঙ্গে (YouTube, ফ্রি)।</p>
+<div id="hscSolveBox"></div>
+<h4 style="margin:18px 0 4px">🧮 গণিতের সহজ ট্রিক ভিডিও</h4>
+<div id="hscShortcutVidBox"></div>
+<h4 style="margin:18px 0 4px">🖼️ নোট শেয়ার গ্যালারি</h4>
+<p class="prepnote">নিজের হাতে লেখা নোটের ছবি যোগ করো — শুধু এই ডিভাইসে দেখাবে। বন্ধুদের পাঠাতে ছবিটা ডাউনলোড/স্ক্রিনশট করে শেয়ার করো, অথবা নিচের বাটনে সাইটের লিংক পাঠাও।</p>
+<div class="prepbtns"><label class="prepbtn ghost" style="display:inline-flex;align-items:center;cursor:pointer">📷 হাতে লেখা নোটের ছবি যোগ করো
+<input id="hscNoteUpload" type="file" accept="image/*" multiple hidden></label>
+<a class="prepbtn ghost" id="hscNoteShare" target="_blank" rel="noopener" style="text-decoration:none">💬 WhatsApp-এ সাইট শেয়ার</a></div>
+<div class="campusgrid" id="hscNoteGallery"></div>
+<h4 style="margin:18px 0 4px">🎫 পরীক্ষার আসন পরিকল্পনা (Seat Plan) চেক</h4>
+<p class="prepnote">আসন পরিকল্পনা বোর্ড/স্কুল-কলেজের নোটিশ ও প্রবেশপত্রেই থাকে — এখানে কেন্দ্রের তথ্য সেভ করে রাখো, পরীক্ষার দিন ভুল হবে না।</p>
+<div class="prepgrid">
+<label>পরীক্ষা কেন্দ্রের নাম<input type="text" id="hscSeatCentre" placeholder="যেমন: রাজশাহী কলেজ"></label>
+<label>রুম / ভবন<input type="text" id="hscSeatRoom" placeholder="যেমন: ভবন-২, রুম ৩০৫"></label>
+<label>রোল নম্বর<input type="text" id="hscSeatRoll" placeholder="তোমার রোল"></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscSeatSave">💾 আসনের তথ্য সেভ করো</button></div>
+<div id="hscSeatOut"></div>
+<ul class="checklist">
+<li>প্রবেশপত্রে কেন্দ্রের নাম ও ঠিকানা মিলিয়ে নাও</li>
+<li>পরীক্ষার আগের দিন কেন্দ্র চিনে আসো, রুম নম্বর দেখে নাও</li>
+<li>আসন পরিকল্পনা বোর্ডের ওয়েবসাইট/প্রতিষ্ঠানের নোটিশ বোর্ডে প্রকাশিত হয়</li>
+<li>পরীক্ষার দিন অন্তত ১ ঘণ্টা আগে কেন্দ্রে পৌঁছাও</li>
+</ul>
+</div>
+<div class="preppanel" id="hpanel-room" hidden>
+<h3 style="margin:6px 0">🤝 গ্রুপ স্টাডি রুম ও ডাউট সলভার</h3>
+<div class="guidegrid">
+<div class="guidecard"><h4>💬 AI ডাউট সলভার — Rei-কে জিজ্ঞেস করো</h4>
+<p>যেকোনো অধ্যায়ের doubt ভর্তি আড্ডা চ্যাটে লিখলেই Rei উত্তর দেবে — সূত্র, ধাপে ধাপে সমাধানসহ।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscDoubtBtn">💬 চ্যাটে doubt জিজ্ঞেস করো</button></div></div>
+<div class="guidecard"><h4>👥 গ্রুপ স্টাডি রুম</h4>
+<p>বন্ধুদের সঙ্গে একই সময়ে পড়ো: সবাই এই পেজের স্টাডি টাইমার চালু করে পড়া শুরু করো, শেষে আড্ডা চ্যাটে স্কোর জানাও।</p>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="hscRoomInvite">🔗 বন্ধুদের আমন্ত্রণ লিংক কপি</button></div>
+<p class="prepnote" id="hscRoomMsg" role="status"></p></div>
+<div class="guidecard"><h4>👨‍👩‍👧 অভিভাবক অগ্রগতি রিপোর্ট</h4>
+<p>সিলেবাস, রিভিশন আর স্ট্রিক মিলিয়ে একটা রিপোর্ট বানিয়ে দিই — WhatsApp-এ অভিভাবককে পাঠাতে পারো।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscReportBtn">📋 রিপোর্ট বানাও</button></div>
+<div id="hscReportBox"></div></div>
+<div class="guidecard"><h4>📴 অফলাইন PDF প্যাক</h4>
+<p>সব বিষয়ের নোট শিট একসঙ্গে প্রিন্ট/PDF করে অফলাইনে রাখো। নেট ছাড়া পড়তে সাইটটা অ্যাপ হিসেবে ইনস্টলও করে রাখতে পারো।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscOfflinePack">📄 সব নোট একসঙ্গে PDF/প্রিন্ট</button></div>
+<div id="hscPackBox"></div></div>
+</div>
+</div>
+
+</section>
+
+<section id="sscSec" aria-labelledby="sscH">
+<h2 id="sscH">📗 SSC কর্নার</h2>
+<p class="sub">সিলেবাস · অধ্যায় অনুশীলন · বোর্ডের মতো প্রশ্ন · সূত্র · ইংরেজি শব্দ শেখা · রুটিন · GPA — সব এক জায়গায়।</p>
+<div class="accessbar" role="group" aria-label="সহজ ব্যবহারের বাটন">
+<button type="button" id="sscVoiceBtn">🔊 শুনে বুঝো<br><small>কীভাবে ব্যবহার করবে, বলে দিই</small></button>
+<button type="button" id="sscLowDataBtn" aria-pressed="false">📶 কম ডেটা মোড<br><small>ছবি বন্ধ, ডেটা বাঁচবে</small></button>
+<button type="button" id="sscBigFontBtn" aria-pressed="false">🔠 বড় লেখা<br><small>চোখে কম দেখলে চালু করো</small></button>
+<button type="button" id="sscHomeBtn">🏠 সব ফিচার<br><small>এক চাপে সব কার্ড</small></button>
+</div>
+<div class="stepguide"><b>👋 কীভাবে ব্যবহার করবে?</b><ol>
+<li>নিচের বড় কার্ডগুলোর যেকোনো একটায় চাপ দাও।</li>
+<li>আজকের প্রশ্ন খেলা দিয়ে শুরু করো — প্রতিদিন মাত্র ১০টা প্রশ্ন।</li>
+<li>যে অধ্যায় বুঝতে পারছ না, “বিনামূল্যে ভিডিও ক্লাস”-এ গিয়ে সেই অধ্যায়ের ক্লাস দেখো।</li>
+<li>পড়া শেষ হলে কোন অধ্যায় শেষ হলোে টিক দাও।</li></ol></div>
+<div class="datanote">📶 <b>ডেটা বাঁচাও:</b> কুইজ, সূত্র, নোট — এগুলোতে খুব কম ডেটা লাগে। শুধু ভিডিও ক্লাস দেখতে বেশি ডেটা লাগবে, তাই ভিডিও Wi-Fi পেলে দেখো।</div>
+<div class="modegrid">
+<button type="button" class="modecard" data-goto-s="sdaily"><span class="mi" aria-hidden="true">📝</span><b>আজকের প্রশ্ন খেলা</b><span>প্রতিদিন নতুন ১০ প্রশ্ন</span></button>
+<button type="button" class="modecard" data-goto-s="ssyllabus"><span class="mi" aria-hidden="true">📚</span><b>কোন অধ্যায় শেষ হলো</b><span>বিষয়ভিত্তিক অধ্যায়ের তালিকা</span></button>
+<button type="button" class="modecard" data-goto-s="spractice"><span class="mi" aria-hidden="true">✍️</span><b>অধ্যায়ের প্রশ্ন অনুশীলন</b><span>সৃজনশীল + বিষয়ভিত্তিক MCQ</span></button>
+<button type="button" class="modecard" data-goto-s="sboard"><span class="mi" aria-hidden="true">📄</span><b>বোর্ডের মতো প্রশ্ন</b><span>বোর্ড-স্টাইল ২৫ MCQ সেট</span></button>
+<button type="button" class="modecard" data-goto-s="sformula"><span class="mi" aria-hidden="true">📐</span><b>সব সূত্র একসঙ্গে</b><span>বিষয় অনুযায়ী সব সূত্র</span></button>
+<button type="button" class="modecard" data-goto-s="svocab"><span class="mi" aria-hidden="true">📖</span><b>ইংরেজি শব্দ শেখা</b><span>প্রতিদিন ১০টি English শব্দ</span></button>
+<button type="button" class="modecard" data-goto-s="sroutine"><span class="mi" aria-hidden="true">🗓️</span><b>কখন কোনটা পড়বে</b><span>নিজের রুটিন + তৈরি প্ল্যান</span></button>
+<button type="button" class="modecard" data-goto-s="sgpa"><span class="mi" aria-hidden="true">🎯</span><b>কত নম্বর লাগবে হিসাব</b><span>লক্ষ্য GPA-র হিসাব</span></button>
+<button type="button" class="modecard" data-goto-s="k:model"><span class="mi" aria-hidden="true">⏱️</span><b>ঘড়ি ধরে পরীক্ষা</b><span>বোর্ডের মতো সময় ধরে</span></button>
+<button type="button" class="modecard" data-goto-s="k:suggest"><span class="mi" aria-hidden="true">⭐</span><b>গুরুত্বপূর্ণ অধ্যায়</b><span>গুরুত্বপূর্ণ অধ্যায় আগে</span></button>
+<button type="button" class="modecard" data-goto-s="k:notes"><span class="mi" aria-hidden="true">🖼️</span><b>হাতে লেখা নোট</b><span>ডাউনলোডযোগ্য নোট কার্ড</span></button>
+<button type="button" class="modecard" data-goto-s="k:shortcut"><span class="mi" aria-hidden="true">🧮</span><b>গণিতের সহজ ট্রিক</b><span>সময় বাঁচানোর ট্রিক</span></button>
+<button type="button" class="modecard" data-goto-s="k:grammar"><span class="mi" aria-hidden="true">📘</span><b>ইংরেজি ব্যাকরণ</b><span>প্রতিদিন একটা নিয়ম</span></button>
+<button type="button" class="modecard" data-goto-s="k:sahitto"><span class="mi" aria-hidden="true">📚</span><b>বাংলা গল্প-কবিতা খেলা</b><span>লেখক-কবি যাচাই</span></button>
+<button type="button" class="modecard" data-goto-s="k:ict"><span class="mi" aria-hidden="true">💻</span><b>ICT প্রশ্ন অনুশীলন</b><span>১০ প্রশ্নের সেট</span></button>
+<button type="button" class="modecard" data-goto-s="k:practical"><span class="mi" aria-hidden="true">🧪</span><b>ব্যবহারিক খাতার নিয়ম</b><span>খাতা সাজানোর নিয়ম</span></button>
+<button type="button" class="modecard" data-goto-s="svideo"><span class="mi" aria-hidden="true">🎬</span><b>বিনামূল্যে ভিডিও ক্লাস</b><span>ACS · বন্দি · 10MS · Rakib's</span></button>
+<button type="button" class="modecard" data-goto-s="scqguide"><span class="mi" aria-hidden="true">✍️</span><b>সৃজনশীল উত্তর লেখার নিয়ম</b><span>ক/খ/গ/ঘ-তে পূর্ণ নম্বর</span></button>
+<button type="button" class="modecard" data-goto-s="stopper"><span class="mi" aria-hidden="true">🏆</span><b>ভালো ছাত্রদের রুটিন</b><span>বোর্ড টপারদের দিনযাপন</span></button>
+<button type="button" class="modecard" data-goto-s="spdf"><span class="mi" aria-hidden="true">📄</span><b>নোট ডাউনলোড</b><span>বিষয়ভিত্তিক নোট শিট</span></button>
+<button type="button" class="modecard" data-goto-s="scount"><span class="mi" aria-hidden="true">⏳</span><b>পরীক্ষা কত দিন বাকি</b><span>পরীক্ষা পর্যন্ত দিন গোনা</span></button>
+<button type="button" class="modecard" data-goto-s="sbattle"><span class="mi" aria-hidden="true">⚔️</span><b>প্রশ্নের লড়াই খেলা</b><span>বটের সঙ্গে লড়াই + সাহিত্য কুইজ</span></button>
+<button type="button" class="modecard" data-goto-s="sflash"><span class="mi" aria-hidden="true">🃏</span><b>কার্ড উল্টে সূত্র শেখা</b><span>সূত্র মুখস্থ খেলতে খেলতে</span></button>
+<button type="button" class="modecard" data-goto-s="sweak"><span class="mi" aria-hidden="true">🎯</span><b>কোন অধ্যায়ে দুর্বল</b><span>দুর্বলতা চিহ্নিত করো</span></button>
+<button type="button" class="modecard" data-goto-s="swriting"><span class="mi" aria-hidden="true">📝</span><b>গুরুত্বপূর্ণ প্রশ্ন ও রচনা</b><span>কমন টপিক ও Paragraph</span></button>
+<button type="button" class="modecard" data-goto-s="ssolve"><span class="mi" aria-hidden="true">🎬</span><b>বোর্ড প্রশ্নের সমাধান ভিডিও</b><span>সলভ ক্লাস + আসন পরিকল্পনা</span></button>
+<button type="button" class="modecard" data-goto-s="sroom"><span class="mi" aria-hidden="true">🤝</span><b>বন্ধুদের সঙ্গে পড়া ও রিপোর্ট</b><span>ডাউট, রিপোর্ট, অফলাইন প্যাক</span></button>
+<button type="button" class="modecard" data-goto-s="sroad"><span class="mi" aria-hidden="true">🛣️</span><b>SSC-র পর কোথায় যাবে</b><span>SSC → HSC → বিশ্ববিদ্যালয়</span></button>
+</div>
+<div class="preptabs" role="tablist" aria-label="SSC টুল">
+<button type="button" class="preptab" data-spanel="ssyllabus" aria-selected="true">📚 কোন অধ্যায় শেষ হলো</button>
+<button type="button" class="preptab" data-spanel="sroutine" aria-selected="false">🗓️ কখন কোনটা পড়বে</button>
+<button type="button" class="preptab" data-spanel="spractice" aria-selected="false">✍️ অধ্যায়ের প্রশ্ন অনুশীলন</button>
+<button type="button" class="preptab" data-spanel="sboard" aria-selected="false">📄 বোর্ডের মতো প্রশ্ন</button>
+<button type="button" class="preptab" data-spanel="sgpa" aria-selected="false">🎯 কত নম্বর লাগবে হিসাব</button>
+<button type="button" class="preptab" data-spanel="sdaily" aria-selected="false">📝 আজকের প্রশ্ন খেলা</button>
+<button type="button" class="preptab" data-spanel="sformula" aria-selected="false">📐 সব সূত্র একসঙ্গে</button>
+<button type="button" class="preptab" data-spanel="svocab" aria-selected="false">📖 ইংরেজি শব্দ শেখা</button>
+<button type="button" class="preptab" data-spanel="svideo" aria-selected="false">🎬 বিনামূল্যে ভিডিও ক্লাস</button>
+<button type="button" class="preptab" data-spanel="scqguide" aria-selected="false">✍️ সৃজনশীল উত্তর লেখার নিয়ম</button>
+<button type="button" class="preptab" data-spanel="stopper" aria-selected="false">🏆 ভালো ছাত্রদের রুটিন</button>
+<button type="button" class="preptab" data-spanel="spdf" aria-selected="false">📄 নোট ডাউনলোড</button>
+<button type="button" class="preptab" data-spanel="scount" aria-selected="false">⏳ পরীক্ষা কত দিন বাকি</button>
+<button type="button" class="preptab" data-spanel="sbattle" aria-selected="false">⚔️ প্রশ্নের লড়াই খেলা</button>
+<button type="button" class="preptab" data-spanel="sflash" aria-selected="false">🃏 কার্ড উল্টে সূত্র শেখা</button>
+<button type="button" class="preptab" data-spanel="sweak" aria-selected="false">🎯 কোন অধ্যায়ে দুর্বল</button>
+<button type="button" class="preptab" data-spanel="swriting" aria-selected="false">📝 গুরুত্বপূর্ণ প্রশ্ন ও রচনা</button>
+<button type="button" class="preptab" data-spanel="ssolve" aria-selected="false">🎬 বোর্ড প্রশ্নের সমাধান ভিডিও</button>
+<button type="button" class="preptab" data-spanel="sroom" aria-selected="false">🤝 বন্ধুদের সঙ্গে পড়া ও রিপোর্ট</button>
+<button type="button" class="preptab" data-spanel="sroad" aria-selected="false">🛣️ SSC-র পর কোথায় যাবে</button>
+</div>
+<div class="preppanel" id="spanel-ssyllabus">
+<p class="prepnote">অধ্যায় শেষ হলে টিক দাও — অগ্রগতি এই ডিভাইসে সেভ থাকে। তালিকা সাধারণ SSC সিলেবাস অনুযায়ী; নিজের বোর্ড/স্কুলের সিলেবাসের সঙ্গে মিলিয়ে নাও।</p>
+<div id="sscSyllabusBox"></div>
+</div>
+<div class="preppanel" id="spanel-sroutine" hidden>
+<div class="prepgrid">
+<label>দিন<select id="sscRoutDay"><option>শনিবার</option><option>রবিবার</option><option>সোমবার</option><option>মঙ্গলবার</option><option>বুধবার</option><option>বৃহস্পতিবার</option><option>শুক্রবার</option></select></label>
+<label>বিষয়<input id="sscRoutSub" type="text" placeholder="যেমন: গণিত"></label>
+<label>সময়<input id="sscRoutTime" type="text" placeholder="যেমন: সন্ধ্যা ৭–৮টা"></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscRoutAdd">➕ রুটিনে যোগ করো</button></div>
+<div id="sscRoutOut"></div>
+<h4 style="margin:16px 0 4px">⚡ তৈরি সাপ্তাহিক প্ল্যান বানিয়ে দিই</h4>
+<div class="prepgrid"><label>প্রতিদিন কত ঘণ্টা পড়তে পারবে?<select id="sscPlanHours"><option value="2">২ ঘণ্টা</option><option value="3" selected>৩ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option><option value="5">৫ ঘণ্টা</option></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscPlanBtn">🗓️ প্ল্যান বানাও</button></div>
+<div id="sscPlanOut"></div>
+</div>
+<div class="preppanel" id="spanel-spractice" hidden>
+<label>সৃজনশীল (CQ) অনুশীলন বাছো<select id="sscCqSel"></select></label>
+<div id="sscCqOut"></div>
+<p class="prepnote">CQ নম্বর: জ্ঞান ১ + অনুধাবন ২ + প্রয়োগ ৩ + উচ্চতর দক্ষতা ৪ = ১০।</p>
+<div class="prepgrid"><label>বিষয়ভিত্তিক MCQ — বিষয় বাছো<select id="sscSubjMcqSel"></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscSubjMcqStart">▶️ এই বিষয়ের MCQ শুরু</button><button type="button" class="prepbtn ghost" id="sscMcqStart">▶️ মিশ্র অধ্যায় MCQ (১০টি)</button></div>
+<div id="sscSubjMcqBox"></div>
+<div id="sscMcqBox"></div>
+</div>
+<div class="preppanel" id="spanel-sboard" hidden>
+<p class="prepnote">বোর্ডের হুবহু প্রশ্ন কপিরাইটের কারণে দেওয়া হয় না — নিচে বোর্ড-স্টাইলে সাইটে বানানো অনুশীলনী। আসল বোর্ড প্রশ্নের জন্য নিজের বোর্ডের অফিসিয়াল ওয়েবসাইট দেখো।</p>
+<table class="exampattern"><tr><th>অংশ</th><th>সাধারণ কাঠামো*</th><th>সময়</th></tr><tr><td>MCQ</td><td>৩০টি প্রশ্ন, প্রতিটি ১ নম্বর</td><td>৩০ মিনিট</td></tr><tr><td>CQ (সৃজনশীল)</td><td>জ্ঞান ১ + অনুধাবন ২ + প্রয়োগ ৩ + উচ্চতর দক্ষতা ৪ = ১০ করে</td><td>২ ঘণ্টা ৩০ মিনিট</td></tr></table><p class="prepnote">*বিষয়ভেদে বদলায় — বোর্ডের নির্দেশনা মিলিয়ে নাও।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscBoardStart">▶️ বোর্ড-স্টাইল MCQ সেট (২৫টি)</button></div>
+<div id="sscBoardBox"></div>
+</div>
+<div class="preppanel" id="spanel-sgpa" hidden>
+<div class="prepgrid">
+<label>টার্গেট GPA<input id="sscGpaTarget" type="number" step="0.01" min="0" max="5" value="5.00"></label>
+<label>মোট বিষয়<input id="sscGpaTotal" type="number" min="1" max="20" value="9"></label>
+<label>শেষ হওয়া বিষয়<input id="sscGpaDone" type="number" min="0" max="20" value="0"></label>
+<label>পাওয়া মোট গ্রেড পয়েন্ট<input id="sscGpaPoints" type="number" step="0.5" min="0" value="0"></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscGpaCalc">হিসাব করো</button></div>
+<div id="sscGpaOut"></div>
+<p class="prepnote">চতুর্থ বিষয়ের বোর্ড নিয়ম এখানে ধরা হয়নি — অফিসিয়াল ফলই চূড়ান্ত।</p>
+<h4 style="margin:16px 0 4px">🧮 নম্বর থেকে GPA হিসাব</h4>
+<p class="prepnote">প্রতিটি বিষয়ের নম্বর কমা দিয়ে লেখো (যেমন: 85, 78, 92, 66)।</p>
+<div class="prepgrid"><label>বিষয়ভিত্তিক নম্বর<input type="text" id="sscMarksInput" placeholder="85, 78, 92, 66, 81"></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscMarksBtn">🧮 GPA বের করো</button></div>
+<div id="sscMarksOut"></div>
+</div>
+
+<div class="preppanel" id="spanel-sdaily" hidden>
+<h3 style="margin:6px 0">📝 আজকের SSC কুইজ — ১০ প্রশ্ন</h3>
+<p class="prepnote">প্রতিদিন তারিখ অনুযায়ী নতুন সেট — গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান, বাংলা, English, ICT, বাংলাদেশ ও বিশ্বপরিচয় মিশিয়ে।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscDailyStart">▶️ আজকের প্রশ্ন খেলা (১০টি)</button><button type="button" class="prepbtn ghost" id="sscDaily20">🔥 আজকের ২০ MCQ চ্যালেঞ্জ</button></div>
+<div id="sscDailyBox"></div>
+</div>
+<div class="preppanel" id="spanel-sformula" hidden>
+<h3 style="margin:6px 0">📐 SSC সব সূত্র একসঙ্গে</h3>
+<p class="prepnote">বিষয় বাছলেই ওই বিষয়ের গুরুত্বপূর্ণ সূত্র একসঙ্গে।</p>
+<div class="prepgrid"><label>বিষয়<select id="sscFormulaSel"></select></label></div>
+<div id="sscFormulaBox"></div>
+</div>
+<div class="preppanel" id="spanel-svocab" hidden>
+<h3 style="margin:6px 0">📖 আজকের ১০টি English শব্দ</h3>
+<p class="prepnote">প্রতিদিন নতুন ১০টি — অর্থ আর বাক্যসহ।</p>
+<div id="sscVocabBox"></div>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="sscVocabNext">আরও ১০টি শব্দ দেখাও</button></div>
+</div>
+
+
+<div class="preppanel" id="spanel-svideo" hidden>
+<h3 style="margin:6px 0">🎬 বিনামূল্যে ভিডিও ক্লাস — অধ্যায়ভিত্তিক</h3>
+<p class="prepnote">একটা সোর্সে আটকে থেকো না — যার বোঝানো তোমার কাছে সহজ লাগে, তার ক্লাসই দেখো। নিচে বিষয় বাছলে প্রতিটি অধ্যায়ের জন্য সব চ্যানেলের ক্লাস খোঁজার লিংক পাবে (YouTube-এ খুলবে, সম্পূর্ণ ফ্রি)।</p>
+
+<div class="changrid">
+<div class="chancard"><b>🎓 Apar's Classroom (ACS)</b><p>HSC পদার্থ, গণিত, রসায়ন, বাংলা-English-ICT — অধ্যায়ভিত্তিক ও One Shot ক্লাস।</p><a href="https://www.youtube.com/@aparsclassroom" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>📚 বন্দি পাঠশালা</b><p>SSC ও HSC-র সব বিষয়ে ফ্রি লাইভ ও রেকর্ডেড ক্লাস, Powerplay রিভিশন।</p><a href="https://www.youtube.com/@bondipathshala" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>⏱️ 10 Minute School</b><p>SSC/HSC অধ্যায়ভিত্তিক ক্লাস, সাজেশন ও ফাইনাল রিভিশন — বাংলা, English, ICT-তে শক্তিশালী।</p><a href="https://www.youtube.com/channel/UCMJQF8yqDIEItHw7FT1cXNw" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a> <a href="https://www.youtube.com/playlist?list=PLoec5Zz2evp0jvgiKuThKPzaEmumjU2wm" target="_blank" rel="noopener">▶️ HSC ২৭ প্লেলিস্ট</a></div>
+<div class="chancard"><b>🧮 Rakib's Classroom</b><p>HSC গণিত ও ICT-র বিখ্যাত One Shot (Basic+CQ+MCQ), SSC-র আলাদা প্লেলিস্টও আছে।</p><a href="https://www.youtube.com/@rakibs_hsc" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+<div class="chancard"><b>💪 HulkenStein HSC</b><p>HSC বিজ্ঞান বিষয়ের অধ্যায়ভিত্তিক ক্লাস ও ম্যারাথন সেশন।</p><a href="https://www.youtube.com/@hulkensteinhsc" target="_blank" rel="noopener">▶️ YouTube চ্যানেল</a></div>
+</div>
+
+<div class="prepgrid"><label>বিষয় বাছো<select id="sscVideoSel"></select></label></div>
+<div id="sscVideoBox"></div>
+</div>
+<div class="preppanel" id="spanel-scqguide" hidden>
+<h3 style="margin:6px 0">✍️ CQ উত্তর লেখার গাইড</h3>
+
+<div class="guidegrid">
+<div class="guidecard"><h4>ক) জ্ঞানমূলক — ১ নম্বর</h4><ul><li>এক লাইনে সরাসরি উত্তর: সংজ্ঞা/নাম/মান।</li><li>ব্যাখ্যা টেনে লম্বা করো না — সময় নষ্ট।</li><li>একক থাকলে এককসহ লেখো।</li></ul></div>
+<div class="guidecard"><h4>খ) অনুধাবনমূলক — ২ নম্বর</h4><ul><li>২–৩ লাইন: মূল কথাটা + কেন/কীভাবে।</li><li>উদ্দীপকের সঙ্গে মিল থাকলে এক লাইনে উল্লেখ করো।</li><li>“ব্যাখ্যা করো” মানে উদাহরণ বা কারণ দাও।</li></ul></div>
+<div class="guidecard"><h4>গ) প্রয়োগমূলক — ৩ নম্বর</h4><ul><li>দেওয়া আছে → সূত্র → মান বসানো → হিসাব → উত্তর (এককসহ)।</li><li>প্রতিটি ধাপ আলাদা লাইনে; লাফ দিয়ে উত্তর নয়।</li><li>চিত্র লাগলে পেন্সিলে পরিষ্কার করে আঁকো, লেবেল দাও।</li></ul></div>
+<div class="guidecard"><h4>ঘ) উচ্চতর দক্ষতা — ৪ নম্বর</h4><ul><li>আগে গ-এর ফল ব্যবহার করে তুলনা/বিশ্লেষণ করো।</li><li>“মতামত দাও” হলে পক্ষে যুক্তি + সংখ্যা দিয়ে প্রমাণ।</li><li>শেষ লাইনে সিদ্ধান্ত স্পষ্ট করে লেখো।</li></ul></div>
+<div class="guidecard"><h4>⏱️ সময় বণ্টন</h4><ul><li>একটা CQ-তে সর্বোচ্চ ২০–২২ মিনিট।</li><li>প্রথম ৫ মিনিট সব প্রশ্ন পড়ে সহজগুলো বেছে নাও।</li><li>আটকে গেলে ছেড়ে পরেরটায় যাও, শেষে ফিরে আসো।</li><li>শেষ ১০ মিনিট শুধু মিলিয়ে দেখার জন্য রাখো।</li></ul></div>
+<div class="guidecard"><h4>⚠️ সাধারণ ভুল</h4><ul><li>উদ্দীপক না পড়ে মুখস্থ উত্তর বসানো।</li><li>একক ও চিহ্ন ভুল — এতেই নম্বর কাটে।</li><li>কাটাকাটি ও অস্পষ্ট হাতের লেখা।</li><li>এক প্রশ্নে অতিরিক্ত সময় দিয়ে শেষেরটা ছেড়ে দেওয়া।</li></ul></div>
+</div>
+<p class="prepnote">খাতায় লেখার সময়: প্রশ্ন নম্বর স্পষ্ট করে লেখো, প্রতিটি অংশ (ক/খ/গ/ঘ) আলাদা অনুচ্ছেদে, গুরুত্বপূর্ণ ফলাফলের নিচে দাগ দাও।</p>
+
+</div>
+<div class="preppanel" id="spanel-stopper" hidden>
+<h3 style="margin:6px 0">🏆 বোর্ড ভালো ছাত্রদের রুটিন</h3>
+
+<p class="prepnote">এটা একটা উদাহরণ রুটিন — টপারদের সাধারণ অভ্যাস থেকে সাজানো। নিজের স্কুল/কলেজের সময় অনুযায়ী বদলে নাও; ঘুম আর বিশ্রাম বাদ দিয়ে রুটিন হয় না।</p>
+<table class="routinetable">
+<tr><th>সময়</th><th>কাজ</th><th>কৌশল</th></tr>
+<tr><td>ভোর ৫:৩০–৭:০০</td><td>কঠিন বিষয় (গণিত/পদার্থ)</td><td>মাথা সবচেয়ে সতেজ — নতুন অধ্যায় বা অঙ্ক অনুশীলন</td></tr>
+<tr><td>সকাল–দুপুর</td><td>স্কুল/কলেজ + ক্লাস নোট</td><td>ক্লাসেই বুঝে নাও, বাসায় এসে শুধু ঝালাই</td></tr>
+<tr><td>বিকেল ৪:০০–৫:৩০</td><td>সেদিনের পড়া রিভিশন</td><td>২৪ ঘণ্টার মধ্যে রিভিশন দিলে মনে থাকে অনেক বেশি</td></tr>
+<tr><td>সন্ধ্যা ৬:৩০–৮:০০</td><td>দ্বিতীয় বিষয় + CQ লেখা</td><td>খাতায় সময় ধরে লেখো, শুধু পড়ে যেও না</td></tr>
+<tr><td>রাত ৮:৩০–১০:০০</td><td>MCQ অনুশীলন + ভুলের খাতা</td><td>ভুলগুলো আলাদা খাতায় লিখে রাখো, সপ্তাহে একবার দেখো</td></tr>
+<tr><td>রাত ১০:৩০</td><td>ঘুম</td><td>৬–৭ ঘণ্টা ঘুম ছাড়া স্মৃতি জমে না</td></tr>
+</table>
+<div class="guidegrid">
+<div class="guidecard"><h4>🔁 রিভিশনের নিয়ম (১-৩-৭-৩০)</h4><ul><li>নতুন অধ্যায়: ১ দিন, ৩ দিন, ৭ দিন, ৩০ দিন পর আবার দেখো।</li><li>প্রতিবার সময় কম লাগবে, মনে থাকবে বেশি।</li><li>নিচের রিভিশন ট্র্যাকারে টিক দিয়ে রাখো।</li></ul></div>
+<div class="guidecard"><h4>📓 ভুলের খাতা</h4><ul><li>মডেল টেস্টে ভুল হলেই কারণসহ লিখে রাখো।</li><li>পরীক্ষার আগের সপ্তাহে শুধু এই খাতাটাই পড়ো।</li></ul></div>
+<div class="guidecard"><h4>📵 মনোযোগ</h4><ul><li>পড়ার সময় ফোন অন্য ঘরে বা সাইলেন্ট।</li><li>২৫ মিনিট পড়া + ৫ মিনিট বিরতি (Pomodoro)।</li></ul></div>
+<div class="guidecard"><h4>🗓️ সাপ্তাহিক ছক</h4><ul><li>প্রতিদিন অন্তত ২টা বিষয়, একটা কঠিন একটা সহজ।</li><li>শুক্রবার: সাপ্তাহিক মডেল টেস্ট + ভুল বিশ্লেষণ।</li></ul></div>
+</div>
+
+</div>
+<div class="preppanel" id="spanel-spdf" hidden>
+<h3 style="margin:6px 0">📄 বিষয়ভিত্তিক নোট শিট (PDF/PNG)</h3>
+<p class="prepnote">বিষয় বাছলেই সূত্র ও মূল পয়েন্টের নোট শিট তৈরি হবে — ছবি (PNG) ডাউনলোড করে রাখতে পারো, অথবা প্রিন্ট করে PDF সেভ করতে পারো।</p>
+<div class="prepgrid"><label>বিষয় বাছো<select id="sscPdfSel"></select></label></div>
+<div id="sscPdfBox"></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="sscPdfPng">⬇️ নোট শিট PNG ডাউনলোড</button>
+<button type="button" class="prepbtn ghost" id="sscPdfPrint">🖨️ প্রিন্ট / PDF সেভ</button>
+</div>
+<canvas id="sscPdfCanvas" width="1080" height="1350" hidden></canvas>
+</div>
+<div class="preppanel" id="spanel-scount" hidden>
+<h3 style="margin:6px 0">⏳ পরীক্ষার কাউন্টডাউন ও রিভিশন ট্র্যাকার</h3>
+<p class="prepnote">তোমার পরীক্ষার তারিখ বসাও — কত দিন বাকি আর প্রতিদিন কয়টা অধ্যায় রিভিশন দিলে শেষ হবে, হিসাব করে দেব। তারিখ এই ডিভাইসেই সেভ থাকবে।</p>
+<div class="prepgrid"><label>পরীক্ষার তারিখ<input type="date" id="sscExamDate"></label></div>
+<div id="sscCountBox"></div>
+<h4 style="margin:16px 0 4px">🔁 রিভিশন ট্র্যাকার — বিষয় বাছো</h4>
+<div class="prepgrid"><label>বিষয়<select id="sscRevSel"></select></label></div>
+<div id="sscRevBox"></div>
+</div>
+
+
+<div class="preppanel" id="spanel-sbattle" hidden>
+<h3 style="margin:6px 0">⚔️ অধ্যায় প্রশ্নের লড়াই খেলা</h3>
+<p class="prepnote">বিষয় বেছে বটের সঙ্গে ১০ প্রশ্নের লড়াই — তুমি ঠিক উত্তর দিলে পয়েন্ট, বটও নিজের মতো উত্তর দেয়। কে জেতে দেখা যাক!</p>
+<div class="prepgrid"><label>বিষয়<select id="sscBattleSel"></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscBattleStart">⚔️ ব্যাটল শুরু</button>
+<button type="button" class="prepbtn ghost" id="sscKobitaStart">📚 বাংলা কবিতা-গল্প কুইজ</button></div>
+<div id="sscBattleBox"></div>
+</div>
+<div class="preppanel" id="spanel-sflash" hidden>
+<h3 style="margin:6px 0">🃏 সূত্র কার্ড উল্টে সূত্র শেখা</h3>
+<p class="prepnote">কার্ডে চাপ দিলে উত্তর উল্টে দেখাবে। জানলে “জানি”, না জানলে “জানি না” — শেষে স্কোর।</p>
+<div class="prepgrid"><label>বিষয়<select id="sscFlashSel"></select></label></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscFlashStart">🃏 খেলা শুরু</button></div>
+<div id="sscFlashBox"></div>
+<h4 style="margin:18px 0 4px">🎤 প্র্যাকটিক্যাল ভাইভা প্রস্তুতি</h4>
+<p class="prepnote">ভাইভায় সাধারণত যা জিজ্ঞেস করা হয় — কার্ড উল্টে উত্তর মিলিয়ে নাও।</p>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="sscVivaStart">🎤 ভাইভা প্রশ্ন দেখাও</button></div>
+<div id="sscVivaBox"></div>
+</div>
+<div class="preppanel" id="spanel-sweak" hidden>
+<h3 style="margin:6px 0">🎯 দুর্বল অধ্যায় ট্র্যাকার</h3>
+<p class="prepnote">যে অধ্যায়ে দুর্বল, চিহ্নিত করে রাখো — রিভিশনের সময় আগে এগুলোই ধরবে।</p>
+<div class="prepgrid"><label>বিষয়<select id="sscWeakSel"></select></label></div>
+<div id="sscWeakBox"></div>
+<h4 style="margin:18px 0 4px">🔥 রিভিশন স্ট্রিক</h4>
+<div id="sscStreakBox"></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscStreakBtn">✅ আজ রিভিশন দিয়েছি</button></div>
+<h4 style="margin:18px 0 4px">⏱️ স্টাডি টাইমার ও লিডারবোর্ড</h4>
+<p class="prepnote">২৫ মিনিট ফোকাস সেশন শেষ হলে এই ডিভাইসের লিডারবোর্ডে মিনিট জমা হবে।</p>
+<div class="modeltimer" id="sscStudyClock">২৫:০০</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscStudyStart">▶️ ফোকাস শুরু</button>
+<button type="button" class="prepbtn ghost" id="sscStudyReset">↺ রিসেট</button></div>
+<div id="sscStudyLb"></div>
+</div>
+<div class="preppanel" id="spanel-swriting" hidden>
+<h3 style="margin:6px 0">📝 CQ কমন টপিক তালিকা</h3>
+<p class="prepnote">গুরুত্ব অনুযায়ী সাজানো সাধারণ তালিকা — কোনো বোর্ডের অফিসিয়াল কমন নয়, পুরো সিলেবাসই পড়তে হবে।</p>
+<div id="sscCqCommonBox"></div>
+<h4 style="margin:18px 0 4px">✍️ English Paragraph / Essay ব্যাংক</h4>
+<p class="prepnote">বিষয়ে চাপ দিলে পয়েন্ট আকারে কাঠামো পাবে — নিজের ভাষায় সাজিয়ে লেখো, হুবহু মুখস্থ নয়।</p>
+<div id="sscWritingBox"></div>
+</div>
+<div class="preppanel" id="spanel-ssolve" hidden>
+<h3 style="margin:6px 0">🎬 বোর্ড প্রশ্ন সলভ ভিডিও</h3>
+<p class="prepnote">বিষয় অনুযায়ী বোর্ড প্রশ্ন সলভ ক্লাসের লিংক — সব চ্যানেলেরটা একসঙ্গে (YouTube, ফ্রি)।</p>
+<div id="sscSolveBox"></div>
+<h4 style="margin:18px 0 4px">🧮 গণিতের সহজ ট্রিক ভিডিও</h4>
+<div id="sscShortcutVidBox"></div>
+<h4 style="margin:18px 0 4px">🖼️ নোট শেয়ার গ্যালারি</h4>
+<p class="prepnote">নিজের হাতে লেখা নোটের ছবি যোগ করো — শুধু এই ডিভাইসে দেখাবে। বন্ধুদের পাঠাতে ছবিটা ডাউনলোড/স্ক্রিনশট করে শেয়ার করো, অথবা নিচের বাটনে সাইটের লিংক পাঠাও।</p>
+<div class="prepbtns"><label class="prepbtn ghost" style="display:inline-flex;align-items:center;cursor:pointer">📷 হাতে লেখা নোটের ছবি যোগ করো
+<input id="sscNoteUpload" type="file" accept="image/*" multiple hidden></label>
+<a class="prepbtn ghost" id="sscNoteShare" target="_blank" rel="noopener" style="text-decoration:none">💬 WhatsApp-এ সাইট শেয়ার</a></div>
+<div class="campusgrid" id="sscNoteGallery"></div>
+<h4 style="margin:18px 0 4px">🎫 পরীক্ষার আসন পরিকল্পনা (Seat Plan) চেক</h4>
+<p class="prepnote">আসন পরিকল্পনা বোর্ড/স্কুল-কলেজের নোটিশ ও প্রবেশপত্রেই থাকে — এখানে কেন্দ্রের তথ্য সেভ করে রাখো, পরীক্ষার দিন ভুল হবে না।</p>
+<div class="prepgrid">
+<label>পরীক্ষা কেন্দ্রের নাম<input type="text" id="sscSeatCentre" placeholder="যেমন: রাজশাহী কলেজ"></label>
+<label>রুম / ভবন<input type="text" id="sscSeatRoom" placeholder="যেমন: ভবন-২, রুম ৩০৫"></label>
+<label>রোল নম্বর<input type="text" id="sscSeatRoll" placeholder="তোমার রোল"></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscSeatSave">💾 আসনের তথ্য সেভ করো</button></div>
+<div id="sscSeatOut"></div>
+<ul class="checklist">
+<li>প্রবেশপত্রে কেন্দ্রের নাম ও ঠিকানা মিলিয়ে নাও</li>
+<li>পরীক্ষার আগের দিন কেন্দ্র চিনে আসো, রুম নম্বর দেখে নাও</li>
+<li>আসন পরিকল্পনা বোর্ডের ওয়েবসাইট/প্রতিষ্ঠানের নোটিশ বোর্ডে প্রকাশিত হয়</li>
+<li>পরীক্ষার দিন অন্তত ১ ঘণ্টা আগে কেন্দ্রে পৌঁছাও</li>
+</ul>
+</div>
+<div class="preppanel" id="spanel-sroom" hidden>
+<h3 style="margin:6px 0">🤝 গ্রুপ স্টাডি রুম ও ডাউট সলভার</h3>
+<div class="guidegrid">
+<div class="guidecard"><h4>💬 AI ডাউট সলভার — Rei-কে জিজ্ঞেস করো</h4>
+<p>যেকোনো অধ্যায়ের doubt ভর্তি আড্ডা চ্যাটে লিখলেই Rei উত্তর দেবে — সূত্র, ধাপে ধাপে সমাধানসহ।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscDoubtBtn">💬 চ্যাটে doubt জিজ্ঞেস করো</button></div></div>
+<div class="guidecard"><h4>👥 গ্রুপ স্টাডি রুম</h4>
+<p>বন্ধুদের সঙ্গে একই সময়ে পড়ো: সবাই এই পেজের স্টাডি টাইমার চালু করে পড়া শুরু করো, শেষে আড্ডা চ্যাটে স্কোর জানাও।</p>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="sscRoomInvite">🔗 বন্ধুদের আমন্ত্রণ লিংক কপি</button></div>
+<p class="prepnote" id="sscRoomMsg" role="status"></p></div>
+<div class="guidecard"><h4>👨‍👩‍👧 অভিভাবক অগ্রগতি রিপোর্ট</h4>
+<p>সিলেবাস, রিভিশন আর স্ট্রিক মিলিয়ে একটা রিপোর্ট বানিয়ে দিই — WhatsApp-এ অভিভাবককে পাঠাতে পারো।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscReportBtn">📋 রিপোর্ট বানাও</button></div>
+<div id="sscReportBox"></div></div>
+<div class="guidecard"><h4>📴 অফলাইন PDF প্যাক</h4>
+<p>সব বিষয়ের নোট শিট একসঙ্গে প্রিন্ট/PDF করে অফলাইনে রাখো। নেট ছাড়া পড়তে সাইটটা অ্যাপ হিসেবে ইনস্টলও করে রাখতে পারো।</p>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscOfflinePack">📄 সব নোট একসঙ্গে PDF/প্রিন্ট</button></div>
+<div id="sscPackBox"></div></div>
+</div>
+</div>
+
+<div class="preppanel" id="spanel-sroad" hidden>
+<h3 style="margin:6px 0">🛣️ SSC থেকে বিশ্ববিদ্যালয় ভর্তি রোডম্যাপ</h3>
+<div class="road">
+<div class="step"><span class="when">SSC — ভিত গড়ো</span><br>গণিত, বিজ্ঞান আর English-এর ভিত শক্ত করো। GPA ভালো হলে HSC-তে ভালো কলেজ ও গ্রুপ বেছে নেওয়া সহজ।</div>
+<div class="step"><span class="when">HSC গ্রুপ বাছাই</span><br>ডাক্তার/ইঞ্জিনিয়ার হতে চাইলে বিজ্ঞান, ব্যবসায় আগ্রহ থাকলে ব্যবসায় শিক্ষা, মানবিকেও ঢাবিসহ সব বিশ্ববিদ্যালয়ের দরজা খোলা।</div>
+<div class="step"><span class="when">HSC দুই বছর</span><br>বোর্ড বইয়ের ধারণা পরিষ্কার রাখো — ভর্তি পরীক্ষার প্রশ্নও এখান থেকেই আসে। এই সাইটের HSC মোডে কোন অধ্যায় শেষ হলো ব্যবহার করো।</div>
+<div class="step"><span class="when">HSC-র পর</span><br>লক্ষ্য অনুযায়ী প্রস্তুতি: মেডিকেলে জীববিজ্ঞান, প্রকৌশলে গণিত-পদার্থ, মানবিকে বাংলা-English-GK।</div>
+<div class="step"><span class="when">আবেদনের মৌসুম</span><br>এই সাইটের ভর্তি মোডে সব বিশ্ববিদ্যালয়ের তারিখ, ফি আর ডেডলাইন পাবে।</div>
+</div>
+</div>
+
+</section>
+
+<section id="schoolSec" aria-labelledby="schoolH">
+<h2 id="schoolH">🏫 SSC / HSC এক্সট্রা</h2>
+<p class="sub">ঘড়ি ধরে পরীক্ষা, গুরুত্বপূর্ণ অধ্যায়, হাতে লেখা নোট, গণিতের সহজ ট্রিক, গ্রামার, সাহিত্য, ICT আর ব্যবহারিক খাতার নিয়ম।</p>
+<div class="preptabs" role="tablist" aria-label="SSC HSC এক্সট্রা টুল">
+<button type="button" class="preptab" data-kpanel="model" aria-selected="true">⏱️ ঘড়ি ধরে পরীক্ষা</button>
+<button type="button" class="preptab" data-kpanel="suggest" aria-selected="false">⭐ গুরুত্বপূর্ণ অধ্যায়</button>
+<button type="button" class="preptab" data-kpanel="notes" aria-selected="false">🖼️ হাতে লেখা নোট গ্যালারি</button>
+<button type="button" class="preptab" data-kpanel="shortcut" aria-selected="false">🧮 গণিতের সহজ ট্রিক</button>
+<button type="button" class="preptab" data-kpanel="grammar" aria-selected="false">📘 ইংরেজি ব্যাকরণ Daily</button>
+<button type="button" class="preptab" data-kpanel="sahitto" aria-selected="false">📚 বাংলা গল্প-কবিতা খেলা</button>
+<button type="button" class="preptab" data-kpanel="ict" aria-selected="false">💻 ICT প্রশ্ন অনুশীলন</button>
+<button type="button" class="preptab" data-kpanel="practical" aria-selected="false">🧪 প্র্যাকটিক্যাল খাতা গাইড</button>
+</div>
+<div class="preppanel" id="kpanel-model">
+<p class="prepnote">বোর্ড পরীক্ষার মতো সময় ধরে মডেল টেস্ট দাও। সময় শেষ হলে এখানেই জানিয়ে দেবে।</p>
+<div class="prepgrid">
+<label>পরীক্ষার ধরন<select id="modelKind">
+<option value="180">সৃজনশীল (CQ) — ২ ঘণ্টা ৩০ মিনিট + MCQ ৩০ মিনিট = ৩ ঘণ্টা</option>
+<option value="150">শুধু CQ — ২ ঘণ্টা ৩০ মিনিট</option>
+<option value="30">শুধু MCQ — ৩০ মিনিট</option>
+<option value="60">১ ঘণ্টার মডেল টেস্ট</option>
+<option value="25">২৫ মিনিট ফোকাস সেশন</option>
+</select></label>
+</div>
+<div class="modeltimer" id="modelClock">০৩:০০:০০</div>
+<div class="prepbar"><span id="modelBar" style="width:0%"></span></div>
+<p class="prepnote" id="modelMsg">শুরু চাপলেই টাইমার চলবে। মাঝে বিরতি নিতে পারো।</p>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="modelStart">▶️ শুরু</button>
+<button type="button" class="prepbtn ghost" id="modelPause" disabled>⏸️ বিরতি</button>
+<button type="button" class="prepbtn ghost" id="modelReset">↺ রিসেট</button>
+</div>
+</div>
+<div class="preppanel" id="kpanel-suggest" hidden>
+<p class="prepnote">সাধারণ গুরুত্ব অনুযায়ী সাজানো — কোনো বোর্ডের অফিসিয়াল সাজেশন নয়, পুরো সিলেবাসই পড়তে হবে। ⭐⭐⭐ = সবচেয়ে বেশি গুরুত্ব দাও।</p>
+<div id="suggestBox"></div>
+</div>
+<div class="preppanel" id="kpanel-notes" hidden>
+<p class="prepnote">নিচের নোট কার্ডগুলো ডাউনলোড করে রাখতে পারো। নিজের হাতে লেখা নোটের ছবি যোগ করলে শুধু এই ডিভাইসেই দেখাবে — কোথাও আপলোড হয় না।</p>
+<div class="prepbtns" id="noteCardBtns"></div>
+<canvas class="postercanvas" id="noteCanvas" width="1080" height="1350" aria-label="হাতে লেখা নোট কার্ড"></canvas>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="noteDownload">⬇️ নোট কার্ড PNG ডাউনলোড</button>
+<label class="prepbtn ghost" style="display:inline-flex;align-items:center;cursor:pointer">📷 নিজের নোটের ছবি যোগ করো
+<input id="noteUpload" type="file" accept="image/*" multiple hidden></label>
+</div>
+<div class="campusgrid" id="noteGallery"></div>
+</div>
+<div class="preppanel" id="kpanel-shortcut" hidden>
+<p class="prepnote">পরীক্ষায় সময় বাঁচানোর শর্টকাট — তবে আগে মূল নিয়ম বুঝে নাও, শর্টকাট ভুল জায়গায় বসালে নম্বর যাবে।</p>
+<div id="shortcutBox"></div>
+</div>
+<div class="preppanel" id="kpanel-grammar" hidden>
+<div id="grammarBox"></div>
+<div class="prepbtns"><button type="button" class="prepbtn ghost" id="grammarNext">আরেকটি নিয়ম দেখাও</button></div>
+</div>
+<div class="preppanel" id="kpanel-sahitto" hidden>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sahittoStart">▶️ সাহিত্য কুইজ শুরু (১০টি)</button></div>
+<div id="sahittoBox"></div>
+</div>
+<div class="preppanel" id="kpanel-ict" hidden>
+<div class="prepbtns"><button type="button" class="prepbtn" id="ictStart">▶️ ICT প্রশ্ন অনুশীলন শুরু (১০টি)</button></div>
+<div id="ictBox"></div>
+</div>
+<div class="preppanel" id="kpanel-practical" hidden>
+<div id="practicalBox"></div>
+</div>
+</section>
+
 
 <section class="block today" id="todaySec" aria-labelledby="todayH">
 <details class="todaydetails"><summary><span id="todayH">📌 আজকের আপডেট</span><span class="todaydate">২৬ ডিসেম্বর ২০২৬</span><span class="chev" aria-hidden="true">›</span></summary>
@@ -1822,7 +2706,7 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 </div>
 
 <div class="preppanel" id="ppanel-daily" role="tabpanel" aria-labelledby="ptab-daily">
-<h3 style="margin:6px 0">📝 আজকের কুইজ — ১০ প্রশ্ন</h3>
+<h3 style="margin:6px 0">📝 আজকের প্রশ্ন খেলা — ১০ প্রশ্ন</h3>
 <p class="note" style="margin-top:0">প্রতিদিন নতুন সেট (তারিখ অনুযায়ী বাছাই)। শেষে নাম দিয়ে স্কোর লিডারবোর্ডে তোলো — বন্ধুরা একই ফোনে খেললে সবার স্কোর একসঙ্গে দেখা যাবে।</p>
 <form class="prepform" id="dailyForm">
 <label>কোন ইউনিটের প্রশ্ন?<select id="dailyUnit">
@@ -2031,7 +2915,7 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 <button type="button" class="preptab" role="tab" aria-selected="false" data-tpanel="tpanel-scholar">🎓 বৃত্তি</button>
 <button type="button" class="preptab" role="tab" aria-selected="false" data-tpanel="tpanel-cut">📊 কাট মার্ক ও প্রতিযোগিতা</button>
 <button type="button" class="preptab" role="tab" aria-selected="false" data-tpanel="tpanel-written">✍️ লিখিত অনুশীলন</button>
-<button type="button" class="preptab" role="tab" aria-selected="false" data-tpanel="tpanel-vocab">📖 দৈনিক ভোকাবুলারি</button>
+<button type="button" class="preptab" role="tab" aria-selected="false" data-tpanel="tpanel-vocab">📖 দৈনিক ইংরেজি শব্দ শেখা</button>
 </div>
 
 <div class="preppanel" id="tpanel-formula">
@@ -2223,204 +3107,6 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 </div>
 </section>
 
-
-<section class="block" id="hscSec" aria-labelledby="hscH">
-<div class="sechead"><h2 id="hscH">🎒 HSC ২৭–২৮ কর্নার</h2><p>রুটিন ও সিলেবাস ট্র্যাকার · অধ্যায়ভিত্তিক অনুশীলন · বোর্ড-ধাঁচের প্রশ্ন · রোডম্যাপ · GPA টার্গেট</p></div>
-<div class="preptabs" role="tablist" aria-label="HSC কর্নারের অংশ">
-<button type="button" class="preptab" role="tab" aria-selected="true" data-hpanel="hpanel-syllabus">📚 সিলেবাস ট্র্যাকার</button>
-<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-routine">🗓️ সাপ্তাহিক রুটিন</button>
-<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-cq">✍️ অধ্যায় CQ/MCQ</button>
-<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-road">🛣️ আগাম ভর্তি রোডম্যাপ</button>
-<button type="button" class="preptab" role="tab" aria-selected="false" data-hpanel="hpanel-gpatarget">🎯 GPA টার্গেট</button>
-</div>
-
-<div class="preppanel" id="hpanel-syllabus">
-<h3 style="margin:6px 0">📚 সিলেবাস ট্র্যাকার</h3>
-<p class="note" style="margin-top:0">বিষয় বেছে অধ্যায় শেষ হলেই টিক দাও — অগ্রগতি এই ডিভাইসেই মনে থাকবে।</p>
-<form class="prepform" id="syllabusForm">
-<label>বিষয়<select id="syllabusSubject"></select></label>
-</form>
-<div id="syllabusOut"></div>
-</div>
-
-<div class="preppanel" id="hpanel-routine" hidden>
-<h3 style="margin:6px 0">🗓️ সাপ্তাহিক পড়ার রুটিন</h3>
-<p class="note" style="margin-top:0">নিজের কলেজ/কোচিংয়ের সময় অনুযায়ী রুটিন বানাও — এই ডিভাইসেই সেভ থাকবে।</p>
-<form class="prepform" id="routineForm">
-<label>বার<select id="routineDay"></select></label>
-<label>বিষয়<input type="text" id="routineSubject" maxlength="40" placeholder="যেমন: পদার্থ ১ম"></label>
-<label>সময়<input type="text" id="routineTime" maxlength="30" placeholder="যেমন: সন্ধ্যা ৭টা–৮:৩০"></label>
-<button class="btn" type="submit">➕ রুটিনে যোগ করো</button>
-</form>
-<div id="routineOut"></div>
-</div>
-
-<div class="preppanel" id="hpanel-cq" hidden>
-<h3 style="margin:6px 0">✍️ অধ্যায়ভিত্তিক CQ ও বোর্ড-ধাঁচের MCQ</h3>
-<p class="note" style="margin-top:0">সৃজনশীল প্রশ্ন (CQ) আর বোর্ড-ধাঁচের MCQ — সবই নিজস্ব তৈরি অনুশীলনী প্রশ্ন, কোনো বোর্ডের হুবহু প্রশ্ন নয়।</p>
-<form class="prepform" id="cqForm">
-<label>সৃজনশীল প্রশ্ন বাছো<select id="cqSelect"></select></label>
-</form>
-<div id="cqOut"></div>
-<h4 style="margin:16px 0 4px">📝 বোর্ড-ধাঁচের MCQ সেট (১০টি)</h4>
-<form class="prepform" id="boardForm">
-<label>ইউনিট/বিষয়<select id="boardUnit">
-<option value="mixed">🌐 সব ইউনিট মিশ্র</option>
-<option value="science">🔬 বিজ্ঞান</option>
-<option value="engineering">⚙️ প্রকৌশল</option>
-<option value="medical">🩺 মেডিকেল ও কৃষি</option>
-<option value="humanities">🏛️ মানবিক</option>
-<option value="business">💼 ব্যবসায় শিক্ষা</option>
-</select></label>
-<button class="btn" type="button" id="boardMcqBtn">▶️ MCQ সেট শুরু করো</button>
-</form>
-<div id="boardOut"></div>
-</div>
-
-<div class="preppanel" id="hpanel-road" hidden>
-<h3 style="margin:6px 0">🛣️ আগাম ভর্তি রোডম্যাপ (HSC থেকে বিশ্ববিদ্যালয়)</h3>
-<div class="road">
-<div class="step"><span class="when">এখন — ভিত গড়ো</span><br>বোর্ড বইয়ের ধারণা পরিষ্কার করো, অধ্যায় শেষ করে সিলেবাস ট্র্যাকারে টিক দাও। ভর্তি পরীক্ষার প্রশ্নও বোর্ড বই থেকেই আসে।</div>
-<div class="step"><span class="when">কলেজ পরীক্ষার ফাঁকে</span><br>সাপ্তাহিক রুটিনে প্রতিদিন অন্তত একটা বিষয়ের MCQ অনুশীলন রাখো; ইংরেজি ভোকাবুলারি প্রতিদিন ১০টি।</div>
-<div class="step"><span class="when">টেস্ট পরীক্ষার আগে</span><br>পুরো সিলেবাস একবার শেষ করে মডেল টেস্ট দাও, দুর্বল টপিকের তালিকা বানাও।</div>
-<div class="step"><span class="when">HSC পরীক্ষা</span><br>GPA-ই ভর্তির যোগ্যতার ভিত্তি — বোর্ড পরীক্ষাকে সর্বোচ্চ গুরুত্ব দাও।</div>
-<div class="step"><span class="when">HSC-র পরপরই</span><br>লক্ষ্য বিশ্ববিদ্যালয়ের ইউনিট অনুযায়ী বিষয়ভিত্তিক প্রস্তুতি: মেডিকেল/কৃষিতে জীববিজ্ঞান, প্রকৌশলে গণিত-পদার্থ, মানবিকে বাংলা-ইংরেজি-GK।</div>
-<div class="step"><span class="when">আবেদনের মৌসুম</span><br>এই পেজেই সব বিশ্ববিদ্যালয়ের আবেদনের তারিখ, ফি আর পরীক্ষার তারিখ পাবে — ডেডলাইন নোটিফিকেশন চালু করে রাখো।</div>
-<div class="step"><span class="when">পরীক্ষার আগের সপ্তাহ</span><br>শেষ ৭ দিনের রিভিশন প্ল্যান টুল দিয়ে দিনভিত্তিক পরিকল্পনা বানাও, মক টেস্টে গতি যাচাই করো।</div>
-</div>
-<p class="note">তারিখগুলো প্রতি বছর বদলায় — অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত। এই রোডম্যাপটা ধাপ বোঝার জন্য।</p>
-</div>
-
-<div class="preppanel" id="hpanel-gpatarget" hidden>
-<h3 style="margin:6px 0">🎯 GPA টার্গেট ক্যালকুলেটর</h3>
-<p class="note" style="margin-top:0">লক্ষ্য GPA পেতে বাকি বিষয়গুলোতে গড়ে কত লাগবে, হিসাব করে দেখো।</p>
-<form class="prepform" id="gpaTargetForm">
-<label>লক্ষ্য GPA<input type="number" id="gtTarget" step="0.01" min="0" max="5" placeholder="যেমন 5.00" required></label>
-<label>মোট বিষয়<input type="number" id="gtTotal" step="1" min="1" max="20" placeholder="যেমন 7" required></label>
-<label>শেষ হওয়া বিষয়<input type="number" id="gtDoneCount" step="1" min="0" max="20" placeholder="যেমন 3" required></label>
-<label>শেষ হওয়া বিষয়ে মোট পয়েন্ট<input type="number" id="gtDonePoints" step="0.5" min="0" placeholder="যেমন 14.5" required></label>
-<button class="btn" type="submit">🎯 হিসাব করো</button>
-</form>
-<div id="gtOut"></div>
-</div>
-</section>
-
-<section id="sscSec" aria-labelledby="sscH">
-<h2 id="sscH">📗 SSC কর্নার</h2>
-<p class="sub">SSC পরীক্ষার্থীদের জন্য — সিলেবাস ট্র্যাকার, রুটিন, অধ্যায় অনুশীলন, বোর্ড-স্টাইল প্রশ্ন আর GPA টার্গেট।</p>
-<div class="preptabs" role="tablist" aria-label="SSC টুল">
-<button type="button" class="preptab" data-spanel="ssyllabus" aria-selected="true">📚 সিলেবাস ট্র্যাকার</button>
-<button type="button" class="preptab" data-spanel="sroutine" aria-selected="false">🗓️ সাপ্তাহিক রুটিন</button>
-<button type="button" class="preptab" data-spanel="spractice" aria-selected="false">✍️ অধ্যায় CQ/MCQ</button>
-<button type="button" class="preptab" data-spanel="sboard" aria-selected="false">📄 বোর্ড প্রশ্ন ব্যাংক</button>
-<button type="button" class="preptab" data-spanel="sgpa" aria-selected="false">🎯 GPA টার্গেট</button>
-</div>
-<div class="preppanel" id="spanel-ssyllabus">
-<p class="prepnote">অধ্যায় শেষ হলে টিক দাও — অগ্রগতি এই ডিভাইসে সেভ থাকে। তালিকা সাধারণ SSC সিলেবাস অনুযায়ী; নিজের বোর্ড/স্কুলের সিলেবাসের সঙ্গে মিলিয়ে নাও।</p>
-<div id="sscSyllabusBox"></div>
-</div>
-<div class="preppanel" id="spanel-sroutine" hidden>
-<div class="prepgrid">
-<label>দিন<select id="sscRoutDay"><option>শনিবার</option><option>রবিবার</option><option>সোমবার</option><option>মঙ্গলবার</option><option>বুধবার</option><option>বৃহস্পতিবার</option><option>শুক্রবার</option></select></label>
-<label>বিষয়<input id="sscRoutSub" type="text" placeholder="যেমন: গণিত"></label>
-<label>সময়<input id="sscRoutTime" type="text" placeholder="যেমন: সন্ধ্যা ৭–৮টা"></label>
-</div>
-<div class="prepbtns"><button type="button" class="prepbtn" id="sscRoutAdd">➕ রুটিনে যোগ করো</button></div>
-<div id="sscRoutOut"></div>
-</div>
-<div class="preppanel" id="spanel-spractice" hidden>
-<label>সৃজনশীল (CQ) অনুশীলন বাছো<select id="sscCqSel"></select></label>
-<div id="sscCqOut"></div>
-<p class="prepnote">CQ নম্বর: জ্ঞান ১ + অনুধাবন ২ + প্রয়োগ ৩ + উচ্চতর দক্ষতা ৪ = ১০।</p>
-<div class="prepbtns"><button type="button" class="prepbtn" id="sscMcqStart">▶️ অধ্যায় MCQ শুরু (১০টি)</button></div>
-<div id="sscMcqBox"></div>
-</div>
-<div class="preppanel" id="spanel-sboard" hidden>
-<p class="prepnote">বোর্ডের হুবহু প্রশ্ন কপিরাইটের কারণে দেওয়া হয় না — নিচে বোর্ড-স্টাইলে সাইটে বানানো অনুশীলনী। আসল বোর্ড প্রশ্নের জন্য নিজের বোর্ডের অফিসিয়াল ওয়েবসাইট দেখো।</p>
-<div class="prepbtns"><button type="button" class="prepbtn" id="sscBoardStart">▶️ বোর্ড-স্টাইল MCQ সেট (২৫টি)</button></div>
-<div id="sscBoardBox"></div>
-</div>
-<div class="preppanel" id="spanel-sgpa" hidden>
-<div class="prepgrid">
-<label>টার্গেট GPA<input id="sscGpaTarget" type="number" step="0.01" min="0" max="5" value="5.00"></label>
-<label>মোট বিষয়<input id="sscGpaTotal" type="number" min="1" max="20" value="9"></label>
-<label>শেষ হওয়া বিষয়<input id="sscGpaDone" type="number" min="0" max="20" value="0"></label>
-<label>পাওয়া মোট গ্রেড পয়েন্ট<input id="sscGpaPoints" type="number" step="0.5" min="0" value="0"></label>
-</div>
-<div class="prepbtns"><button type="button" class="prepbtn" id="sscGpaCalc">হিসাব করো</button></div>
-<div id="sscGpaOut"></div>
-<p class="prepnote">চতুর্থ বিষয়ের বোর্ড নিয়ম এখানে ধরা হয়নি — অফিসিয়াল ফলই চূড়ান্ত।</p>
-</div>
-</section>
-
-<section id="schoolSec" aria-labelledby="schoolH">
-<h2 id="schoolH">🏫 SSC / HSC এক্সট্রা</h2>
-<p class="sub">মডেল টেস্ট টাইমার, সাজেশন অধ্যায়, হ্যান্ড নোট, গণিত শর্টকাট, গ্রামার, সাহিত্য, ICT আর প্র্যাকটিক্যাল গাইড।</p>
-<div class="preptabs" role="tablist" aria-label="SSC HSC এক্সট্রা টুল">
-<button type="button" class="preptab" data-kpanel="model" aria-selected="true">⏱️ মডেল টেস্ট টাইমার</button>
-<button type="button" class="preptab" data-kpanel="suggest" aria-selected="false">⭐ সাজেশন অধ্যায়</button>
-<button type="button" class="preptab" data-kpanel="notes" aria-selected="false">🖼️ হ্যান্ড নোট গ্যালারি</button>
-<button type="button" class="preptab" data-kpanel="shortcut" aria-selected="false">🧮 গণিত শর্টকাট</button>
-<button type="button" class="preptab" data-kpanel="grammar" aria-selected="false">📘 English Grammar Daily</button>
-<button type="button" class="preptab" data-kpanel="sahitto" aria-selected="false">📚 বাংলা সাহিত্য কুইজ</button>
-<button type="button" class="preptab" data-kpanel="ict" aria-selected="false">💻 ICT প্র্যাকটিস</button>
-<button type="button" class="preptab" data-kpanel="practical" aria-selected="false">🧪 প্র্যাকটিক্যাল খাতা গাইড</button>
-</div>
-<div class="preppanel" id="kpanel-model">
-<p class="prepnote">বোর্ড পরীক্ষার মতো সময় ধরে মডেল টেস্ট দাও। সময় শেষ হলে এখানেই জানিয়ে দেবে।</p>
-<div class="prepgrid">
-<label>পরীক্ষার ধরন<select id="modelKind">
-<option value="180">সৃজনশীল (CQ) — ২ ঘণ্টা ৩০ মিনিট + MCQ ৩০ মিনিট = ৩ ঘণ্টা</option>
-<option value="150">শুধু CQ — ২ ঘণ্টা ৩০ মিনিট</option>
-<option value="30">শুধু MCQ — ৩০ মিনিট</option>
-<option value="60">১ ঘণ্টার মডেল টেস্ট</option>
-<option value="25">২৫ মিনিট ফোকাস সেশন</option>
-</select></label>
-</div>
-<div class="modeltimer" id="modelClock">০৩:০০:০০</div>
-<div class="prepbar"><span id="modelBar" style="width:0%"></span></div>
-<p class="prepnote" id="modelMsg">শুরু চাপলেই টাইমার চলবে। মাঝে বিরতি নিতে পারো।</p>
-<div class="prepbtns">
-<button type="button" class="prepbtn" id="modelStart">▶️ শুরু</button>
-<button type="button" class="prepbtn ghost" id="modelPause" disabled>⏸️ বিরতি</button>
-<button type="button" class="prepbtn ghost" id="modelReset">↺ রিসেট</button>
-</div>
-</div>
-<div class="preppanel" id="kpanel-suggest" hidden>
-<p class="prepnote">সাধারণ গুরুত্ব অনুযায়ী সাজানো — কোনো বোর্ডের অফিসিয়াল সাজেশন নয়, পুরো সিলেবাসই পড়তে হবে। ⭐⭐⭐ = সবচেয়ে বেশি গুরুত্ব দাও।</p>
-<div id="suggestBox"></div>
-</div>
-<div class="preppanel" id="kpanel-notes" hidden>
-<p class="prepnote">নিচের নোট কার্ডগুলো ডাউনলোড করে রাখতে পারো। নিজের হ্যান্ড নোটের ছবি যোগ করলে শুধু এই ডিভাইসেই দেখাবে — কোথাও আপলোড হয় না।</p>
-<div class="prepbtns" id="noteCardBtns"></div>
-<canvas class="postercanvas" id="noteCanvas" width="1080" height="1350" aria-label="হ্যান্ড নোট কার্ড"></canvas>
-<div class="prepbtns">
-<button type="button" class="prepbtn" id="noteDownload">⬇️ নোট কার্ড PNG ডাউনলোড</button>
-<label class="prepbtn ghost" style="display:inline-flex;align-items:center;cursor:pointer">📷 নিজের নোটের ছবি যোগ করো
-<input id="noteUpload" type="file" accept="image/*" multiple hidden></label>
-</div>
-<div class="campusgrid" id="noteGallery"></div>
-</div>
-<div class="preppanel" id="kpanel-shortcut" hidden>
-<p class="prepnote">পরীক্ষায় সময় বাঁচানোর শর্টকাট — তবে আগে মূল নিয়ম বুঝে নাও, শর্টকাট ভুল জায়গায় বসালে নম্বর যাবে।</p>
-<div id="shortcutBox"></div>
-</div>
-<div class="preppanel" id="kpanel-grammar" hidden>
-<div id="grammarBox"></div>
-<div class="prepbtns"><button type="button" class="prepbtn ghost" id="grammarNext">আরেকটি নিয়ম দেখাও</button></div>
-</div>
-<div class="preppanel" id="kpanel-sahitto" hidden>
-<div class="prepbtns"><button type="button" class="prepbtn" id="sahittoStart">▶️ সাহিত্য কুইজ শুরু (১০টি)</button></div>
-<div id="sahittoBox"></div>
-</div>
-<div class="preppanel" id="kpanel-ict" hidden>
-<div class="prepbtns"><button type="button" class="prepbtn" id="ictStart">▶️ ICT প্র্যাকটিস শুরু (১০টি)</button></div>
-<div id="ictBox"></div>
-</div>
-<div class="preppanel" id="kpanel-practical" hidden>
-<div id="practicalBox"></div>
-</div>
-</section>
 
 <section class="block" id="faqSec" aria-labelledby="faqH">
 <div class="sechead"><h2 id="faqH">❓ সাধারণ জিজ্ঞাসা</h2><p>অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত</p></div>
@@ -5885,7 +6571,7 @@ var FORTUNES=[
  "পুরনো বন্ধুর খবর পাবে, আর সেই আড্ডা থেকেই একটা দারুণ টিপস মিলবে। ☕",
  "আজ গণিতের ভয় কাটবে — একটা অঙ্ক মিললেই আত্মবিশ্বাস দ্বিগুণ! ➗",
  "মায়ের হাতের খাবার আজ মন ভালো করে দেবে, পড়াও জমবে। 🍚",
- "আজ ইংরেজি ভোকাবুলারি মুখস্থ হবে ঝড়ের গতিতে। 📖",
+ "আজ ইংরেজি ইংরেজি শব্দ শেখা মুখস্থ হবে ঝড়ের গতিতে। 📖",
  "হঠাৎ একটা পুরনো নোট খুঁজে পাবে, যেটা পরীক্ষায় কাজে লাগবে। 🗒️",
  "আজ জীববিজ্ঞানের ছবিগুলো চোখে গেঁথে যাবে। 🧬",
  "বন্ধুর সঙ্গে গ্রুপ স্টাডিতে আজ একটা কঠিন টপিক পরিষ্কার হবে। 👥",
@@ -6254,7 +6940,7 @@ function renderLeaderboard(){
   return b.score-a.score||a.timeSec-b.timeSec||String(b.date).localeCompare(String(a.date));
  }).slice(0,10);
  if(!rows.length){
-  box.innerHTML='<p class="note">এখনো কোনো স্কোর নেই — আজকের কুইজ খেলে প্রথম নামটা তোমারই হোক! 🏆</p>';
+  box.innerHTML='<p class="note">এখনো কোনো স্কোর নেই — আজকের প্রশ্ন খেলা খেলে প্রথম নামটা তোমারই হোক! 🏆</p>';
   return;
  }
  var medals=["🥇","🥈","🥉"];
@@ -6780,7 +7466,7 @@ function battleAnswer(pick){
  fb.innerHTML='<p class="qbexp">'+(pick<0?"⏰ সময় শেষ, "+esc(pname)+"! সঠিক উত্তর: <b>"+esc(q[2][q[3]])+"</b>। ":
   pick===q[3]?"✅ <b>"+esc(pname)+" ঠিক!</b> +১ পয়েন্ট। ":
   "❌ "+esc(pname)+" ভুল। সঠিক উত্তর: <b>"+esc(q[2][q[3]])+"</b>। ")+esc(q[4])+'</p>'+
-  '<div class="prepbtns"><button type="button" class="primary" id="battleNext">'+
+  '<div class="prepbtns"><button type="button" class="primary" class="prepbtn battle-next">'+
   (battle.turn+1>=battle.qs.length?"🏆 ফলাফল দেখো":"পরের পালা →")+'</button></div>';
  $("battleNext").addEventListener("click",function(){
   battle.turn++;battle.locked=false;battleRender();
@@ -7660,7 +8346,13 @@ var HSC_SYLLABUS={
 "জীববিজ্ঞান ১ম":["কোষ ও এর গঠন","কোষ বিভাজন","কোষ রসায়ন","অণুজীব","শৈবাল ও ছত্রাক","ব্রায়োফাইটা ও টেরিডোফাইটা","নগ্নবীজী ও আবৃতবীজী উদ্ভিদ","টিস্যু ও টিস্যুতন্ত্র","উদ্ভিদ শারীরস্থান","জীবপ্রযুক্তি"],
 "বাংলা ১ম":["অপরিচিতা","বিলাসী","আমার পথ","মানব-কল্যাণ","মাসি-পিসি","বায়ান্নর দিনগুলো","রেইনকোট","সোনার তরী","বিদ্রোহী","প্রতিদান"],
 "English":["Reading comprehension","Vocabulary","Grammar: tense","Grammar: right form of verbs","Narration","Modifiers","Connectors","Punctuation","Paragraph writing","Formal letter / email"],
-"ICT":["বিশ্ব ও বাংলাদেশ প্রেক্ষিত","কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস","ওয়েব ডিজাইন ও HTML","প্রোগ্রামিং ভাষা","ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"]
+"ICT":["বিশ্ব ও বাংলাদেশ প্রেক্ষিত","কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস","ওয়েব ডিজাইন ও HTML","প্রোগ্রামিং ভাষা","ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"],
+"উচ্চতর গণিত ২য়":["জটিল সংখ্যা","বহুপদী ও বহুপদী সমীকরণ","কণিক","বিপরীত ত্রিকোণমিতিক ফাংশন","স্থিতিবিদ্যা","সমতলে বস্তুকণার গতি","বিস্তার পরিমাপ ও সম্ভাবনা"],
+"জীববিজ্ঞান ২য়":["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস","প্রাণীর পরিচিতি","মানব শারীরস্থান: পরিপাক ও শোষণ","রক্ত ও সঞ্চালন","শ্বসন ও শ্বাসক্রিয়া","সমন্বয় ও নিয়ন্ত্রণ","জিনতত্ত্ব ও বিবর্তন"],
+"বাংলা ২য়":["ধ্বনি ও বর্ণ","শব্দ গঠন: উপসর্গ, প্রত্যয়, সমাস","বাক্য ও কারক","সন্ধি","পারিভাষিক শব্দ ও অনুবাদ","দিনলিপি, প্রতিবেদন ও পত্র লিখন","ভাব-সম্প্রসারণ ও সারাংশ"],
+"হিসাববিজ্ঞান ১ম":["হিসাববিজ্ঞান পরিচিতি","হিসাবের বইসমূহ","ব্যাংক সমন্বয় বিবরণী","রেওয়ামিল","আর্থিক বিবরণী"],
+"অর্থনীতি ১ম":["মৌলিক অর্থনৈতিক সমস্যা","ভোক্তা ও উৎপাদকের আচরণ","উৎপাদন, উৎপাদন ব্যয় ও আয়","বাজার","শ্রমবাজার"],
+"পৌরনীতি ১ম":["পৌরনীতি ও সুশাসন পরিচিতি","নাগরিকতা","আইন, স্বাধীনতা ও সাম্য","ই-গভর্ন্যান্স ও সুশাসন","মূল্যবোধ, আইন ও সুশাসন"]
 };
 /* syllabus tracker */
 (function(){
@@ -7763,7 +8455,13 @@ var CQ_PROMPTS=[
 "উদ্দীপক: একটি গাছের পাতায় সালোকসংশ্লেষণ চলছে। (ক) ক্লোরোফিল কী? (খ) সালোকসংশ্লেষণে আলোর ভূমিকা ব্যাখ্যা করো। (গ) বিক্রিয়াটির সমীকরণ লেখো। (ঘ) ‘সালোকসংশ্লেষণ ছাড়া প্রাণিজগৎ টিকতে পারে না’ — উক্তিটি বিশ্লেষণ করো।",
 "উদ্দীপক: f(x) = x³ − 3x। (ক) ফাংশন কাকে বলে? (খ) f(−1)-এর মান নির্ণয় করো। (গ) f′(x) নির্ণয় করে স্থির বিন্দু বের করো। (ঘ) ফাংশনটির সর্বোচ্চ/সর্বনিম্ন মান বিশ্লেষণ করো।",
 "উদ্দীপক: রহিম প্রতিদিন সকালে পত্রিকা পড়ে। (ক) ‘পত্রিকা’ কোন ধরনের বিশেষ্য? (খ) বাক্যটিকে জটিল বাক্যে রূপান্তর করো। (গ) বাক্যের উদ্দেশ্য ও বিধেয় চিহ্নিত করো। (ঘ) নিয়মিত পত্রিকা পাঠের গুরুত্ব বিশ্লেষণ করো।",
-"Write a creative answer: Your college library has limited books but many students. (a) What is a library? (b) Why is a library important for students? (c) Suggest two ways to improve your college library. (d) Analyse how digital libraries can help rural students."
+"Write a creative answer: Your college library has limited books but many students. (a) What is a library? (b) Why is a library important for students? (c) Suggest two ways to improve your college library. (d) Analyse how digital libraries can help rural students.",
+"【পদার্থবিজ্ঞান】 উদ্দীপক: 10 kg ভরের বস্তুকে 20 N বল দিয়ে টানা হচ্ছে, ঘর্ষণ বল 5 N। (ক) ঘর্ষণ বল কাকে বলে? (খ) নিট বল নির্ণয় করো। (গ) বস্তুর ত্বরণ বের করো। (ঘ) ঘর্ষণ না থাকলে ত্বরণ কত বাড়ত — বিশ্লেষণ করো।",
+"【রসায়ন】 উদ্দীপক: X একটি মৌল যার ইলেকট্রন বিন্যাস 2,8,7। (ক) যোজনী কাকে বলে? (খ) X-এর যোজনী ব্যাখ্যা করো। (গ) X কোন গ্রুপের মৌল তা নির্ণয় করো। (ঘ) X-এর সঙ্গে সোডিয়ামের যৌগের প্রকৃতি বিশ্লেষণ করো।",
+"【উচ্চতর গণিত】 উদ্দীপক: একটি বৃত্তের সমীকরণ x²+y²−4x+6y−12=0। (ক) বৃত্ত কাকে বলে? (খ) কেন্দ্রের স্থানাঙ্ক নির্ণয় করো। (গ) ব্যাসার্ধ বের করো। (ঘ) মূলবিন্দু বৃত্তের ভিতরে না বাইরে — যাচাই করো।",
+"【জীববিজ্ঞান】 উদ্দীপক: রক্তে গ্লুকোজের মাত্রা বেড়ে গেলে একটি হরমোন নিঃসৃত হয়। (ক) হরমোন কাকে বলে? (খ) হরমোনটির নাম ও উৎস লেখো। (গ) এটি কীভাবে গ্লুকোজ নিয়ন্ত্রণ করে বর্ণনা করো। (ঘ) হরমোনটির অভাবে কী রোগ হয় বিশ্লেষণ করো।",
+"【ICT】 উদ্দীপক: (101101)₂ একটি বাইনারি সংখ্যা। (ক) বাইনারি পদ্ধতি কাকে বলে? (খ) সংখ্যাটির দশমিক মান নির্ণয় করো। (গ) হেক্সাডেসিমালে রূপান্তর করো। (ঘ) কম্পিউটারে বাইনারি ব্যবহারের কারণ বিশ্লেষণ করো।",
+"【বাংলা】 উদ্দীপক: ‘মানুষের মৃত্যু হলে তবুও মানব থেকে যায়’ — (ক) চরণটি কোন কবিতার? (খ) মূলভাব ব্যাখ্যা করো। (গ) কবির জীবনদর্শন আলোচনা করো। (ঘ) বর্তমান সময়ে উক্তিটির প্রাসঙ্গিকতা মূল্যায়ন করো।"
 ];
 (function(){
  var sel=$("cqSelect");
@@ -7780,7 +8478,7 @@ var CQ_PROMPTS=[
  render();
  $("boardMcqBtn").addEventListener("click",function(){
   var unit=$("boardUnit").value;
-  var qs=shuffled(poolFor(unit),hashStr("board|"+Date.now())).slice(0,10);
+  var qs=shuffled(unit==="mixed"?HSC_Q:HSC_Q.filter(function(q){return q[0]===unit;}),hashStr("board|"+Date.now())).slice(0,10);
   $("boardOut").innerHTML=qs.map(function(q,i){
    return '<div class="qbq"><div class="qmeta">বোর্ড-ধাঁচের MCQ '+bn(i+1)+' · '+esc(q[0])+'</div>'+
     '<p class="qtext">'+esc(q[1])+'</p><div class="qbopts">'+
@@ -7844,6 +8542,15 @@ $("gpaTargetForm").addEventListener("submit",function(e){
  if(!btnA||!btnH||!btnS)return;
  function apply(mode,scroll){
   document.body.setAttribute("data-mode",mode);
+  var ht=$("heroTitle"),hs=$("heroSub");
+  if(ht&&hs){
+   if(mode==="hsc"){ht.innerHTML="HSC প্রস্তুতি,<br>এক জায়গায়।";
+    hs.textContent="অধ্যায়ের তালিকা, প্রশ্ন অনুশীলন, ভিডিও ক্লাস আর সূত্র — সব ফ্রি, সহজ বাংলায়।";}
+   else if(mode==="ssc"){ht.innerHTML="SSC প্রস্তুতি,<br>এক জায়গায়।";
+    hs.textContent="অধ্যায়ের তালিকা, প্রশ্ন অনুশীলন, ভিডিও ক্লাস আর সূত্র — সব ফ্রি, সহজ বাংলায়।";}
+   else{ht.innerHTML="সব বিশ্ববিদ্যালয়ের ভর্তি,<br>এক জায়গায়।";
+    hs.textContent="ডেডলাইন, ফি আর পরীক্ষার তারিখ — পরিষ্কার, গোছানো, সবসময় হালনাগাদ।";}
+  }
   btnA.setAttribute("aria-pressed",mode==="admission"?"true":"false");
   btnH.setAttribute("aria-pressed",mode==="hsc"?"true":"false");
   btnS.setAttribute("aria-pressed",mode==="ssc"?"true":"false");
@@ -7917,7 +8624,10 @@ var SSC_SYLLABUS=[
  ["পদার্থবিজ্ঞান",["ভৌত রাশি ও পরিমাপ","গতি","বল","কাজ, শক্তি ও ক্ষমতা","পদার্থের অবস্থা ও চাপ","বস্তুর উপর তাপের প্রভাব","তরঙ্গ ও শব্দ","আলোর প্রতিফলন","আলোর প্রতিসরণ","স্থির বিদ্যুৎ","চল বিদ্যুৎ","বিদ্যুতের চৌম্বক ক্রিয়া","আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স","জীবন বাঁচাতে পদার্থবিজ্ঞান"]],
  ["রসায়ন",["রসায়নের ধারণা","পদার্থের অবস্থা","পদার্থের গঠন","পর্যায় সারণি","রাসায়নিক বন্ধন","মোলের ধারণা ও রাসায়নিক গণনা","রাসায়নিক বিক্রিয়া","রসায়ন ও শক্তি","এসিড-ক্ষার সমতা","খনিজ সম্পদ: ধাতু-অধাতু","খনিজ সম্পদ: জীবাশ্ম","আমাদের জীবনে রসায়ন"]],
  ["জীববিজ্ঞান",["জীবন পাঠ","জীবকোষ ও টিস্যু","কোষ বিভাজন","জীবনীশক্তি","খাদ্য, পুষ্টি ও পরিপাক","জীবে পরিবহন","গ্যাসীয় বিনিময়","রেচন প্রক্রিয়া","দৃঢ়তা প্রদান ও চলন","সমন্বয় ও নিয়ন্ত্রণ","জীবের প্রজনন","জীবের পরিবেশ","জীবপ্রযুক্তি"]],
- ["ICT",["তথ্য ও যোগাযোগ প্রযুক্তি","কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা","আমার শিক্ষায় ইন্টারনেট","আমার লেখালেখি ও হিসাব","মাল্টিমিডিয়া ও গ্রাফিক্স","ডেটাবেজের ব্যবহার"]]
+ ["ICT",["তথ্য ও যোগাযোগ প্রযুক্তি","কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা","আমার শিক্ষায় ইন্টারনেট","আমার লেখালেখি ও হিসাব","মাল্টিমিডিয়া ও গ্রাফিক্স","ডেটাবেজের ব্যবহার"]],
+ ["বাংলা ২য় পত্র",["ধ্বনি ও বর্ণ, সন্ধি","সমাস ও কারক","উপসর্গ, প্রত্যয় ও শব্দ গঠন","বাক্য রূপান্তর ও বাগধারা","অনুচ্ছেদ ও রচনা লিখন","পত্র ও আবেদনপত্র"]],
+ ["বাংলাদেশ ও বিশ্বপরিচয়",["পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের বিকাশ","স্বাধীন বাংলাদেশ","সৌরজগৎ ও ভূমণ্ডল","বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু","বাংলাদেশের অর্থনীতি","বাংলাদেশের সম্পদ ও শিল্প","রাষ্ট্র, নাগরিকতা ও আইন"]],
+ ["ধর্ম ও নৈতিক শিক্ষা",["আকাইদ ও নৈতিক জীবন","শরিয়তের উৎস","ইবাদত","আখলাক","আদর্শ জীবনচরিত"]]
 ];
 (function(){
  var box=$("sscSyllabusBox");if(!box)return;
@@ -7977,7 +8687,13 @@ var SSC_CQ=[
  ["পদার্থবিজ্ঞান — গতি","একটি গাড়ি স্থির অবস্থা থেকে 2 m/s² ত্বরণে চলতে শুরু করল। (ক) ত্বরণ কাকে বলে? (খ) 5 সেকেন্ড পর বেগ কত হবে? (গ) এই সময়ে গাড়িটি কত দূর যাবে — লেখচিত্রের সাহায্যে ব্যাখ্যা করো।"],
  ["রসায়ন — মোল","25 g CaCO₃-কে উত্তপ্ত করা হলো। (ক) মোল কাকে বলে? (খ) কত মোল CaCO₃ নেওয়া হয়েছে? (গ) উৎপন্ন CO₂-এর আয়তন (STP-তে) নির্ণয় করো।"],
  ["জীববিজ্ঞান — কোষ","উদ্ভিদকোষে একটি বিশেষ অঙ্গাণু আছে যা প্রাণীকোষে নেই। (ক) অঙ্গাণুটির নাম কী? (খ) এর গঠন বর্ণনা করো। (গ) 'এই অঙ্গাণু ছাড়া পৃথিবীতে প্রাণের অস্তিত্ব কঠিন হতো' — বিশ্লেষণ করো।"],
- ["বাংলা — গদ্য","'মানবধর্ম' প্রবন্ধের আলোকে: (ক) লেখক কে? (খ) 'মানুষের ধর্মই মানবধর্ম' বলতে কী বোঝানো হয়েছে? (গ) বর্তমান সমাজে এই শিক্ষার প্রাসঙ্গিকতা মূল্যায়ন করো।"]
+ ["বাংলা — গদ্য","'মানবধর্ম' প্রবন্ধের আলোকে: (ক) লেখক কে? (খ) 'মানুষের ধর্মই মানবধর্ম' বলতে কী বোঝানো হয়েছে? (গ) বর্তমান সমাজে এই শিক্ষার প্রাসঙ্গিকতা মূল্যায়ন করো।"],
+ ["গণিত — ত্রিকোণমিতি","একটি গাছের ছায়ার দৈর্ঘ্য 10 m, সূর্যের উন্নতি কোণ 60°। (ক) tan θ-এর সংজ্ঞা দাও। (খ) গাছের উচ্চতা নির্ণয় করো। (গ) কোণ 45° হলে ছায়া কত হবে — তুলনা করো।"],
+ ["পদার্থবিজ্ঞান — বিদ্যুৎ","6 V ব্যাটারির সঙ্গে 2 Ω ও 4 Ω রোধ শ্রেণিতে যুক্ত। (ক) ওহমের সূত্র লেখো। (খ) মোট রোধ ও প্রবাহ নির্ণয় করো। (গ) সমান্তরালে যুক্ত করলে প্রবাহ কত বদলাবে বিশ্লেষণ করো।"],
+ ["রসায়ন — এসিড-ক্ষার","লেবুর রসে pH 2.5, সাবান পানিতে pH 9। (ক) pH স্কেল কাকে বলে? (খ) কোনটি বেশি এসিডিক ব্যাখ্যা করো। (গ) দুটি মেশালে কী ঘটবে আলোচনা করো।"],
+ ["জীববিজ্ঞান — পরিবেশ","একটি পুকুরে মাছ, শৈবাল ও ছোট প্রাণী আছে। (ক) খাদ্যশৃঙ্খল কাকে বলে? (খ) একটি খাদ্যশৃঙ্খল তৈরি করো। (গ) শৈবাল কমে গেলে কী হবে বিশ্লেষণ করো।"],
+ ["English — Writing","Write a paragraph on 'A Village Fair' in 150 words: when it is held, stalls, crowd, your feelings."],
+ ["ICT — ইন্টারনেট","তোমার স্কুলে ইন্টারনেট সংযোগ দেওয়া হয়েছে। (ক) ইন্টারনেট কাকে বলে? (খ) পড়াশোনায় এর তিনটি ব্যবহার লেখো। (গ) নিরাপদ ব্যবহারের নিয়ম আলোচনা করো।"]
 ];
 (function(){
  var sel=$("sscCqSel");if(!sel)return;
@@ -7989,10 +8705,10 @@ var SSC_CQ=[
  }
  sel.addEventListener("change",show);show();
  $("sscMcqStart").addEventListener("click",function(){
-  runQuiz($("sscMcqBox"),shuffled(poolFor("science").concat(poolFor("humanities"))).slice(0,10),"অধ্যায় MCQ শেষ!");
+  runQuiz($("sscMcqBox"),shuffled(SSC_Q).slice(0,10),"অধ্যায় MCQ শেষ!");
  });
  $("sscBoardStart").addEventListener("click",function(){
-  runQuiz($("sscBoardBox"),shuffled(poolFor("mixed")).slice(0,25),"বোর্ড-স্টাইল সেট শেষ!");
+  runQuiz($("sscBoardBox"),shuffled(SSC_Q).slice(0,25),"বোর্ড-স্টাইল সেট শেষ!");
  });
  $("sscGpaCalc").addEventListener("click",function(){
   var t=parseFloat($("sscGpaTarget").value),total=parseInt($("sscGpaTotal").value,10),
@@ -8072,7 +8788,7 @@ var NOTE_CARDS=[
  ["রসায়ন নোট","#862e9c",["মোল = ভর ÷ মোলার ভর","pH = −log[H⁺]","PV = nRT","জারণ = ইলেকট্রন ত্যাগ","বিজারণ = ইলেকট্রন গ্রহণ","STP-তে 1 mol গ্যাস = 22.4 L","% ভর = (দ্রাব/দ্রবণ) × 100"]],
  ["গণিত নোট","#e8590c",["(a+b)² = a² + 2ab + b²","a² − b² = (a+b)(a−b)","sin²θ + cos²θ = 1","x = [−b ± √(b²−4ac)] / 2a","সমান্তর ধারা: Sₙ = n/2[2a+(n−1)d]","বৃত্তের ক্ষেত্রফল = πr²","log(ab) = log a + log b"]],
  ["জীববিজ্ঞান নোট","#2b8a3e",["কোষের পাওয়ার হাউস: মাইটোকন্ড্রিয়া","সালোকসংশ্লেষণ: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂","DNA: দ্বিসূত্রক, A–T ও G–C জোড়","ইনসুলিন: অগ্ন্যাশয়ের β কোষ","মানবদেহে ক্রোমোজোম: 46টি","রক্তের pH ≈ 7.4"]],
- ["English Grammar নোট","#1971c2",["Subject singular → verb + s/es","He/She/It + has; I/You/We/They + have","Since + point of time; For + period","Much + uncountable; Many + countable","If + present, will + verb","Passive: be + past participle"]]
+ ["ইংরেজি ব্যাকরণ নোট","#1971c2",["Subject singular → verb + s/es","He/She/It + has; I/You/We/They + have","Since + point of time; For + period","Much + uncountable; Many + countable","If + present, will + verb","Passive: be + past participle"]]
 ];
 (function(){
  var cv=$("noteCanvas");if(!cv)return;
@@ -8085,7 +8801,7 @@ var NOTE_CARDS=[
   ctx.font="700 64px 'Hind Siliguri',sans-serif";
   ctx.fillText(card[0],540,100);
   ctx.font="400 34px 'Hind Siliguri',sans-serif";
-  ctx.fillText("হ্যান্ড নোট কার্ড",540,160);
+  ctx.fillText("হাতে লেখা নোট কার্ড",540,160);
   ctx.textAlign="left";
   card[2].forEach(function(line,i){
    var y=320+i*118;
@@ -8118,7 +8834,7 @@ var NOTE_CARDS=[
    var fig=document.createElement("figure");
    fig.className="campuscard";
    var img=document.createElement("img");
-   img.src=URL.createObjectURL(f);img.alt="নিজের হ্যান্ড নোট: "+f.name;img.loading="lazy";
+   img.src=URL.createObjectURL(f);img.alt="নিজের হাতে লেখা নোট: "+f.name;img.loading="lazy";
    var cap=document.createElement("figcaption");
    cap.textContent=f.name;
    fig.appendChild(img);fig.appendChild(cap);gal.appendChild(fig);
@@ -8215,7 +8931,7 @@ var ICTQ=[
 (function(){
  var s=$("sahittoStart"),i=$("ictStart");
  if(s)s.addEventListener("click",function(){runQuiz($("sahittoBox"),shuffled(SAHITTO),"সাহিত্য কুইজ শেষ!");});
- if(i)i.addEventListener("click",function(){runQuiz($("ictBox"),shuffled(ICTQ),"ICT প্র্যাকটিস শেষ!");});
+ if(i)i.addEventListener("click",function(){runQuiz($("ictBox"),shuffled(ICTQ),"ICT প্রশ্ন অনুশীলন শেষ!");});
 })();
 
 var PRACTICAL=[
@@ -8246,6 +8962,606 @@ var PRACTICAL=[
  render();
 })();
 
+
+
+/* ---------- HSC/SSC rich content ---------- */
+var HSC_Q=[
+["পদার্থবিজ্ঞান","ভেক্টর A = 3i + 4j-এর মান কত?",["5","7","12","25"],0,"|A| = √(3²+4²) = 5।"],
+["পদার্থবিজ্ঞান","মুক্তভাবে পড়ন্ত বস্তুর ত্বরণ g প্রায় কত?",["4.9 m/s²","9.8 m/s²","19.6 m/s²","1.6 m/s²"],1,"g ≈ 9.8 m/s²।"],
+["পদার্থবিজ্ঞান","ক্ষমতার SI একক কোনটি?",["জুল","নিউটন","ওয়াট","প্যাসকেল"],2,"P = W/t, একক ওয়াট।"],
+["পদার্থবিজ্ঞান","সরল ছন্দিত গতিতে সর্বোচ্চ বেগ কোনটি?",["v = ωA","v = A/ω","v = ω²A","v = A²ω"],0,"v_max = ωA।"],
+["পদার্থবিজ্ঞান","শূন্য মাধ্যমে আলোর বেগ কত?",["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","1.5×10⁸ m/s"],1,"c = 3×10⁸ m/s।"],
+["পদার্থবিজ্ঞান","লেন্সের ক্ষমতা +2 D হলে ফোকাস দূরত্ব কত?",["20 cm","25 cm","50 cm","200 cm"],2,"f = 1/P = 0.5 m = 50 cm।"],
+["রসায়ন","pH = 3 হলে [H⁺] কত?",["10⁻³ M","10³ M","3 M","0.003 M"],0,"[H⁺] = 10⁻³ M।"],
+["রসায়ন","সোডিয়াম (Z=11)-এর ইলেকট্রন বিন্যাস কোনটি?",["2,8,1","2,7,2","2,8,2","2,6,3"],0,"2, 8, 1।"],
+["রসায়ন","STP-তে 1 mol আদর্শ গ্যাসের আয়তন কত?",["11.2 L","22.4 L","44.8 L","24.4 L"],1,"22.4 L।"],
+["রসায়ন","সবচেয়ে তড়িৎ ঋণাত্মক মৌল কোনটি?",["অক্সিজেন","ক্লোরিন","ফ্লোরিন","নাইট্রোজেন"],2,"ফ্লোরিন।"],
+["রসায়ন","CH₄-এ কার্বনের সংকরায়ণ কোনটি?",["sp","sp²","sp³","sp³d"],2,"চারটি একক বন্ধন → sp³।"],
+["রসায়ন","জারণ বলতে কী বোঝায়?",["ইলেকট্রন গ্রহণ","ইলেকট্রন ত্যাগ","প্রোটন গ্রহণ","নিউট্রন ত্যাগ"],1,"জারণ = ইলেকট্রন ত্যাগ।"],
+["উচ্চতর গণিত","d/dx (sin x) = ?",["−cos x","cos x","tan x","−sin x"],1,"cos x।"],
+["উচ্চতর গণিত","∫x dx = ?",["x² + c","x²/2 + c","1/x + c","2x + c"],1,"∫xⁿdx = xⁿ⁺¹/(n+1) + c।"],
+["উচ্চতর গণিত","logₐ a-এর মান কত?",["0","1","a","অসংজ্ঞায়িত"],1,"logₐ a = 1।"],
+["উচ্চতর গণিত","(1+i)(1−i)-এর মান কত?",["0","1","2","2i"],2,"1 − i² = 2।"],
+["উচ্চতর গণিত","⁵P₂-এর মান কত?",["10","20","25","60"],1,"5×4 = 20।"],
+["উচ্চতর গণিত","x² + y² = 25 বৃত্তের ব্যাসার্ধ কত?",["5","10","25","√5"],0,"r = 5।"],
+["জীববিজ্ঞান","কোষের ‘পাওয়ার হাউস’ কোনটি?",["রাইবোসোম","মাইটোকন্ড্রিয়া","গলজি বস্তু","নিউক্লিয়াস"],1,"মাইটোকন্ড্রিয়ায় ATP তৈরি হয়।"],
+["জীববিজ্ঞান","DNA-তে থায়ামিনের জোড় কোনটি?",["গুয়ানিন","সাইটোসিন","অ্যাডেনিন","ইউরাসিল"],2,"A–T, G–C।"],
+["জীববিজ্ঞান","ইনসুলিন কোথা থেকে নিঃসৃত হয়?",["যকৃৎ","অগ্ন্যাশয়ের β কোষ","থাইরয়েড","পিটুইটারি"],1,"অগ্ন্যাশয়ের β কোষ।"],
+["জীববিজ্ঞান","সালোকসংশ্লেষণে O₂-এর উৎস কোনটি?",["CO₂","পানি","গ্লুকোজ","বাতাস"],1,"পানির ফটোলাইসিস।"],
+["জীববিজ্ঞান","মানব হৃৎপিণ্ডে প্রকোষ্ঠ কয়টি?",["2টি","3টি","4টি","5টি"],2,"2 অলিন্দ + 2 নিলয়।"],
+["জীববিজ্ঞান","মানব রক্তের pH প্রায় কত?",["6.4","7.0","7.4","8.4"],2,"pH ≈ 7.4।"],
+["বাংলা","‘অপরিচিতা’ গল্পের লেখক কে?",["শরৎচন্দ্র","রবীন্দ্রনাথ ঠাকুর","মানিক বন্দ্যোপাধ্যায়","নজরুল"],1,"রবীন্দ্রনাথ ঠাকুর।"],
+["বাংলা","‘বিদ্রোহী’ কবিতার কবি কে?",["জসীমউদ্দীন","সুকান্ত","কাজী নজরুল ইসলাম","জীবনানন্দ"],2,"কাজী নজরুল ইসলাম।"],
+["বাংলা","‘মাসি-পিসি’ গল্পের লেখক কে?",["মানিক বন্দ্যোপাধ্যায়","প্রেমেন্দ্র মিত্র","বনফুল","শরৎচন্দ্র"],0,"মানিক বন্দ্যোপাধ্যায়।"],
+["বাংলা","‘আমার পথ’ প্রবন্ধের লেখক কে?",["প্রমথ চৌধুরী","কাজী নজরুল ইসলাম","রবীন্দ্রনাথ","বেগম রোকেয়া"],1,"নজরুল।"],
+["বাংলা","‘বিলাসী’ গল্পের লেখক কে?",["রবীন্দ্রনাথ","শরৎচন্দ্র চট্টোপাধ্যায়","তারাশঙ্কর","বিভূতিভূষণ"],1,"শরৎচন্দ্র।"],
+["বাংলা","‘রেইনকোট’ গল্পের লেখক কে?",["হাসান আজিজুল হক","আখতারুজ্জামান ইলিয়াস","সেলিনা হোসেন","শওকত আলী"],1,"আখতারুজ্জামান ইলিয়াস।"],
+["English","Synonym of ‘candid’ is —",["frank","rude","silent","proud"],0,"Candid = frank।"],
+["English","Which sentence is correct?",["She have been reading since morning.","She has been reading since morning.","She is been reading since morning.","She has being reading since morning."],1,"has been + verb-ing।"],
+["English","Antonym of ‘scarce’ is —",["rare","abundant","little","empty"],1,"Scarce ↔ abundant।"],
+["English","Passive of ‘She wrote the letter’ —",["The letter wrote by her.","The letter was written by her.","The letter is write by her.","The letter has wrote by her."],1,"was written।"],
+["English","If it rains, we ___ home.",["stay","stayed","will stay","would stayed"],2,"will stay।"],
+["English","‘Diligent’ means —",["অলস","পরিশ্রমী","রাগী","চতুর"],1,"পরিশ্রমী।"],
+["ICT","(1010)₂-এর দশমিক মান কত?",["8","10","12","20"],1,"8+2 = 10।"],
+["ICT","HTML-এর পূর্ণরূপ কোনটি?",["Hyper Text Markup Language","High Text Machine Language","Hyper Tabular Markup Language","None"],0,"Hyper Text Markup Language।"],
+["ICT","1 byte = কত bit?",["4","8","16","1024"],1,"8 bit।"],
+["ICT","Primary Key-এর বৈশিষ্ট্য কোনটি?",["ডুপ্লিকেট হতে পারে","অনন্য ও null নয়","শুধু সংখ্যা","auto-increment"],1,"অনন্য শনাক্তকারী।"],
+["ICT","কোনটি প্রোটোকল?",["HTTP","HTML","CPU","RAM"],0,"HTTP।"],
+["ICT","Universal Gate কোনটি?",["AND","OR","NAND","XOR"],2,"NAND ও NOR।"]
+];
+var SSC_Q=[
+["গণিত","x² − 5x + 6-এর উৎপাদক কোনটি?",["(x−2)(x−3)","(x+2)(x+3)","(x−1)(x−6)","(x−5)(x+1)"],0,"2+3=5, 2×3=6।"],
+["গণিত","sin 30°-এর মান কত?",["1/2","√3/2","1/√2","1"],0,"1/2।"],
+["গণিত","2, 5, 8, … ধারার 10ম পদ কত?",["27","29","32","35"],1,"2 + 9×3 = 29।"],
+["গণিত","ব্যাসার্ধ 7 cm বৃত্তের ক্ষেত্রফল? (π=22/7)",["44 cm²","77 cm²","154 cm²","308 cm²"],2,"(22/7)×49 = 154।"],
+["গণিত","মুদ্রা নিক্ষেপে Head পাওয়ার সম্ভাবনা কত?",["1/4","1/2","1","2"],1,"1/2।"],
+["গণিত","200-এর 25% কত?",["25","40","50","75"],2,"50।"],
+["পদার্থবিজ্ঞান","বেগের SI একক কোনটি?",["m/s","m/s²","km","N"],0,"m/s।"],
+["পদার্থবিজ্ঞান","2 kg বস্তুতে 3 m/s² ত্বরণে বল লাগবে —",["1.5 N","5 N","6 N","9 N"],2,"F = ma = 6 N।"],
+["পদার্থবিজ্ঞান","বাতাসে শব্দের বেগ প্রায় কত?",["132 m/s","232 m/s","332 m/s","432 m/s"],2,"332 m/s।"],
+["পদার্থবিজ্ঞান","তড়িৎ প্রবাহের একক কোনটি?",["ভোল্ট","অ্যাম্পিয়ার","ওহম","ওয়াট"],1,"অ্যাম্পিয়ার।"],
+["পদার্থবিজ্ঞান","ক্ষমতা P-এর সূত্র কোনটি?",["P = V/I","P = VI","P = I/R","P = VR"],1,"P = VI।"],
+["রসায়ন","পানির সংকেত কোনটি?",["H₂O","HO₂","H₂O₂","OH"],0,"H₂O।"],
+["রসায়ন","খাদ্য লবণের সংকেত কোনটি?",["KCl","NaCl","CaCl₂","NaOH"],1,"NaCl।"],
+["রসায়ন","এসিড নীল লিটমাসকে কোন রঙ করে?",["নীল","লাল","সবুজ","হলুদ"],1,"লাল।"],
+["রসায়ন","পারমাণবিক সংখ্যা মানে —",["নিউট্রন","প্রোটন সংখ্যা","ভর সংখ্যা","শেল"],1,"প্রোটন সংখ্যা।"],
+["রসায়ন","pH 7-এর কম হলে দ্রবণ —",["ক্ষারীয়","নিরপেক্ষ","এসিডিক","লবণাক্ত"],2,"এসিডিক।"],
+["জীববিজ্ঞান","সালোকসংশ্লেষণ কোথায় ঘটে?",["মাইটোকন্ড্রিয়া","ক্লোরোপ্লাস্ট","নিউক্লিয়াস","রাইবোসোম"],1,"ক্লোরোপ্লাস্ট।"],
+["জীববিজ্ঞান","মানবকোষে ক্রোমোজোম কয়টি?",["23টি","44টি","46টি","48টি"],2,"46টি।"],
+["জীববিজ্ঞান","সূর্যের আলোতে ত্বকে কোন ভিটামিন তৈরি হয়?",["A","C","D","B₁₂"],2,"ভিটামিন D।"],
+["জীববিজ্ঞান","অ্যামিবা কোন ধরনের জীব?",["বহুকোষী","এককোষী","উদ্ভিদ","ছত্রাক"],1,"এককোষী।"],
+["বাংলা","‘বঙ্গবাণী’ কবিতার কবি কে?",["আবদুল হাকিম","মধুসূদন দত্ত","নজরুল","জসীমউদ্দীন"],0,"আবদুল হাকিম।"],
+["বাংলা","‘কপোতাক্ষ নদ’ কবিতার কবি কে?",["রবীন্দ্রনাথ","মাইকেল মধুসূদন দত্ত","সুকান্ত","জীবনানন্দ"],1,"মধুসূদন দত্ত।"],
+["বাংলা","‘রানার’ কবিতার কবি কে?",["সুকান্ত ভট্টাচার্য","নজরুল","শামসুর রাহমান","আল মাহমুদ"],0,"সুকান্ত।"],
+["বাংলা","‘বই পড়া’ প্রবন্ধের লেখক কে?",["প্রমথ চৌধুরী","রবীন্দ্রনাথ","কাজী মোতাহার হোসেন","মোতাহের হোসেন চৌধুরী"],0,"প্রমথ চৌধুরী।"],
+["বাংলা","‘মমতাদি’ গল্পের লেখক কে?",["মানিক বন্দ্যোপাধ্যায়","শরৎচন্দ্র","বিভূতিভূষণ","তারাশঙ্কর"],0,"মানিক বন্দ্যোপাধ্যায়।"],
+["English","Synonym of ‘happy’ is —",["sad","joyful","angry","tired"],1,"joyful।"],
+["English","Antonym of ‘ancient’ is —",["old","modern","past","early"],1,"modern।"],
+["English","You are a student, ___?",["are you","isn't you","aren't you","don't you"],2,"aren't you?"],
+["English","He is ___ honest man.",["a","an","the","no article"],1,"an honest।"],
+["English","Dhaka is ___ than Chattogram.",["big","bigger","biggest","more big"],1,"bigger।"],
+["English","The class starts ___ 10 am.",["in","on","at","by"],2,"at 10 am।"],
+["ICT","কম্পিউটারের মস্তিষ্ক কোনটি?",["RAM","CPU","হার্ডডিস্ক","মনিটর"],1,"CPU।"],
+["ICT","কোনটি ইনপুট ডিভাইস?",["প্রিন্টার","মনিটর","কীবোর্ড","স্পিকার"],2,"কীবোর্ড।"],
+["ICT","1 KB = কত byte?",["100","512","1024","1000"],2,"1024।"],
+["ICT","কোনটি সার্চ ইঞ্জিন?",["Facebook","Google","WhatsApp","Zoom"],1,"Google।"],
+["বাংলাদেশ ও বিশ্বপরিচয়","জাতীয় সংগীতের রচয়িতা কে?",["নজরুল","রবীন্দ্রনাথ ঠাকুর","জসীমউদ্দীন","দ্বিজেন্দ্রলাল"],1,"রবীন্দ্রনাথ।"],
+["বাংলাদেশ ও বিশ্বপরিচয়","মুক্তিযুদ্ধ কোন সালে?",["1947","1952","1971","1990"],2,"1971।"],
+["বাংলাদেশ ও বিশ্বপরিচয়","সংবিধান কার্যকর হয় কবে?",["26 মার্চ 1971","16 ডিসেম্বর 1972","4 নভেম্বর 1972","21 ফেব্রুয়ারি 1952"],1,"16 ডিসেম্বর 1972।"],
+["বাংলাদেশ ও বিশ্বপরিচয়","স্বাধীনতা দিবস কবে?",["16 ডিসেম্বর","26 মার্চ","21 ফেব্রুয়ারি","14 এপ্রিল"],1,"26 মার্চ।"]
+];
+var FORMULAS_H={
+"পদার্থবিজ্ঞান":[["গতির সমীকরণ","v = u + at; s = ut + ½at²; v² = u² + 2as"],["নিউটনের সূত্র","F = ma"],["কাজ ও ক্ষমতা","W = Fs cosθ; P = W/t = Fv"],["শক্তি","Eₖ = ½mv²; Eₚ = mgh"],["ভরবেগ","p = mv; J = FΔt"],["মহাকর্ষ","F = G m₁m₂/r²"],["সরল ছন্দিত গতি","T = 2π√(m/k); v_max = ωA"],["তরঙ্গ","v = fλ"],["আদর্শ গ্যাস","PV = nRT"],["ওহমের সূত্র","V = IR; P = VI = I²R"],["লেন্স","1/f = 1/v + 1/u; P = 1/f"],["আলোক তড়িৎ","E = hf = hc/λ"]],
+"রসায়ন":[["মোল","n = ভর ÷ মোলার ভর"],["pH","pH = −log[H⁺]; pH + pOH = 14"],["আদর্শ গ্যাস","PV = nRT"],["ঘনমাত্রা","M = n/V"],["শতকরা ভর","(দ্রাব ÷ দ্রবণ) × 100"],["STP","1 mol গ্যাস = 22.4 L"],["জারণ-বিজারণ","জারণ = e⁻ ত্যাগ"],["তড়িৎ বিশ্লেষণ","W = ZIt"],["হার","rate = k[A]ᵐ[B]ⁿ"],["সাম্য","Kc = [উৎপাদ]/[বিক্রিয়ক]"]],
+"উচ্চতর গণিত":[["অন্তরজ","d/dx(xⁿ) = nxⁿ⁻¹; d/dx(sin x) = cos x"],["যোগজ","∫xⁿdx = xⁿ⁺¹/(n+1) + c"],["ত্রিকোণমিতি","sin²θ + cos²θ = 1"],["দ্বিঘাত","x = [−b ± √(b²−4ac)]/2a"],["বিন্যাস-সমাবেশ","ⁿPᵣ = n!/(n−r)!; ⁿCᵣ = n!/(r!(n−r)!)"],["সরলরেখা","y = mx + c"],["বৃত্ত","x²+y²+2gx+2fy+c=0; r=√(g²+f²−c)"],["জটিল সংখ্যা","|a+bi| = √(a²+b²); i² = −1"],["লগারিদম","log(ab) = log a + log b"],["ম্যাট্রিক্স","|A| ≠ 0 হলে বিপরীত আছে"]],
+"জীববিজ্ঞান":[["সালোকসংশ্লেষণ","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"],["শ্বসন","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP"],["DNA","A–T, G–C জোড়"],["রক্ত","pH ≈ 7.4"],["হৃৎপিণ্ড","4 প্রকোষ্ঠ; SA নোড = পেসমেকার"],["মেন্ডেল","F₂ অনুপাত 3:1"],["কোষ বিভাজন","মাইটোসিস 2n→2n; মিয়োসিস 2n→n"],["ইনসুলিন","অগ্ন্যাশয়ের β কোষ"]],
+"বাংলা ব্যাকরণ":[["সমাস","দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ, বহুব্রীহি, অব্যয়ীভাব, দ্বিগু"],["কারক","কর্তৃ, কর্ম, করণ, সম্প্রদান, অপাদান, অধিকরণ"],["সন্ধি","স্বর, ব্যঞ্জন, বিসর্গ"],["উপসর্গ","খাঁটি বাংলা, তৎসম, বিদেশি"],["বাক্য","সরল ↔ জটিল ↔ যৌগিক"],["ণত্ব-ষত্ব","ট-বর্গের আগে ণ"]],
+"English Grammar":[["Subject-verb","He/She/It + verb-s/es"],["Tense","Since + point; For + period"],["Conditional","If + present → will"],["Passive","be + past participle"],["Narration","said that + past"],["Article","an honest man"],["Comparative","bigger than"],["Tag","positive → negative tag"]],
+"ICT":[["সংখ্যা পদ্ধতি","বাইনারি, অক্টাল, দশমিক, হেক্সা"],["2-এর পরিপূরক","বিট উল্টে 1 যোগ"],["লজিক গেট","AND OR NOT NAND NOR XOR"],["HTML","html head body p a img table"],["C","printf scanf if-else for"],["ডেটাবেজ","টেবিল রেকর্ড ফিল্ড প্রাইমারি কী SQL"]]
+};
+var FORMULAS_S={
+"গণিত":[["বীজগণিত","(a+b)² = a²+2ab+b²; a²−b² = (a+b)(a−b)"],["ঘন","a³+b³ = (a+b)(a²−ab+b²)"],["সূচক","aᵐ·aⁿ = aᵐ⁺ⁿ"],["লগারিদম","log(ab)=log a+log b"],["সমান্তর ধারা","aₙ=a+(n−1)d; Sₙ=n/2[2a+(n−1)d]"],["ত্রিকোণমিতি","sin²θ+cos²θ=1; sin30°=1/2"],["পরিমিতি","বৃত্ত πr²; ত্রিভুজ ½×ভূমি×উচ্চতা"],["পরিসংখ্যান","গড় = Σx/n"],["সম্ভাবনা","P = অনুকূল ÷ মোট"],["গতি","দূরত্ব = বেগ × সময়"]],
+"পদার্থবিজ্ঞান":[["গতি","v=u+at; s=ut+½at²"],["বল","F=ma; W=mg"],["কাজ-শক্তি","W=Fs; Eₖ=½mv²; Eₚ=mgh"],["চাপ","P=F/A; P=hρg"],["তাপ","Q=msΔT"],["তরঙ্গ","v=fλ"],["আলো","আপতন কোণ = প্রতিফলন কোণ"],["বিদ্যুৎ","V=IR; P=VI"]],
+"রসায়ন":[["মোল","n = ভর ÷ মোলার ভর"],["STP","1 mol = 22.4 L"],["pH","<7 এসিড, 7 নিরপেক্ষ, >7 ক্ষার"],["যোজনী","Na=1, Mg=2, Al=3, O=2"],["শতকরা","(মৌলের ভর ÷ যৌগের ভর)×100"],["ঘনমাত্রা","M=n/V"]],
+"জীববিজ্ঞান":[["সালোকসংশ্লেষণ","6CO₂+6H₂O → C₆H₁₂O₆+6O₂"],["কোষ","মাইটোকন্ড্রিয়া শক্তিঘর"],["ক্রোমোজোম","মানুষ 46টি"],["রক্ত","RBC WBC অনুচক্রিকা প্লাজমা"],["খাদ্য","শর্করা আমিষ স্নেহ ভিটামিন খনিজ পানি"]],
+"English Grammar":[["Verb","He goes; They go"],["Tag","aren't you?"],["Article","a/an/the"],["Preposition","at 5 pm, on Monday, in June"],["Narration","said that he was"],["Suffix","unhappy, careful"]]
+};
+var VOCAB=[["abundant","প্রচুর","Rice is abundant in Bangladesh."],["candid","অকপট","She gave a candid answer."],["diligent","পরিশ্রমী","A diligent student never gives up."],["scarce","দুর্লভ","Water is scarce in summer."],["ancient","প্রাচীন","Dhaka is an ancient city."],["brave","সাহসী","The brave soldier saved lives."],["curious","কৌতূহলী","Children are curious."],["honest","সৎ","Honesty is the best policy."],["rapid","দ্রুত","The river flows rapidly."],["victory","বিজয়","We celebrate victory on 16 December."],["wisdom","প্রজ্ঞা","Wisdom comes with experience."],["humble","বিনয়ী","He is humble."],["fragile","ভঙ্গুর","Handle with care."],["generous","উদার","She is generous."],["obvious","স্পষ্ট","The answer is obvious."],["patient","ধৈর্যশীল","Be patient."],["precious","মূল্যবান","Time is precious."],["reluctant","অনিচ্ছুক","He was reluctant."],["significant","গুরুত্বপূর্ণ","A significant discovery."],["vivid","জীবন্ত","A vivid description."],["absorb","শোষণ করা","Plants absorb sunlight."],["achieve","অর্জন করা","Achieve your goal."],["bargain","দরদাম","They bargain in the market."],["cautious","সতর্ক","Be cautious."],["defeat","পরাজিত করা","Defeat your fear."],["efficient","দক্ষ","An efficient worker."],["frequent","ঘন ঘন","Frequent practice helps."],["grateful","কৃতজ্ঞ","I am grateful."],["harvest","ফসল তোলা","Farmers harvest rice."],["ignore","উপেক্ষা করা","Do not ignore health."],["journey","ভ্রমণ","A long journey."],["knowledge","জ্ঞান","Knowledge is power."],["liberty","স্বাধীনতা","Liberty is our right."],["magnificent","জাঁকজমকপূর্ণ","A magnificent palace."],["necessary","প্রয়োজনীয়","Sleep is necessary."],["opportunity","সুযোগ","Grab the opportunity."],["permanent","স্থায়ী","Nothing is permanent."],["quality","মান","Quality matters."],["respect","শ্রদ্ধা","Respect elders."],["sincere","আন্তরিক","A sincere effort."]];
+
+
+function subjectsOf(bank){var s=[];bank.forEach(function(q){if(s.indexOf(q[0])<0)s.push(q[0]);});return s;}
+function fillSel(sel,items){if(!sel)return;sel.innerHTML=items.map(function(x){
+ return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join("");}
+function vocabRender(box,offset){if(!box)return;
+ var start=(Math.abs(hashStr(dateKey()))+offset*10)%VOCAB.length,items=[];
+ for(var i=0;i<10;i++)items.push(VOCAB[(start+i)%VOCAB.length]);
+ box.innerHTML='<div class="vocabgrid">'+items.map(function(v){
+  return '<div class="vocabcard"><b>'+esc(v[0])+'</b> — <span class="vm">'+esc(v[1])+
+  '</span><p>'+esc(v[2])+'</p></div>';}).join("")+'</div>';}
+function formulaRender(box,data,subj){if(!box)return;
+ box.innerHTML='<div class="formulalist">'+(data[subj]||[]).map(function(f){
+  return '<div class="formulacard"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>';}).join("")+'</div>';}
+function gradePoint(m){return m>=80?5:m>=70?4:m>=60?3.5:m>=50?3:m>=40?2:m>=33?1:0;}
+function gradeName(m){return m>=80?"A+":m>=70?"A":m>=60?"A−":m>=50?"B":m>=40?"C":m>=33?"D":"F";}
+function marksCalc(input,out){
+ var nums=(input.value||"").split(/[,\s]+/).map(parseFloat).filter(function(n){return !isNaN(n);});
+ if(!nums.length){out.innerHTML='<div class="prepout">নম্বর লেখো — যেমন: 85, 78, 92</div>';return;}
+ if(nums.some(function(n){return n<0||n>100;})){
+  out.innerHTML='<div class="prepout">প্রতিটি নম্বর ০–১০০-এর মধ্যে হতে হবে।</div>';return;}
+ var pts=nums.map(gradePoint),sum=pts.reduce(function(a,b){return a+b;},0);
+ var aplus=nums.filter(function(n){return n>=80;}).length;
+ out.innerHTML='<div class="prepout"><p>'+nums.map(function(n,i){
+   return bn(n)+" ("+gradeName(n)+" · "+bn(pts[i].toFixed(1))+")";}).join(" · ")+
+  '</p><p>তোমার GPA: <b>'+bn((sum/nums.length).toFixed(2))+'</b> · A+ <b>'+bn(aplus)+'</b> বিষয়ে'+
+  (aplus===nums.length?" 🎉 গোল্ডেন A+!":"")+'</p>'+
+  '<p class="prepnote">চতুর্থ বিষয়ের বোর্ড নিয়ম ধরা হয়নি — অফিসিয়াল ফলই চূড়ান্ত।</p></div>';}
+function planRender(out,subjects,hours){
+ var days=["শনিবার","রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার"];
+ var per=Math.max(1,Math.round(hours/1.5));
+ out.innerHTML='<table class="routinetable"><tr><th>বার</th><th>পড়া ('+bn(hours)+' ঘণ্টা)</th></tr>'+
+  days.map(function(d,i){
+   if(i===6)return '<tr><td>'+d+'</td><td>সাপ্তাহিক মডেল টেস্ট + ভুলের খাতা + হালকা রিভিশন</td></tr>';
+   var items=[];for(var j=0;j<per;j++)items.push(subjects[(i*per+j)%subjects.length]);
+   return '<tr><td>'+d+'</td><td>'+items.map(esc).join(" → ")+
+    ' <span class="prepnote">(প্রতিটি ~'+bn(Math.round(hours*60/per))+' মিনিট)</span></td></tr>';
+  }).join("")+'</table><p class="prepnote">প্রতিদিন শেষে ১০টা MCQ + ভুলগুলো ভুলের খাতায় লেখো।</p>';}
+var VIDEO_CHANNELS=[["ACS","Apar's Classroom"],["বন্দি পাঠশালা","Bondi Pathshala"],
+ ["10MS","10 Minute School"],["Rakib's Classroom","Rakib's Classroom"],["HulkenStein","HulkenStein HSC"]];
+function ytSearch(q){return "https://www.youtube.com/results?search_query="+encodeURIComponent(q);}
+function videoRender(box,levelLabel,subj,chapters){if(!box)return;
+ box.innerHTML=chapters.map(function(ch){
+  return '<div class="vidrow"><span class="vch">🎬 '+esc(ch)+'</span>'+
+   VIDEO_CHANNELS.map(function(c){
+    return '<a href="'+ytSearch(levelLabel+" "+subj+" "+ch+" "+c[1])+
+     '" target="_blank" rel="noopener">▶️ '+esc(c[0])+'</a>';}).join("")+'</div>';
+ }).join("")+'<p class="prepnote">প্রতিটি বাটন ওই চ্যানেলের ক্লাস YouTube-এ খুঁজে দেখানোর শর্টকাট — চাপ দিলেই ওই অধ্যায়ের ক্লাসের তালিকা আসবে, সবই ফ্রি। উপরে চ্যানেলের সরাসরি লিংকও আছে।</p>';}
+function noteSheet(box,levelLabel,subj,formulas,chapters){if(!box)return;
+ box.innerHTML='<div class="notesheet"><h4>📄 '+esc(levelLabel)+' '+esc(subj)+' — নোট শিট</h4>'+
+  '<p class="prepnote">সূত্র ও মূল পয়েন্ট এক পৃষ্ঠায় · ভর্তি তথ্য ২০২৬–২৭</p><ul>'+
+  formulas.map(function(f){return '<li><b>'+esc(f[0])+':</b> '+esc(f[1])+'</li>';}).join("")+'</ul>'+
+  (chapters&&chapters.length?'<p><b>অধ্যায়:</b> '+chapters.map(esc).join(" · ")+'</p>':"")+'</div>';}
+function notePng(canvas,levelLabel,subj,formulas){
+ var ctx=canvas.getContext("2d");
+ ctx.fillStyle="#ffffff";ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle="#046a38";ctx.fillRect(0,0,1080,190);
+ ctx.fillStyle="#ffffff";ctx.textAlign="center";
+ ctx.font="700 54px 'Hind Siliguri',sans-serif";
+ ctx.fillText(levelLabel+" "+subj+" নোট শিট",540,92);
+ ctx.font="400 34px 'Hind Siliguri',sans-serif";ctx.fillText("সূত্র ও মূল পয়েন্ট",540,148);
+ ctx.textAlign="left";
+ formulas.slice(0,10).forEach(function(f,i){
+  var y=290+i*102;
+  ctx.fillStyle=i%2?"#f1f8f4":"#e7f2ec";ctx.fillRect(55,y-52,970,86);
+  ctx.fillStyle="#12241c";ctx.font="700 33px 'Hind Siliguri',sans-serif";ctx.fillText(f[0],80,y-8);
+  ctx.font="400 31px 'Hind Siliguri',sans-serif";
+  var line=f[1];if(line.length>54)line=line.slice(0,54)+"…";ctx.fillText(line,80,y+26);});
+ ctx.fillStyle="#5a6f66";ctx.textAlign="center";ctx.font="400 30px 'Hind Siliguri',sans-serif";
+ ctx.fillText("ভর্তি তথ্য ২০২৬–২৭ · admission-info-bd.netlify.app",540,1305);
+ var a=document.createElement("a");a.download=levelLabel.toLowerCase()+"-note.png";
+ a.href=canvas.toDataURL("image/png");a.click();}
+function countdownSetup(level,totalChapters){
+ var inp=$(level+"ExamDate"),box=$(level+"CountBox");if(!inp||!box)return;
+ var key="admission-"+level+"-exam-date";
+ try{inp.value=localStorage.getItem(key)||"";}catch(e){}
+ function render(){
+  if(!inp.value){box.innerHTML='<p class="prepnote">তারিখ বসালেই কাউন্টডাউন শুরু হবে।</p>';return;}
+  var days=Math.ceil((new Date(inp.value+"T09:00:00")-new Date())/86400000);
+  if(days<0){box.innerHTML='<div class="prepout">তারিখ পার হয়ে গেছে — নতুন তারিখ বসাও।</div>';return;}
+  var perDay=Math.ceil(totalChapters/Math.max(1,days));
+  box.innerHTML='<div class="prepout"><div class="countbig">'+bn(days)+' দিন বাকি</div>'+
+   '<p style="text-align:center;margin:4px 0">মোট '+bn(totalChapters)+' অধ্যায় — প্রতিদিন অন্তত <b>'+
+   bn(perDay)+'টি</b> অধ্যায় রিভিশন দিলেই শেষ। '+
+   (days<=30?"🔥 শেষ মাস — শুধু রিভিশন আর মডেল টেস্ট!":
+    days<=90?"⚡ গতি বাড়াও — সপ্তাহে একটা মডেল টেস্ট।":"🌱 ধারণা পরিষ্কার করে এগোও।")+'</p></div>';}
+ inp.addEventListener("change",function(){
+  try{localStorage.setItem(key,inp.value);}catch(e){}render();});
+ render();}
+function revisionSetup(level,sel,box,getChapters){
+ if(!sel||!box)return;
+ var key="admission-"+level+"-revision";
+ function load(){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}}
+ function render(){
+  var subj=sel.value,chapters=getChapters(subj),done=load();
+  var total=chapters.length*3,got=chapters.reduce(function(a,c){return a+(done[subj+"|"+c]||0);},0);
+  box.innerHTML='<p class="prepnote">'+esc(subj)+' রিভিশন: <b>'+bn(got)+'/'+bn(total)+'</b> ('+
+   bn(total?Math.round(got*100/total):0)+'%) — প্রতিটি অধ্যায় ৩ বার লক্ষ্য (১-৩-৭-৩০ নিয়ম)।</p>'+
+   '<div class="prepbar"><span style="width:'+(total?Math.round(got*100/total):0)+'%"></span></div>'+
+   chapters.map(function(c){var n=done[subj+"|"+c]||0;
+    return '<div class="revrow"><span class="rch">'+esc(c)+'</span><span class="revbtns">'+
+     [0,1,2,3].map(function(k){
+      return '<button type="button" data-rev="'+esc(c)+'" data-n="'+k+'" aria-pressed="'+
+       (n===k)+"\">"+bn(k)+' বার</button>';}).join("")+'</span></div>';}).join("");
+  box.querySelectorAll("[data-rev]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var d=load();d[subj+"|"+b.getAttribute("data-rev")]=+b.getAttribute("data-n");
+    try{localStorage.setItem(key,JSON.stringify(d));}catch(e){}render();});});}
+ sel.addEventListener("change",render);render();}
+function gotoPanel(tabSelector,panelId){
+ var tab=document.querySelector(tabSelector);if(tab)tab.click();
+ var p=$(panelId);if(p)p.scrollIntoView({behavior:"smooth",block:"start"});}
+document.querySelectorAll("[data-goto-h]").forEach(function(card){
+ card.addEventListener("click",function(){
+  var target=card.getAttribute("data-goto-h");
+  if(target.indexOf("k:")===0)gotoPanel('[data-kpanel="'+target.slice(2)+'"]',"kpanel-"+target.slice(2));
+  else gotoPanel('[data-hpanel="'+target+'"]',target);});});
+document.querySelectorAll("[data-goto-s]").forEach(function(card){
+ card.addEventListener("click",function(){
+  var target=card.getAttribute("data-goto-s");
+  if(target.indexOf("k:")===0)gotoPanel('[data-kpanel="'+target.slice(2)+'"]',"kpanel-"+target.slice(2));
+  else gotoPanel('[data-spanel="'+target+'"]',"spanel-"+target);});});
+function printSheets(html){
+ var area=$("printArea");
+ if(!area){area=document.createElement("div");area.id="printArea";document.body.appendChild(area);}
+ area.innerHTML=html;
+ document.body.classList.add("print-note");
+ setTimeout(function(){window.print();
+  setTimeout(function(){document.body.classList.remove("print-note");},400);},80);}
+function wireLevel(level,bank,formulas,subjects,chaptersOf,planSubjects){
+ var L=level==="hsc"?"HSC":"SSC";
+ fillSel($(level+"SubjMcqSel"),subjectsOf(bank));
+ fillSel($(level+"FormulaSel"),Object.keys(formulas));
+ fillSel($(level+"VideoSel"),subjects);
+ fillSel($(level+"PdfSel"),Object.keys(formulas));
+ fillSel($(level+"RevSel"),subjects);
+ fillSel($(level+"BattleSel"),subjectsOf(bank));
+ fillSel($(level+"WeakSel"),subjects);
+ fillSel($(level+"FlashSel"),Object.keys(formulas));
+ function video(){videoRender($(level+"VideoBox"),L,$(level+"VideoSel").value,chaptersOf($(level+"VideoSel").value));}
+ function formula(){formulaRender($(level+"FormulaBox"),formulas,$(level+"FormulaSel").value);}
+ function pdf(){var s=$(level+"PdfSel").value,ch=chaptersOf(s);
+  if(!ch.length)ch=chaptersOf(s+" ১ম");
+  noteSheet($(level+"PdfBox"),L,s,formulas[s]||[],ch);}
+ if($(level+"VideoSel")){$(level+"VideoSel").addEventListener("change",video);video();}
+ if($(level+"FormulaSel")){$(level+"FormulaSel").addEventListener("change",formula);formula();}
+ if($(level+"PdfSel")){$(level+"PdfSel").addEventListener("change",pdf);pdf();}
+ var vo=0;vocabRender($(level+"VocabBox"),0);
+ if($(level+"VocabNext"))$(level+"VocabNext").addEventListener("click",function(){
+  vocabRender($(level+"VocabBox"),++vo);});
+ if($(level+"DailyStart"))$(level+"DailyStart").addEventListener("click",function(){
+  runQuiz($(level+"DailyBox"),shuffled(bank,hashStr(level+"|"+dateKey())).slice(0,10),
+   "আজকের কুইজ শেষ! কাল নতুন সেট।");});
+ if($(level+"Daily20"))$(level+"Daily20").addEventListener("click",function(){
+  runQuiz($(level+"DailyBox"),shuffled(bank,hashStr(level+"20|"+dateKey())).slice(0,20),
+   "আজকের ২০ MCQ শেষ!");});
+ if($(level+"ModelStart"))$(level+"ModelStart").addEventListener("click",function(){
+  runQuiz($(level+"ModelBox"),shuffled(bank).slice(0,25),
+   "বোর্ড মডেল টেস্ট শেষ! ভুলগুলো ভুলের খাতায় লেখো।");});
+ if($(level+"SubjMcqStart"))$(level+"SubjMcqStart").addEventListener("click",function(){
+  var s=$(level+"SubjMcqSel").value;
+  runQuiz($(level+"SubjMcqBox"),shuffled(bank.filter(function(q){return q[0]===s;})).slice(0,10),
+   s+" MCQ শেষ!");});
+ if($(level+"PlanBtn"))$(level+"PlanBtn").addEventListener("click",function(){
+  planRender($(level+"PlanOut"),planSubjects,parseInt($(level+"PlanHours").value,10));});
+ if($(level+"MarksBtn"))$(level+"MarksBtn").addEventListener("click",function(){
+  marksCalc($(level+"MarksInput"),$(level+"MarksOut"));});
+ if($(level+"PdfPng"))$(level+"PdfPng").addEventListener("click",function(){
+  var s=$(level+"PdfSel").value;notePng($(level+"PdfCanvas"),L,s,formulas[s]||[]);});
+ if($(level+"PdfPrint"))$(level+"PdfPrint").addEventListener("click",function(){
+  printSheets($(level+"PdfBox").innerHTML);});
+ var total=0;subjects.forEach(function(s){total+=chaptersOf(s).length;});
+ countdownSetup(level,total);
+ revisionSetup(level,$(level+"RevSel"),$(level+"RevBox"),chaptersOf);
+ extraWire(level,bank,formulas,subjects,chaptersOf);
+}
+
+
+var CQ_COMMON={
+hsc:[["পদার্থবিজ্ঞান","ভেক্টর (নৌকা-স্রোত), নিউটনীয় বলবিদ্যা (লিফট), কাজ-শক্তি, তাপগতিবিদ্যা, স্থির/চল তড়িৎ"],
+["রসায়ন","pH ও বাফার, জৈব যৌগের নামকরণ ও বিক্রিয়া, পরিমাণগত রসায়ন (টাইট্রেশন)"],
+["উচ্চতর গণিত","ম্যাট্রিক্স-নির্ণায়ক, সরলরেখা, অন্তরীকরণ (সর্বোচ্চ-সর্বনিম্ন), যোগজ (ক্ষেত্রফল)"],
+["জীববিজ্ঞান","কোষ বিভাজন, মানব হৃৎপিণ্ড ও রক্ত সংবহন, জিনতত্ত্ব (মেন্ডেল)"],
+["বাংলা","অপরিচিতা, বিলাসী, মাসি-পিসি, বিদ্রোহী, সোনার তরী — লেখক পরিচিতি ও মূলভাব"],
+["ICT","সংখ্যা পদ্ধতি রূপান্তর, লজিক গেট, HTML টেবিল, C প্রোগ্রাম, ডেটাবেজ কুয়েরি"]],
+ssc:[["গণিত","সেট ও ফাংশন, বীজগাণিতিক রাশি, ত্রিকোণমিতি (দূরত্ব-উচ্চতা), পরিমিতি, পরিসংখ্যান"],
+["পদার্থবিজ্ঞান","গতি (লেখচিত্র), বল, কাজ-শক্তি, চল বিদ্যুৎ (রোধের শ্রেণি-সমান্তরাল)"],
+["রসায়ন","মোলের হিসাব, এসিড-ক্ষার, পর্যায় সারণি, রাসায়নিক বিক্রিয়া"],
+["জীববিজ্ঞান","কোষ, সালোকসংশ্লেষণ, মানবদেহের সমন্বয়, জীবপ্রযুক্তি"],
+["বাংলা","বই পড়া, মানবধর্ম, মমতাদি, বঙ্গবাণী, কপোতাক্ষ নদ, রানার"],
+["English","Seen passage, right form of verbs, narration, paragraph writing"] ]};
+var WRITING=[
+["A Journey by Train / Boat",["Introduction: when, with whom, destination","Scenery and experience during the journey","Feelings and conclusion"]],
+["My Favourite Teacher",["Who he/she is, subject taught","Qualities: punctual, caring, inspiring","How he/she influenced my life"]],
+["The Importance of Reading Books",["Books as source of knowledge","Mental refreshment and imagination","Habit building and conclusion"]],
+["Digital Bangladesh / ICT in Education",["What ICT means in daily life","Online classes, e-books, results","Challenges and future"]],
+["Environmental Pollution",["Causes: smoke, plastic, chemicals","Effects on health and climate","Solutions: tree plantation, awareness"]],
+["My Aim in Life",["What I want to be and why","Qualities needed","How I am preparing"]],
+["A Village Fair / Book Fair",["Time, place, crowd","Stalls and attractions","My experience and feelings"]],
+["The Uses and Abuses of Mobile Phone",["Uses: communication, study","Abuses: addiction, time waste","Balanced use and conclusion"]],
+["Tree Plantation",["Importance of trees","Deforestation problem","Plantation programme and duty"]],
+["Load Shedding / Traffic Jam",["Causes","Sufferings of people","Possible solutions"]]];
+var VIVA=[
+["প্র্যাকটিক্যাল খাতায় কী কী থাকতে হবে?","পরীক্ষার নাম, উদ্দেশ্য, তত্ত্ব, উপকরণ, কার্যপদ্ধতি, পর্যবেক্ষণ টেবিল, হিসাব, ফলাফল ও সতর্কতা।"],
+["ভার্নিয়ার ধ্রুবক কাকে বলে?","মূল স্কেলের ক্ষুদ্রতম এক ভাগ ও ভার্নিয়ার স্কেলের এক ভাগের পার্থক্য।"],
+["সরল দোলকের পর্যায়কাল কীসের ওপর নির্ভর করে?","সুতার দৈর্ঘ্য ও অভিকর্ষজ ত্বরণের ওপর; ভরের ওপর নয়।"],
+["pH মাপার যন্ত্রের নাম কী?","pH মিটার; নির্দেশক হিসেবে লিটমাস/মিথাইল অরেঞ্জও ব্যবহৃত হয়।"],
+["অণুবীক্ষণ যন্ত্রে কোষ দেখার আগে কী করতে হয়?","স্লাইড তৈরি, স্টেইন করা, কম ক্ষমতার লেন্সে ফোকাস করে ধীরে ক্ষমতা বাড়ানো।"],
+["টাইট্রেশনে নির্দেশক কেন দেওয়া হয়?","বিক্রিয়ার শেষ বিন্দুতে রঙ বদলে বোঝার জন্য।"],
+["গ্রাফ আঁকার সময় অক্ষে কী দিতে হয়?","রাশির নাম ও একক, উপযুক্ত স্কেল।"],
+["পরীক্ষায় সতর্কতা কেন লিখতে হয়?","ভুলের উৎস ও তা এড়ানোর উপায় বোঝাতে — এতে নম্বর থাকে।"]];
+function flashGame(box,cards,label){
+ if(!box||!cards.length)return;
+ var i=0,known=0,flipped=false;
+ function show(){
+  if(i>=cards.length){
+   box.innerHTML='<div class="prepout"><b>'+esc(label)+' শেষ!</b><p>জানতে পেরেছ <b>'+
+    bn(known)+'/'+bn(cards.length)+'</b>টি। '+(known===cards.length?"🎉 সব জানো!":"না-জানাগুলো আবার দেখো।")+'</p></div>';
+   return;}
+  var c=cards[i];
+  box.innerHTML='<p class="prepnote">কার্ড '+bn(i+1)+'/'+bn(cards.length)+' · জানো '+bn(known)+'</p>'+
+   '<div class="flashcard" role="button" tabindex="0" aria-label="কার্ড উল্টাও">'+
+   (flipped?'<span class="fback">'+esc(c[1])+'</span>':'<b>'+esc(c[0])+'</b>')+'</div>'+
+   (flipped?'<div class="prepbtns"><button type="button" class="prepbtn" id="flashKnow">✅ জানি</button>'+
+    '<button type="button" class="prepbtn ghost" id="flashDont">❌ জানি না</button></div>'
+    :'<p class="prepnote" style="text-align:center">কার্ডে চাপ দিলে উত্তর দেখাবে</p>');
+  var card=box.querySelector(".flashcard");
+  card.addEventListener("click",function(){if(!flipped){flipped=true;show();}});
+  var k=box.querySelector("#flashKnow"),d=box.querySelector("#flashDont");
+  if(k)k.addEventListener("click",function(){known++;i++;flipped=false;show();});
+  if(d)d.addEventListener("click",function(){i++;flipped=false;show();});}
+ show();}
+function battleGame(box,bank,subj){
+ if(!box)return;
+ var qs=shuffled(bank.filter(function(q){return q[0]===subj;})).slice(0,10);
+ if(qs.length<3)qs=shuffled(bank).slice(0,10);
+ var i=0,me=0,bot=0;
+ function show(){
+  if(i>=qs.length){
+   box.innerHTML='<div class="battlebar"><div class="bscore">তুমি<b>'+bn(me)+'</b></div>'+
+    '<div class="bscore">বট<b>'+bn(bot)+'</b></div></div><div class="prepout"><b>'+
+    (me>bot?"🏆 তুমি জিতলে!":me<bot?"🤖 বট জিতল — আবার চেষ্টা করো!":"🤝 ড্র!")+'</b></div>';
+   return;}
+  var q=qs[i];
+  box.innerHTML='<div class="battlebar"><div class="bscore">তুমি<b>'+bn(me)+'</b></div>'+
+   '<div class="bscore">প্রশ্ন<b>'+bn(i+1)+'/'+bn(qs.length)+'</b></div>'+
+   '<div class="bscore">বট<b>'+bn(bot)+'</b></div></div>'+
+   '<p class="quizq">'+esc(q[1])+'</p><div class="quizopts">'+
+   q[2].map(function(o,j){return '<button type="button" class="quizopt" data-j="'+j+'">'+esc(o)+'</button>';}).join("")+
+   '</div><div class="quizfb" hidden></div>';
+  box.querySelectorAll(".quizopt").forEach(function(b){
+   b.addEventListener("click",function(){
+    var j=+b.getAttribute("data-j"),ok=j===q[3];
+    var botOk=Math.random()<0.6;
+    if(ok)me++;if(botOk)bot++;
+    box.querySelectorAll(".quizopt").forEach(function(x,k){
+     x.disabled=true;
+     if(k===q[3])x.classList.add("right");else if(k===j)x.classList.add("wrong");});
+    var fb=box.querySelector(".quizfb");fb.hidden=false;
+    fb.innerHTML=(ok?"✅ তুমি ঠিক! ":"❌ তুমি ভুল। ")+(botOk?"🤖 বটও ঠিক। ":"🤖 বট ভুল করেছে! ")+
+     esc(q[4]||"")+' <button type="button" class="prepbtn" class="prepbtn battle-next">'+
+     (i+1<qs.length?"পরের প্রশ্ন →":"ফল দেখো")+"</button>";
+    fb.querySelector(".battle-next").addEventListener("click",function(){i++;show();});});});}
+ show();}
+function extraWire(level,bank,formulas,subjects,chaptersOf){
+ var L=level==="hsc"?"HSC":"SSC";
+ if($(level+"BattleStart"))$(level+"BattleStart").addEventListener("click",function(){
+  battleGame($(level+"BattleBox"),bank,$(level+"BattleSel").value);});
+ if($(level+"KobitaStart"))$(level+"KobitaStart").addEventListener("click",function(){
+  var pool=(typeof SAHITTO!=="undefined"?SAHITTO:[]).concat(
+   bank.filter(function(q){return q[0]==="বাংলা";}));
+  runQuiz($(level+"BattleBox"),shuffled(pool).slice(0,10),"বাংলা কবিতা-গল্প কুইজ শেষ!");});
+ if($(level+"FlashStart"))$(level+"FlashStart").addEventListener("click",function(){
+  var s=$(level+"FlashSel").value;
+  flashGame($(level+"FlashBox"),shuffled(formulas[s]||[]),s+" ফ্ল্যাশকার্ড");});
+ if($(level+"VivaStart"))$(level+"VivaStart").addEventListener("click",function(){
+  flashGame($(level+"VivaBox"),shuffled(VIVA),"ভাইভা প্রস্তুতি");});
+ /* weak tracker */
+ (function(){
+  var sel=$(level+"WeakSel"),box=$(level+"WeakBox");if(!sel||!box)return;
+  var key="admission-"+level+"-weak";
+  function load(){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}}
+  function render(){
+   var subj=sel.value,chapters=chaptersOf(subj),done=load();
+   var weak=chapters.filter(function(c){return done[subj+"|"+c]==="weak";}).length;
+   box.innerHTML='<p class="prepnote">'+esc(subj)+'-এ দুর্বল অধ্যায়: <b>'+bn(weak)+
+    '</b>টি। দুর্বলগুলো আগে রিভিশন দাও।</p>'+chapters.map(function(c){
+     var v=done[subj+"|"+c]||"";
+     return '<div class="weakrow"><span class="wch">'+esc(c)+'</span>'+
+      '<button type="button" data-weak="'+esc(c)+'" data-v="weak" aria-pressed="'+(v==="weak")+'">😟 দুর্বল</button>'+
+      '<button type="button" class="ok" data-weak="'+esc(c)+'" data-v="ok" aria-pressed="'+(v==="ok")+'">✅ পারি</button></div>';
+    }).join("");
+   box.querySelectorAll("[data-weak]").forEach(function(b){
+    b.addEventListener("click",function(){
+     var d=load(),k=subj+"|"+b.getAttribute("data-weak");
+     d[k]=d[k]===b.getAttribute("data-v")?"":b.getAttribute("data-v");
+     try{localStorage.setItem(key,JSON.stringify(d));}catch(e){}render();});});}
+  sel.addEventListener("change",render);render();})();
+ /* streak */
+ (function(){
+  var box=$(level+"StreakBox"),btn=$(level+"StreakBtn");if(!box)return;
+  var key="admission-"+level+"-streak";
+  function load(){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}}
+  function render(){
+   var d=load(),today=dateKey();
+   box.innerHTML='<div class="prepout">🔥 টানা রিভিশন স্ট্রিক: <b>'+bn(d.count||0)+
+    ' দিন</b>'+(d.last===today?" · আজকেরটা হয়ে গেছে ✅":" · আজ এখনো বাকি")+'</div>';}
+  if(btn)btn.addEventListener("click",function(){
+   var d=load(),today=dateKey();
+   if(d.last===today){render();return;}
+   var y=new Date();y.setDate(y.getDate()-1);
+   d.count=(d.last===dateKey(y)?(d.count||0)+1:1);
+   d.last=today;
+   try{localStorage.setItem(key,JSON.stringify(d));}catch(e){}render();});
+  render();})();
+ /* study timer + leaderboard */
+ (function(){
+  var clock=$(level+"StudyClock"),lb=$(level+"StudyLb");if(!clock)return;
+  var left=25*60,timer=null,key="admission-"+level+"-study-min";
+  function fmt(s){var m=Math.floor(s/60),x=s%60;
+   return bn((m<10?"0":"")+m+":"+(x<10?"0":"")+x);}
+  function draw(){clock.textContent=fmt(left);}
+  function renderLb(){
+   var total=0;try{total=+localStorage.getItem(key)||0;}catch(e){}
+   if(lb)lb.innerHTML='<div class="prepout">🏆 এই ডিভাইসে মোট ফোকাস: <b>'+bn(total)+
+    ' মিনিট</b> ('+bn(Math.floor(total/25))+' সেশন)। বন্ধুদের সঙ্গে আড্ডা চ্যাটে স্কোর মেলাও!</div>';}
+  function stop(){if(timer)clearInterval(timer);timer=null;}
+  if($(level+"StudyStart"))$(level+"StudyStart").addEventListener("click",function(){
+   if(timer)return;
+   timer=setInterval(function(){left--;draw();
+    if(left<=0){stop();left=25*60;draw();
+     var total=0;try{total=+localStorage.getItem(key)||0;
+      localStorage.setItem(key,String(total+25));}catch(e){}
+     renderLb();
+     clock.textContent="🎉 সেশন শেষ!";}},1000);});
+  if($(level+"StudyReset"))$(level+"StudyReset").addEventListener("click",function(){
+   stop();left=25*60;draw();});
+  draw();renderLb();})();
+ /* CQ common + writing */
+ if($(level+"CqCommonBox"))$(level+"CqCommonBox").innerHTML=
+  CQ_COMMON[level].map(function(c){
+   return '<div class="sylsub"><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p></div>';}).join("");
+ if($(level+"WritingBox"))$(level+"WritingBox").innerHTML=
+  WRITING.map(function(w){
+   return '<details class="writing"><summary>✍️ '+esc(w[0])+'</summary><ul>'+
+    w[1].map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></details>';}).join("");
+ /* board solve + shortcut videos */
+ if($(level+"SolveBox"))$(level+"SolveBox").innerHTML=
+  subjectsOf(bank).map(function(s){
+   return '<div class="vidrow"><span class="vch">🎬 '+esc(s)+' বোর্ড প্রশ্ন সলভ</span>'+
+    VIDEO_CHANNELS.map(function(c){
+     return '<a href="'+ytSearch(L+" "+s+" board question solve "+c[1])+
+      '" target="_blank" rel="noopener">▶️ '+esc(c[0])+'</a>';}).join("")+'</div>';}).join("");
+ if($(level+"ShortcutVidBox"))$(level+"ShortcutVidBox").innerHTML=
+  ["গণিত শর্টকাট ট্রিক","ক্যালকুলেটর হ্যাকস","MCQ শর্টকাট"].map(function(topic){
+   return '<div class="vidrow"><span class="vch">🧮 '+esc(topic)+'</span>'+
+    VIDEO_CHANNELS.map(function(c){
+     return '<a href="'+ytSearch(L+" "+topic+" "+c[1])+
+      '" target="_blank" rel="noopener">▶️ '+esc(c[0])+'</a>';}).join("")+'</div>';}).join("");
+ /* note gallery */
+ (function(){
+  var up=$(level+"NoteUpload"),gal=$(level+"NoteGallery"),share=$(level+"NoteShare");
+  if(share)share.href="https://wa.me/?text="+encodeURIComponent(
+   L+" প্রস্তুতির সবকিছু এক জায়গায়: https://admission-info-bd.netlify.app/");
+  if(!up||!gal)return;
+  up.addEventListener("change",function(){
+   Array.prototype.forEach.call(this.files,function(f){
+    if(!/^image\//.test(f.type))return;
+    var fig=document.createElement("figure");fig.className="campuscard";
+    var img=document.createElement("img");
+    img.src=URL.createObjectURL(f);img.alt="হাতে লেখা নোট: "+f.name;img.loading="lazy";
+    var cap=document.createElement("figcaption");cap.textContent=f.name;
+    fig.appendChild(img);fig.appendChild(cap);gal.appendChild(fig);});
+   this.value="";});})();
+ /* seat plan */
+ (function(){
+  var key="admission-"+level+"-seat",out=$(level+"SeatOut");
+  function load(){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}}
+  function render(){
+   var d=load();if(!out)return;
+   if(!d.centre){out.innerHTML="";return;}
+   out.innerHTML='<div class="prepout">🎫 <b>'+esc(d.centre)+'</b>'+
+    (d.room?" · "+esc(d.room):"")+(d.roll?" · রোল "+esc(d.roll):"")+
+    '<br><span class="prepnote">প্রবেশপত্রের সঙ্গে মিলিয়ে নাও।</span></div>';}
+  var d=load();
+  if($(level+"SeatCentre"))$(level+"SeatCentre").value=d.centre||"";
+  if($(level+"SeatRoom"))$(level+"SeatRoom").value=d.room||"";
+  if($(level+"SeatRoll"))$(level+"SeatRoll").value=d.roll||"";
+  if($(level+"SeatSave"))$(level+"SeatSave").addEventListener("click",function(){
+   var data={centre:$(level+"SeatCentre").value.trim(),
+    room:$(level+"SeatRoom").value.trim(),roll:$(level+"SeatRoll").value.trim()};
+   try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}render();});
+  render();})();
+ /* doubt solver */
+ if($(level+"DoubtBtn"))$(level+"DoubtBtn").addEventListener("click",function(){
+  var fab=$("chatFab");if(fab)fab.click();
+  setTimeout(function(){
+   var inp=$("chatInput");
+   if(inp){inp.value="Rei, আমার একটা doubt আছে: ";inp.focus();}},350);});
+ /* room invite */
+ if($(level+"RoomInvite"))$(level+"RoomInvite").addEventListener("click",function(){
+  var msg=$(level+"RoomMsg");
+  var text="চল একসঙ্গে পড়ি! "+L+" মোডে স্টাডি টাইমার চালু কর: https://admission-info-bd.netlify.app/";
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){
+    if(msg)msg.textContent="✅ আমন্ত্রণ লিংক কপি হয়েছে — বন্ধুদের পাঠাও।";},
+    function(){if(msg)msg.textContent=text;});
+  }else if(msg)msg.textContent=text;});
+ /* parent report */
+ if($(level+"ReportBtn"))$(level+"ReportBtn").addEventListener("click",function(){
+  var streak={},weakCount=0,revGot=0,revTotal=0,study=0;
+  try{streak=JSON.parse(localStorage.getItem("admission-"+level+"-streak")||"{}");}catch(e){}
+  try{var w=JSON.parse(localStorage.getItem("admission-"+level+"-weak")||"{}");
+   weakCount=Object.keys(w).filter(function(k){return w[k]==="weak";}).length;}catch(e){}
+  try{var r=JSON.parse(localStorage.getItem("admission-"+level+"-revision")||"{}");
+   Object.keys(r).forEach(function(k){revGot+=r[k]||0;});}catch(e){}
+  subjects.forEach(function(s){revTotal+=chaptersOf(s).length*3;});
+  try{study=+localStorage.getItem("admission-"+level+"-study-min")||0;}catch(e){}
+  var text="📋 "+L+" অগ্রগতি রিপোর্ট ("+dateKey()+")\n"+
+   "🔥 রিভিশন স্ট্রিক: "+(streak.count||0)+" দিন\n"+
+   "🔁 রিভিশন সম্পন্ন: "+revGot+"/"+revTotal+" ("+(revTotal?Math.round(revGot*100/revTotal):0)+"%)\n"+
+   "🎯 চিহ্নিত দুর্বল অধ্যায়: "+weakCount+"টি\n"+
+   "⏱️ মোট ফোকাস পড়া: "+study+" মিনিট\n"+
+   "— ভর্তি তথ্য ২০২৬–২৭";
+  $(level+"ReportBox").innerHTML='<div class="prepout"><pre style="white-space:pre-wrap;margin:0;font:inherit">'+
+   esc(text)+'</pre><div class="prepbtns">'+
+   '<a class="prepbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+
+   encodeURIComponent(text)+'">💬 WhatsApp-এ পাঠাও</a></div></div>';});
+ /* offline pack */
+ if($(level+"OfflinePack"))$(level+"OfflinePack").addEventListener("click",function(){
+  var box=$(level+"PackBox");
+  box.innerHTML=Object.keys(formulas).map(function(s){
+   return '<div class="notesheet"><h4>📄 '+esc(L)+' '+esc(s)+' নোট শিট</h4><ul>'+
+    formulas[s].map(function(f){return '<li><b>'+esc(f[0])+':</b> '+esc(f[1])+'</li>';}).join("")+
+    '</ul></div>';}).join("");
+  printSheets(box.innerHTML);});
+}
+wireLevel("hsc",HSC_Q,FORMULAS_H,Object.keys(HSC_SYLLABUS),
+ function(s){return HSC_SYLLABUS[s]||[];},
+ ["পদার্থবিজ্ঞান","উচ্চতর গণিত","রসায়ন","জীববিজ্ঞান","বাংলা","English","ICT"]);
+wireLevel("ssc",SSC_Q,FORMULAS_S,SSC_SYLLABUS.map(function(s){return s[0];}),
+ function(s){var f=SSC_SYLLABUS.filter(function(x){return x[0]===s;})[0];return f?f[1]:[];},
+ ["গণিত","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান","বাংলা","English","ICT","বাংলাদেশ ও বিশ্বপরিচয়"]);
+
+
+
+/* সহজ ব্যবহার: voice guide, low data, big font, one-tap home */
+(function(){
+ function speak(text){
+  try{
+   if(!("speechSynthesis" in window))return false;
+   window.speechSynthesis.cancel();
+   var u=new SpeechSynthesisUtterance(text);
+   u.lang="bn-BD";u.rate=0.92;
+   var voices=window.speechSynthesis.getVoices();
+   for(var i=0;i<voices.length;i++){
+    if(voices[i].lang&&voices[i].lang.indexOf("bn")===0){u.voice=voices[i];break;}}
+   window.speechSynthesis.speak(u);
+   return true;
+  }catch(e){return false;}
+ }
+ var guide="আসসালামু আলাইকুম। এই পেজে তোমার পড়ার সবকিছু আছে। "+
+  "নিচের বড় কার্ডগুলোর যেকোনো একটায় চাপ দাও। "+
+  "আজকের প্রশ্ন খেলা দিয়ে শুরু করো, প্রতিদিন মাত্র দশটা প্রশ্ন। "+
+  "যে অধ্যায় বুঝতে পারছ না, বিনামূল্যে ভিডিও ক্লাস কার্ডে গিয়ে সেই অধ্যায়ের ক্লাস দেখো। "+
+  "পড়া শেষ হলে কোন অধ্যায় শেষ হলো, সেখানে টিক দাও। "+
+  "ডেটা বাঁচাতে কম ডেটা মোড চালু করো, আর লেখা ছোট লাগলে বড় লেখা বাটনে চাপ দাও।";
+ ["hsc","ssc"].forEach(function(level){
+  var vb=$(level+"VoiceBtn"),lb=$(level+"LowDataBtn"),
+      fb=$(level+"BigFontBtn"),hb=$(level+"HomeBtn");
+  if(vb)vb.addEventListener("click",function(){
+   if(!speak(guide))vb.innerHTML="🔊 এই ফোনে শোনা যাচ্ছে না<br><small>নিচের লেখা পড়ে নাও</small>";});
+  if(lb)lb.addEventListener("click",function(){
+   var on=document.body.classList.toggle("lowdata");
+   lb.setAttribute("aria-pressed",on?"true":"false");
+   try{localStorage.setItem("admission-lowdata",on?"1":"0");}catch(e){}});
+  if(fb)fb.addEventListener("click",function(){
+   var on=document.body.classList.toggle("bigfont");
+   fb.setAttribute("aria-pressed",on?"true":"false");
+   try{localStorage.setItem("admission-bigfont",on?"1":"0");}catch(e){}});
+  if(hb)hb.addEventListener("click",function(){
+   var sec=$(level+"Sec");
+   if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});});
+ });
+ try{
+  if(localStorage.getItem("admission-lowdata")==="1"){
+   document.body.classList.add("lowdata");
+   ["hsc","ssc"].forEach(function(l){var b=$(l+"LowDataBtn");
+    if(b)b.setAttribute("aria-pressed","true");});}
+  if(localStorage.getItem("admission-bigfont")==="1"){
+   document.body.classList.add("bigfont");
+   ["hsc","ssc"].forEach(function(l){var b=$(l+"BigFontBtn");
+    if(b)b.setAttribute("aria-pressed","true");});}
+ }catch(e){}
+})();
 
 /* ---------- settings: theme auto, Bangla/English, offline, favourites ---------- */
 (function(){
@@ -8280,13 +9596,13 @@ var PRACTICAL=[
   "🎒 পরীক্ষার দিনের চেকলিস্ট":"🎒 Exam-Day Checklist","🧮 GPA ক্যালকুলেটর":"🧮 GPA Calculator",
   "🧭 বিষয় বাছাই গাইড":"🧭 Subject Choice Guide","🏠 হল/হোস্টেল":"🏠 Hall/Hostel",
   "🎓 বৃত্তি":"🎓 Scholarships","📊 কাট মার্ক ও প্রতিযোগিতা":"📊 Cut Mark & Competition",
-  "✍️ লিখিত অনুশীলন":"✍️ Written Practice","📖 দৈনিক ভোকাবুলারি":"📖 Daily Vocabulary",
-  "📚 সিলেবাস ট্র্যাকার":"📚 Syllabus Tracker","🗓️ সাপ্তাহিক রুটিন":"🗓️ Weekly Routine",
-  "✍️ অধ্যায় CQ/MCQ":"✍️ Chapter CQ/MCQ","🛣️ আগাম ভর্তি রোডম্যাপ":"🛣️ Early Admission Roadmap",
-  "🎯 GPA টার্গেট":"🎯 GPA Target","📄 বোর্ড প্রশ্ন ব্যাংক":"📄 Board Question Bank",
-  "⏱️ মডেল টেস্ট টাইমার":"⏱️ Model Test Timer","⭐ সাজেশন অধ্যায়":"⭐ Suggestion Chapters",
-  "🖼️ হ্যান্ড নোট গ্যালারি":"🖼️ Hand Note Gallery","🧮 গণিত শর্টকাট":"🧮 Math Shortcuts",
-  "📚 বাংলা সাহিত্য কুইজ":"📚 Bangla Literature Quiz","💻 ICT প্র্যাকটিস":"💻 ICT Practice",
+  "✍️ লিখিত অনুশীলন":"✍️ Written Practice","📖 দৈনিক ইংরেজি শব্দ শেখা":"📖 Daily Vocabulary",
+  "📚 কোন অধ্যায় শেষ হলো":"📚 Syllabus Tracker","🗓️ কখন কোনটা পড়বে":"🗓️ Weekly Routine",
+  "✍️ অধ্যায়ের প্রশ্ন অনুশীলন":"✍️ Chapter CQ/MCQ","🛣️ HSC-র পর কোথায় যাবে":"🛣️ Early Admission Roadmap",
+  "🎯 কত নম্বর লাগবে হিসাব":"🎯 GPA Target","📄 বোর্ডের মতো প্রশ্ন":"📄 Board Question Bank",
+  "⏱️ ঘড়ি ধরে পরীক্ষা":"⏱️ Model Test Timer","⭐ গুরুত্বপূর্ণ অধ্যায়":"⭐ Suggestion Chapters",
+  "🖼️ হাতে লেখা নোট গ্যালারি":"🖼️ Hand Note Gallery","🧮 গণিতের সহজ ট্রিক":"🧮 Math Shortcuts",
+  "📚 বাংলা গল্প-কবিতা খেলা":"📚 Bangla Literature Quiz","💻 ICT প্রশ্ন অনুশীলন":"💻 ICT Practice",
   "🧪 প্র্যাকটিক্যাল খাতা গাইড":"🧪 Practical Notebook Guide",
   "সব বিশ্ববিদ্যালয়ের ভর্তি, এক জায়গায়।":"All university admissions, in one place.",
   "ডেডলাইন, ফি আর পরীক্ষার তারিখ — পরিষ্কার, গোছানো, সবসময় হালনাগাদ।":
