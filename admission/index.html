@@ -1561,6 +1561,91 @@ body.bigfont .modecard b{font-size:1.22rem}
 body.bigfont .preptab,body.bigfont .prepbtn{font-size:1.18rem}
 body.lowdata img,body.lowdata canvas.poster-card,body.lowdata .herofloat{display:none!important}
 body.lowdata *{animation:none!important;transition:none!important}
+
+/* ===== শিক্ষক ছাড়াই পড়া (প্রান্তিক শিক্ষার্থী) ===== */
+.noschool{border:2.5px solid var(--brand);background:var(--greenbg);border-radius:20px;
+ padding:18px 16px;margin:16px 0}
+.noschool h3{margin:0 0 6px;font-size:1.35rem}
+.noschool h4{margin:4px 0 8px;font-size:1.18rem}
+.nshead p{margin:0 0 10px}
+.nsflow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.nsflow li{display:inline-flex;align-items:center;gap:7px;background:var(--card);
+ border:1.5px solid var(--line);border-radius:999px;padding:7px 13px 7px 8px;font-weight:700}
+.nsflow b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+ background:var(--brand);color:var(--onbrand)}
+.nsbig{width:100%;min-height:64px;border:0;border-radius:16px;background:var(--brand);
+ color:var(--onbrand);font-size:1.18rem;font-weight:800;cursor:pointer;padding:14px}
+.nsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.nscard{display:grid;gap:3px;justify-items:start;text-align:left;border:2px solid var(--line);
+ background:var(--card);color:var(--ink);border-radius:16px;padding:14px 12px;cursor:pointer;min-height:112px}
+.nscard span{font-size:1.9rem;line-height:1.1}
+.nscard b{font-size:1.05rem;line-height:1.3}
+.nscard small{color:var(--mut);font-size:.9rem;line-height:1.35}
+.nscard[aria-pressed=true]{border-color:var(--brand);background:var(--chip);
+ box-shadow:0 0 0 2px var(--brand) inset}
+.nspanel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+ padding:16px 14px;margin-top:12px}
+.nspanel[hidden]{display:none}
+.nsstep{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;
+ padding:13px 14px;margin:10px 0}
+.nsstep h5{margin:0 0 8px;font-size:1.05rem}
+.nsstep ul{margin:6px 0;padding-left:20px}
+.nsstep li{margin:5px 0}
+.nslabel{display:grid;gap:5px;font-weight:700;margin:12px 0}
+.nslabel textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;
+ background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.nstask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1.5px solid var(--line);
+ background:var(--bg);border-radius:14px;padding:12px 13px;margin:9px 0}
+.nstask .nt{flex:1 1 210px;min-width:0}
+.nstask .nt b{display:block;font-size:1.05rem}
+.nstask .nt span{color:var(--mut);font-size:.93rem}
+.nstask.done{opacity:.75}
+.nstask.done .nt b{text-decoration:line-through}
+.nsdonebtn{min-height:52px;min-width:118px}
+.nscatch{border-top:2px dashed var(--line);margin-top:18px;padding-top:14px}
+.nsstatus{border-radius:14px;padding:13px 14px;margin:10px 0;font-weight:600;
+ background:var(--chip);border:1.5px solid var(--line)}
+.nsstatus.warn{background:var(--amberbg);border-color:var(--amber)}
+.nsstatus.good{background:var(--greenbg);border-color:var(--brand)}
+.nsbacklog{display:flex;flex-wrap:wrap;gap:9px;align-items:center;border:1.5px solid var(--amber);
+ background:var(--amberbg);border-radius:13px;padding:10px 12px;margin:8px 0}
+.nsbacklog span{flex:1 1 200px;font-weight:600}
+.nsweekclock{font-size:1.5rem;font-weight:800;color:var(--brand);text-align:center;margin:8px 0}
+.nsweekclock.urgent{color:var(--accent)}
+@media(max-width:640px){.nsgrid{grid-template-columns:1fr 1fr}
+ .nscard{min-height:118px;padding:13px 11px}.nscard b{font-size:1rem}
+ .nsbig{font-size:1.08rem}.noschool{padding:15px 12px}
+ .nsdonebtn{flex:1 1 100%}}
+body.bigfont .nscard b{font-size:1.18rem}
+body.bigfont .nsbig{font-size:1.28rem}
+/* রঙিন মজার ডিজাইন — তবু সহজ ও বড় বাটন */
+.noschool{background:linear-gradient(160deg,var(--greenbg),var(--violetbg));
+ border-color:var(--brand);box-shadow:0 14px 34px rgba(4,106,56,.18)}
+.nsbig{background:linear-gradient(90deg,#046a38,#0d9488 55%,#4f46e5);
+ box-shadow:0 10px 24px rgba(13,148,136,.35);letter-spacing:.01em}
+.nsflow li:nth-child(1){background:#dcfce7;color:#14532d}
+.nsflow li:nth-child(2){background:#dbeafe;color:#1e3a8a}
+.nsflow li:nth-child(3){background:#fef3c7;color:#713f12}
+.nsflow li:nth-child(4){background:#fce7f3;color:#831843}
+.nscard{color:#12241c;border-color:transparent;min-height:126px;
+ box-shadow:0 6px 16px rgba(18,36,28,.10)}
+.nscard small{color:#43564d}
+.nscard span{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;
+ background:rgba(255,255,255,.78);font-size:2rem}
+.nscard:nth-child(1){background:#dcfce7}
+.nscard:nth-child(2){background:#dbeafe}
+.nscard:nth-child(3){background:#fce7f3}
+.nscard:nth-child(4){background:#fef3c7}
+.nscard:nth-child(5){background:#ede9fe}
+.nscard:nth-child(6){background:#ffedd5}
+.nscard:nth-child(7){background:#ccfbf1}
+.nscard[aria-pressed=true]{border-color:var(--brand);
+ box-shadow:0 0 0 3px var(--brand) inset,0 8px 20px rgba(4,106,56,.22)}
+@media(hover:hover){.nscard{transition:transform .15s ease}
+ .nscard:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.nscard{transition:none}
+ .nscard:hover{transform:none}}
+
 </style>
 <style>
 /* ---- admit-card / seat-plan alert banner ---- */
@@ -1740,7 +1825,166 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 <li>যে অধ্যায় বুঝতে পারছ না, “বিনামূল্যে ভিডিও ক্লাস”-এ গিয়ে সেই অধ্যায়ের ক্লাস দেখো।</li>
 <li>পড়া শেষ হলে কোন অধ্যায় শেষ হলোে টিক দাও।</li></ol></div>
 <div class="datanote">📶 <b>ডেটা বাঁচাও:</b> কুইজ, সূত্র, নোট — এগুলোতে খুব কম ডেটা লাগে। শুধু ভিডিও ক্লাস দেখতে বেশি ডেটা লাগবে, তাই ভিডিও Wi-Fi পেলে দেখো।</div>
+<!--NOSCHOOL-->
+<div class="noschool" id="hscNoSchool">
+<div class="nshead">
+<h3>🏡 শিক্ষক / কোচিং ছাড়াই HSC পড়া</h3>
+<p>গ্রামে বা প্রান্তিক এলাকায় থাকলেও চিন্তা নেই। শুধু এই ধাপগুলো মানলেই হবে:</p>
+<ol class="nsflow">
+<li><b>১</b> ক্লাস দেখো</li><li><b>২</b> নোট পড়ো</li><li><b>৩</b> MCQ দাও</li><li><b>৪</b> ভুল শেখো</li>
+</ol>
+<button type="button" class="nsbig" data-ns-open="hsc" data-ns-panel="today">▶️ আজ কী পড়বো? এখানে চাপ দাও</button>
+</div>
+<div class="nsgrid" role="group" aria-label="শিক্ষক ছাড়াই পড়ার ৬টি বাটন">
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="chapter" aria-pressed="true"><span aria-hidden="true">📚</span><b>অধ্যায় ধরে পড়া</b><small>ক্লাস + নোট + MCQ একসঙ্গে</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="today" aria-pressed="false"><span aria-hidden="true">🗓️</span><b>আজকের পড়ার প্ল্যান</b><small>আজ কী পড়বে, বলে দিই</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="doubt" aria-pressed="false"><span aria-hidden="true">💬</span><b>Rei-কে doubt জিজ্ঞেস</b><small>না বুঝলে প্রশ্ন লেখো</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="board" aria-pressed="false"><span aria-hidden="true">✍️</span><b>বোর্ড প্রশ্ন ধাপে ধাপে</b><small>এক ধাপ করে সমাধান</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="weekly" aria-pressed="false"><span aria-hidden="true">📝</span><b>সাপ্তাহিক মডেল টেস্ট</b><small>২৫ প্রশ্ন · ভুল বুঝিয়ে দেব</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="offline" aria-pressed="false"><span aria-hidden="true">📴</span><b>অফলাইন প্যাক</b><small>নেট ছাড়াও পড়া যাবে</small></button>
+<button type="button" class="nscard" data-ns-open="hsc" data-ns-panel="scholar" aria-pressed="false"><span aria-hidden="true">🎓</span><b>বৃত্তির খবর</b><small>SSC/HSC বৃত্তি ও মনে করানো</small></button>
+</div>
+
+<div class="nspanel" id="hscNsPanel-chapter">
+<h4>📚 অধ্যায় ধরে পড়া — ক্লাস + নোট + MCQ</h4>
+<p class="prepnote">প্রথমে বিষয় বাছো, তারপর অধ্যায় বাছো। নিচে ওই অধ্যায়ের ফ্রি ক্লাস, নোট আর MCQ — সব এক জায়গায় পাবে।</p>
+<div class="prepgrid">
+<label>১) বিষয় বাছো<select id="hscNsSubj"></select></label>
+<label>২) অধ্যায় বাছো<select id="hscNsChapter"></select></label>
+</div>
+<div id="hscNsChapterOut"></div>
+<div id="hscNsMcqBox"></div>
+</div>
+
+<div class="nspanel" id="hscNsPanel-today" hidden>
+<h4>🗓️ আজকের পড়ার প্ল্যান</h4>
+<div class="prepgrid"><label>আজ কত ঘণ্টা পড়তে পারবে?<select id="hscNsHours"><option value="2">২ ঘণ্টা</option><option value="3" selected>৩ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option></select></label></div>
+<div id="hscNsTodayOut"><p class="prepnote">উপরের বড় বাটনে চাপ দিলেই আজকের প্ল্যান তৈরি হবে।</p></div>
+<div class="nscatch" id="hscNsCatch">
+<h4>⏰ প্ল্যান মিস হলে কী হবে? — ধরিয়ে দেওয়ার ব্যবস্থা</h4>
+<p class="prepnote">একদিন পড়া মিস হলেই সব শেষ না। মিস হওয়া পড়া নিজে নিজে পরের দিনের প্ল্যানে চলে আসবে, আর পরীক্ষার তারিখ অনুযায়ী প্ল্যান বদলে যাবে।</p>
+<div class="prepgrid"><label>তোমার পরীক্ষার তারিখ বসাও<input type="date" id="hscNsExamDate"></label></div>
+<div id="hscNsCatchOut"></div>
+<div class="prepgrid"><label>মিস হওয়া পড়া নিজে যোগ করো<input type="text" id="hscNsMissInput" placeholder="যেমন: গণিত — সেট ও ফাংশন"></label></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn ghost" id="hscNsMissAdd">➕ মিসের তালিকায় যোগ করো</button>
+<button type="button" class="prepbtn" id="hscNsCatchBtn">🚀 আমাকে ধরিয়ে দাও (সহজ প্ল্যান)</button>
+</div>
+<div id="hscNsBacklogOut"></div>
+<div id="hscNsCatchPlanOut"></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="hscNsRestart">🌱 আবার শুরু করি</button>
+<button type="button" class="prepbtn ghost" id="hscNsTiny">⏱️ শুধু ১৫ মিনিট পড়ি</button>
+</div>
+<p class="prepnote">পিছিয়ে গেলে নিজেকে বকা দিও না। “আবার শুরু করি” চাপ দিলে পুরনো মিসের তালিকা মুছে আজ থেকে নতুন করে শুরু হবে। মন না বসলে শুধু ১৫ মিনিটের ছোট লক্ষ্যটা করো — সেটাই যথেষ্ট।</p>
+<div id="hscNsTinyOut"></div>
+<h4 style="margin:16px 0 6px">👥 বন্ধু আর অভিভাবককে জানাও</h4>
+<div class="prepbtns">
+<button type="button" class="prepbtn ghost" id="hscNsFriend">🔥 বন্ধুকে streak মনে করাও</button>
+<button type="button" class="prepbtn ghost" id="hscNsParent">👨‍👩‍👧 অভিভাবকের রিপোর্ট বানাও</button>
+</div>
+<h4 style="margin:16px 0 6px">🤝 পড়ার বন্ধু খুঁজো (Study Buddy)</h4>
+<p class="prepnote">একা পড়তে মন না বসলে একই ক্লাসের বন্ধুর সঙ্গে জুটি বাঁধো। নিচে বেছে নিলে আড্ডা চ্যাটে দেওয়ার মতো একটা পোস্ট বানিয়ে দেব — যার মিলবে, সে উত্তর দেবে।</p>
+<div class="prepgrid">
+<label>কোন বিষয়ে বন্ধু চাও?<select id="hscNsBuddySubj"></select></label>
+<label>কখন একসঙ্গে পড়বে?<select id="hscNsBuddyTime"><option>ভোরে</option><option>বিকেলে</option><option selected>সন্ধ্যায়</option><option>রাতে</option></select></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscNsBuddyBtn">🤝 পড়ার বন্ধুর পোস্ট বানাও</button></div>
+<div id="hscNsShareOut"></div>
+</div>
+</div>
+
+<div class="nspanel" id="hscNsPanel-doubt" hidden>
+<h4>💬 Rei-কে doubt জিজ্ঞেস করো</h4>
+<p class="prepnote">যে অঙ্ক বা অধ্যায় বুঝতে পারছ না, এখানে লেখো। তারপর বড় বাটনে চাপ দিলে আড্ডা চ্যাট খুলবে — প্রশ্নটা তৈরি থাকবে, শুধু পাঠিয়ে দিলেই Rei ধাপে ধাপে বুঝিয়ে দেবে।</p>
+<div class="prepbtns" id="hscNsDoubtChips">
+<button type="button" class="prepbtn ghost" data-doubt-example="এই অঙ্কটা ধাপে ধাপে বুঝিয়ে দাও: ">🧮 অঙ্ক বুঝিয়ে দাও</button>
+<button type="button" class="prepbtn ghost" data-doubt-example="এই সূত্রটা কোথা থেকে এলো, সহজ করে বোঝাও: ">📐 সূত্র বোঝাও</button>
+<button type="button" class="prepbtn ghost" data-doubt-example="এই অধ্যায়টা সহজ বাংলায় বুঝিয়ে দাও: ">📖 অধ্যায় বোঝাও</button>
+</div>
+<div class="prepbtns">
+<label class="prepbtn" style="display:inline-flex;align-items:center;cursor:pointer">📷 ছবি তুলে অঙ্ক পাঠাও
+<input id="hscNsDoubtPhoto" type="file" accept="image/*" capture="environment" hidden></label>
+<button type="button" class="prepbtn ghost" id="hscNsDoubtVoice">🎤 মুখে বলে প্রশ্ন করো</button>
+</div>
+<p class="prepnote">খাতার অঙ্কের ছবি তুললে Rei ছবি দেখে ধাপে ধাপে সমাধান করে দেবে। লিখতে কষ্ট হলে 🎤 বাটনে চাপ দিয়ে মুখে বলো — কথা লেখা হয়ে যাবে।</p>
+<div id="hscNsDoubtPhotoBox"></div>
+<div class="nsstep"><h5>📓 খাতা চেক করাও</h5>
+<p class="prepnote">নিজে লেখা উত্তরের খাতার ছবি পাঠালে Rei ভুলগুলো ধরিয়ে দেবে, কত নম্বর পেতে পারো তার ধারণা দেবে, আর কী ঠিক করলে নম্বর বাড়বে বলে দেবে।</p>
+<div class="prepbtns"><label class="prepbtn" style="display:inline-flex;align-items:center;cursor:pointer">📷 খাতার ছবি তোলো
+<input id="hscNsKhataPhoto" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div id="hscNsKhataBox"></div></div>
+<label class="nslabel">তোমার প্রশ্ন লেখো<textarea id="hscNsDoubtInput" rows="3" maxlength="420" placeholder="যেমন: SSC গণিতের সেট অধ্যায়ে A∩B কীভাবে বের করে বুঝতে পারছি না"></textarea></label>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="hscNsDoubtSend">💬 Rei-কে পাঠাও</button>
+<button type="button" class="prepbtn ghost" id="hscNsDoubtCopy">📋 প্রশ্ন কপি করো</button>
+</div>
+<p class="prepnote" id="hscNsDoubtMsg" role="status"></p>
+<p class="prepnote">⚠️ চ্যাটটা সবার জন্য খোলা — নিজের ফোন নম্বর বা পাসওয়ার্ড কখনো লিখো না। শুধু পড়ার প্রশ্ন লেখো।</p>
+</div>
+
+<div class="nspanel" id="hscNsPanel-board" hidden>
+<h4>✍️ বোর্ড-ধাঁচের প্রশ্ন — ধাপে ধাপে সমাধান</h4>
+<p class="prepnote">আগে নিজে খাতায় চেষ্টা করো। তারপর “পরের ধাপ দেখাও” চাপ দিয়ে এক ধাপ করে মিলিয়ে নাও। এগুলো বোর্ডের ধাঁচে বানানো অনুশীলনী প্রশ্ন।</p>
+<div class="prepgrid"><label>প্রশ্ন বাছো<select id="hscNsBoardSel"></select></label></div>
+<div id="hscNsBoardOut"></div>
+</div>
+
+<div class="nspanel" id="hscNsPanel-weekly" hidden>
+<h4>📝 সাপ্তাহিক মডেল টেস্ট — ২৫ প্রশ্ন, ২৫ মিনিট</h4>
+<p class="prepnote">প্রতি সপ্তাহে নতুন সেট। উত্তর দিলেই ঠিক-ভুল আর কারণ জানবে। শেষে ভুলগুলোর তালিকা পাবে — সেগুলো আবার পড়লেই নম্বর বাড়বে। শুক্রবারে দিলে সবচেয়ে ভালো হয়।</p>
+<div id="hscNsWeeklyLast"></div>
+<div id="hscNsPredict"></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="hscNsWeeklyStart">▶️ এই সপ্তাহের মডেল টেস্ট শুরু</button></div>
+<div id="hscNsWeeklyBox"></div>
+</div>
+
+<div class="nspanel" id="hscNsPanel-offline" hidden>
+<h4>📴 অফলাইন প্যাক — নেট ছাড়াও পড়ো</h4>
+<p class="prepnote">বাজারে বা স্কুলে Wi-Fi পেলে একবার ডাউনলোড করে রাখো। তারপর বাড়িতে নেট না থাকলেও ফাইলটা খুলে পড়তে পারবে। শুধু ভিডিও ক্লাস দেখতে নেট লাগবে।</p>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="hscNsOfflineFile">⬇️ অফলাইন প্যাক ফাইল ডাউনলোড</button>
+<button type="button" class="prepbtn ghost" id="hscNsOfflinePrint">🖨️ সব নোট প্রিন্ট / PDF</button>
+<button type="button" class="prepbtn ghost" id="hscNsOfflineSave">📴 সাইট অফলাইনে সেভ করো</button>
+<button type="button" class="prepbtn ghost" id="hscNsLowData">📶 কম ডেটা মোড চালু/বন্ধ</button>
+</div>
+<p class="prepnote" id="hscNsOfflineMsg" role="status"></p>
+<ul class="checklist">
+<li>ডাউনলোড করা ফাইলে থাকবে: আজকের প্ল্যান, সব বিষয়ের সূত্র-নোট আর অধ্যায়ের তালিকা।</li>
+<li>ভিডিও দেখতে হলে Wi-Fi পেলে YouTube অ্যাপে ক্লাসটা ডাউনলোড করে রাখো — পরে নেট ছাড়া দেখা যাবে।</li>
+<li>ডেটা বাঁচাতে কম ডেটা মোড চালু রাখো; কুইজ আর নোটে খুব কম ডেটা লাগে।</li>
+</ul>
+</div>
+
+<div class="nspanel" id="hscNsPanel-scholar" hidden>
+<h4>🎓 HSC বৃত্তির খবর ও মনে করানো</h4>
+<p class="prepnote">HSC ফলাফলের ভিত্তিতে বোর্ড/শিক্ষা মন্ত্রণালয়ের মাধ্যমে মেধাবৃত্তি দেওয়া হয়। কবে বিজ্ঞপ্তি আসবে, কত টাকা — এগুলো প্রতি বছর বদলায়, তাই অনুমান করে বলছি না। ফল বের হলেই স্কুল/কলেজ অফিস আর নিজ বোর্ডের ওয়েবসাইটে খোঁজ নাও।</p>
+<div class="guidegrid">
+<div class="guidecard"><h4>🏛️ সরকারি মেধাবৃত্তি</h4><p>ফলাফলের মেধার ভিত্তিতে বোর্ডের মাধ্যমে তালিকা হয়। নাম এলে স্কুল/কলেজ থেকেই সাধারণত জানানো হয় — অফিসে যোগাযোগ রাখো।</p></div>
+<div class="guidecard"><h4>🤲 উপবৃত্তি / শিক্ষা সহায়তা</h4><p>অসচ্ছল ও মেধাবী শিক্ষার্থীদের জন্য সরকারি সহায়তার ব্যবস্থা আছে। শর্ত ও সময় বিজ্ঞপ্তি অনুযায়ী বদলায় — অফিসিয়াল বিজ্ঞপ্তি ছাড়া কোথাও টাকা দিও না।</p></div>
+<div class="guidecard"><h4>⚠️ প্রতারণা থেকে সাবধান</h4><p>বৃত্তির নামে কেউ টাকা, OTP বা পাসওয়ার্ড চাইলে সেটা প্রতারণা। আবেদন শুধু স্কুল/কলেজ অফিস বা অফিসিয়াল ওয়েবসাইটেই করো।</p></div>
+</div>
+<h4 style="margin:14px 0 6px">📋 কাগজপত্র গুছিয়ে রাখো</h4>
+<ul class="checklist">
+<li>ফলাফলের মার্কশিট / ট্রান্সক্রিপ্টের কপি</li>
+<li>প্রবেশপত্র ও রেজিস্ট্রেশন কার্ডের কপি</li>
+<li>পাসপোর্ট সাইজ ছবি</li>
+<li>অভিভাবকের মোবাইল ব্যাংকিং / ব্যাংক তথ্য (অফিস চাইলে)</li>
+<li>স্কুল/কলেজের প্রত্যয়নপত্র (অফিস থেকে নিতে হয়)</li>
+</ul>
+<p class="prepnote">এগুলো সাধারণত লাগে — আসল তালিকা বিজ্ঞপ্তি আর অফিস থেকে মিলিয়ে নাও।</p>
+<div class="prepgrid"><label>কবে মনে করিয়ে দেব?<input type="date" id="hscNsScholarDate"></label></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="hscNsScholarRemind">🔔 বৃত্তির খবর মনে করাও</button>
+<button type="button" class="prepbtn ghost" id="hscNsScholarAsk">💬 Rei-কে বৃত্তির খবর জিজ্ঞেস করো</button>
+</div>
+<p class="prepnote" id="hscNsScholarMsg" role="status"></p>
+</div>
+</div>
+<!--/NOSCHOOL-->
 <div class="modegrid">
+<button type="button" class="modecard" data-ns-jump="hsc"><span class="mi" aria-hidden="true">🏡</span><b>শিক্ষক ছাড়াই পড়া</b><span>ক্লাস · নোট · MCQ · আজকের প্ল্যান</span></button>
+
 <button type="button" class="modecard" data-goto-h="hpanel-daily"><span class="mi" aria-hidden="true">📝</span><b>আজকের প্রশ্ন খেলা</b><span>প্রতিদিন নতুন ১০ প্রশ্ন</span></button>
 <button type="button" class="modecard" data-goto-h="hpanel-syllabus"><span class="mi" aria-hidden="true">📚</span><b>কোন অধ্যায় শেষ হলো</b><span>বিষয়ভিত্তিক অধ্যায়ের তালিকা</span></button>
 <button type="button" class="modecard" data-goto-h="hpanel-cq"><span class="mi" aria-hidden="true">✍️</span><b>অধ্যায়ের প্রশ্ন অনুশীলন</b><span>সৃজনশীল + বিষয়ভিত্তিক MCQ</span></button>
@@ -2082,7 +2326,166 @@ catch(e){document.body.setAttribute("data-mode","admission");}
 <li>যে অধ্যায় বুঝতে পারছ না, “বিনামূল্যে ভিডিও ক্লাস”-এ গিয়ে সেই অধ্যায়ের ক্লাস দেখো।</li>
 <li>পড়া শেষ হলে কোন অধ্যায় শেষ হলোে টিক দাও।</li></ol></div>
 <div class="datanote">📶 <b>ডেটা বাঁচাও:</b> কুইজ, সূত্র, নোট — এগুলোতে খুব কম ডেটা লাগে। শুধু ভিডিও ক্লাস দেখতে বেশি ডেটা লাগবে, তাই ভিডিও Wi-Fi পেলে দেখো।</div>
+<!--NOSCHOOL-->
+<div class="noschool" id="sscNoSchool">
+<div class="nshead">
+<h3>🏡 শিক্ষক / কোচিং ছাড়াই SSC পড়া</h3>
+<p>গ্রামে বা প্রান্তিক এলাকায় থাকলেও চিন্তা নেই। শুধু এই ধাপগুলো মানলেই হবে:</p>
+<ol class="nsflow">
+<li><b>১</b> ক্লাস দেখো</li><li><b>২</b> নোট পড়ো</li><li><b>৩</b> MCQ দাও</li><li><b>৪</b> ভুল শেখো</li>
+</ol>
+<button type="button" class="nsbig" data-ns-open="ssc" data-ns-panel="today">▶️ আজ কী পড়বো? এখানে চাপ দাও</button>
+</div>
+<div class="nsgrid" role="group" aria-label="শিক্ষক ছাড়াই পড়ার ৬টি বাটন">
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="chapter" aria-pressed="true"><span aria-hidden="true">📚</span><b>অধ্যায় ধরে পড়া</b><small>ক্লাস + নোট + MCQ একসঙ্গে</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="today" aria-pressed="false"><span aria-hidden="true">🗓️</span><b>আজকের পড়ার প্ল্যান</b><small>আজ কী পড়বে, বলে দিই</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="doubt" aria-pressed="false"><span aria-hidden="true">💬</span><b>Rei-কে doubt জিজ্ঞেস</b><small>না বুঝলে প্রশ্ন লেখো</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="board" aria-pressed="false"><span aria-hidden="true">✍️</span><b>বোর্ড প্রশ্ন ধাপে ধাপে</b><small>এক ধাপ করে সমাধান</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="weekly" aria-pressed="false"><span aria-hidden="true">📝</span><b>সাপ্তাহিক মডেল টেস্ট</b><small>২৫ প্রশ্ন · ভুল বুঝিয়ে দেব</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="offline" aria-pressed="false"><span aria-hidden="true">📴</span><b>অফলাইন প্যাক</b><small>নেট ছাড়াও পড়া যাবে</small></button>
+<button type="button" class="nscard" data-ns-open="ssc" data-ns-panel="scholar" aria-pressed="false"><span aria-hidden="true">🎓</span><b>বৃত্তির খবর</b><small>SSC/HSC বৃত্তি ও মনে করানো</small></button>
+</div>
+
+<div class="nspanel" id="sscNsPanel-chapter">
+<h4>📚 অধ্যায় ধরে পড়া — ক্লাস + নোট + MCQ</h4>
+<p class="prepnote">প্রথমে বিষয় বাছো, তারপর অধ্যায় বাছো। নিচে ওই অধ্যায়ের ফ্রি ক্লাস, নোট আর MCQ — সব এক জায়গায় পাবে।</p>
+<div class="prepgrid">
+<label>১) বিষয় বাছো<select id="sscNsSubj"></select></label>
+<label>২) অধ্যায় বাছো<select id="sscNsChapter"></select></label>
+</div>
+<div id="sscNsChapterOut"></div>
+<div id="sscNsMcqBox"></div>
+</div>
+
+<div class="nspanel" id="sscNsPanel-today" hidden>
+<h4>🗓️ আজকের পড়ার প্ল্যান</h4>
+<div class="prepgrid"><label>আজ কত ঘণ্টা পড়তে পারবে?<select id="sscNsHours"><option value="2">২ ঘণ্টা</option><option value="3" selected>৩ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option></select></label></div>
+<div id="sscNsTodayOut"><p class="prepnote">উপরের বড় বাটনে চাপ দিলেই আজকের প্ল্যান তৈরি হবে।</p></div>
+<div class="nscatch" id="sscNsCatch">
+<h4>⏰ প্ল্যান মিস হলে কী হবে? — ধরিয়ে দেওয়ার ব্যবস্থা</h4>
+<p class="prepnote">একদিন পড়া মিস হলেই সব শেষ না। মিস হওয়া পড়া নিজে নিজে পরের দিনের প্ল্যানে চলে আসবে, আর পরীক্ষার তারিখ অনুযায়ী প্ল্যান বদলে যাবে।</p>
+<div class="prepgrid"><label>তোমার পরীক্ষার তারিখ বসাও<input type="date" id="sscNsExamDate"></label></div>
+<div id="sscNsCatchOut"></div>
+<div class="prepgrid"><label>মিস হওয়া পড়া নিজে যোগ করো<input type="text" id="sscNsMissInput" placeholder="যেমন: গণিত — সেট ও ফাংশন"></label></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn ghost" id="sscNsMissAdd">➕ মিসের তালিকায় যোগ করো</button>
+<button type="button" class="prepbtn" id="sscNsCatchBtn">🚀 আমাকে ধরিয়ে দাও (সহজ প্ল্যান)</button>
+</div>
+<div id="sscNsBacklogOut"></div>
+<div id="sscNsCatchPlanOut"></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="sscNsRestart">🌱 আবার শুরু করি</button>
+<button type="button" class="prepbtn ghost" id="sscNsTiny">⏱️ শুধু ১৫ মিনিট পড়ি</button>
+</div>
+<p class="prepnote">পিছিয়ে গেলে নিজেকে বকা দিও না। “আবার শুরু করি” চাপ দিলে পুরনো মিসের তালিকা মুছে আজ থেকে নতুন করে শুরু হবে। মন না বসলে শুধু ১৫ মিনিটের ছোট লক্ষ্যটা করো — সেটাই যথেষ্ট।</p>
+<div id="sscNsTinyOut"></div>
+<h4 style="margin:16px 0 6px">👥 বন্ধু আর অভিভাবককে জানাও</h4>
+<div class="prepbtns">
+<button type="button" class="prepbtn ghost" id="sscNsFriend">🔥 বন্ধুকে streak মনে করাও</button>
+<button type="button" class="prepbtn ghost" id="sscNsParent">👨‍👩‍👧 অভিভাবকের রিপোর্ট বানাও</button>
+</div>
+<h4 style="margin:16px 0 6px">🤝 পড়ার বন্ধু খুঁজো (Study Buddy)</h4>
+<p class="prepnote">একা পড়তে মন না বসলে একই ক্লাসের বন্ধুর সঙ্গে জুটি বাঁধো। নিচে বেছে নিলে আড্ডা চ্যাটে দেওয়ার মতো একটা পোস্ট বানিয়ে দেব — যার মিলবে, সে উত্তর দেবে।</p>
+<div class="prepgrid">
+<label>কোন বিষয়ে বন্ধু চাও?<select id="sscNsBuddySubj"></select></label>
+<label>কখন একসঙ্গে পড়বে?<select id="sscNsBuddyTime"><option>ভোরে</option><option>বিকেলে</option><option selected>সন্ধ্যায়</option><option>রাতে</option></select></label>
+</div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscNsBuddyBtn">🤝 পড়ার বন্ধুর পোস্ট বানাও</button></div>
+<div id="sscNsShareOut"></div>
+</div>
+</div>
+
+<div class="nspanel" id="sscNsPanel-doubt" hidden>
+<h4>💬 Rei-কে doubt জিজ্ঞেস করো</h4>
+<p class="prepnote">যে অঙ্ক বা অধ্যায় বুঝতে পারছ না, এখানে লেখো। তারপর বড় বাটনে চাপ দিলে আড্ডা চ্যাট খুলবে — প্রশ্নটা তৈরি থাকবে, শুধু পাঠিয়ে দিলেই Rei ধাপে ধাপে বুঝিয়ে দেবে।</p>
+<div class="prepbtns" id="sscNsDoubtChips">
+<button type="button" class="prepbtn ghost" data-doubt-example="এই অঙ্কটা ধাপে ধাপে বুঝিয়ে দাও: ">🧮 অঙ্ক বুঝিয়ে দাও</button>
+<button type="button" class="prepbtn ghost" data-doubt-example="এই সূত্রটা কোথা থেকে এলো, সহজ করে বোঝাও: ">📐 সূত্র বোঝাও</button>
+<button type="button" class="prepbtn ghost" data-doubt-example="এই অধ্যায়টা সহজ বাংলায় বুঝিয়ে দাও: ">📖 অধ্যায় বোঝাও</button>
+</div>
+<div class="prepbtns">
+<label class="prepbtn" style="display:inline-flex;align-items:center;cursor:pointer">📷 ছবি তুলে অঙ্ক পাঠাও
+<input id="sscNsDoubtPhoto" type="file" accept="image/*" capture="environment" hidden></label>
+<button type="button" class="prepbtn ghost" id="sscNsDoubtVoice">🎤 মুখে বলে প্রশ্ন করো</button>
+</div>
+<p class="prepnote">খাতার অঙ্কের ছবি তুললে Rei ছবি দেখে ধাপে ধাপে সমাধান করে দেবে। লিখতে কষ্ট হলে 🎤 বাটনে চাপ দিয়ে মুখে বলো — কথা লেখা হয়ে যাবে।</p>
+<div id="sscNsDoubtPhotoBox"></div>
+<div class="nsstep"><h5>📓 খাতা চেক করাও</h5>
+<p class="prepnote">নিজে লেখা উত্তরের খাতার ছবি পাঠালে Rei ভুলগুলো ধরিয়ে দেবে, কত নম্বর পেতে পারো তার ধারণা দেবে, আর কী ঠিক করলে নম্বর বাড়বে বলে দেবে।</p>
+<div class="prepbtns"><label class="prepbtn" style="display:inline-flex;align-items:center;cursor:pointer">📷 খাতার ছবি তোলো
+<input id="sscNsKhataPhoto" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div id="sscNsKhataBox"></div></div>
+<label class="nslabel">তোমার প্রশ্ন লেখো<textarea id="sscNsDoubtInput" rows="3" maxlength="420" placeholder="যেমন: SSC গণিতের সেট অধ্যায়ে A∩B কীভাবে বের করে বুঝতে পারছি না"></textarea></label>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="sscNsDoubtSend">💬 Rei-কে পাঠাও</button>
+<button type="button" class="prepbtn ghost" id="sscNsDoubtCopy">📋 প্রশ্ন কপি করো</button>
+</div>
+<p class="prepnote" id="sscNsDoubtMsg" role="status"></p>
+<p class="prepnote">⚠️ চ্যাটটা সবার জন্য খোলা — নিজের ফোন নম্বর বা পাসওয়ার্ড কখনো লিখো না। শুধু পড়ার প্রশ্ন লেখো।</p>
+</div>
+
+<div class="nspanel" id="sscNsPanel-board" hidden>
+<h4>✍️ বোর্ড-ধাঁচের প্রশ্ন — ধাপে ধাপে সমাধান</h4>
+<p class="prepnote">আগে নিজে খাতায় চেষ্টা করো। তারপর “পরের ধাপ দেখাও” চাপ দিয়ে এক ধাপ করে মিলিয়ে নাও। এগুলো বোর্ডের ধাঁচে বানানো অনুশীলনী প্রশ্ন।</p>
+<div class="prepgrid"><label>প্রশ্ন বাছো<select id="sscNsBoardSel"></select></label></div>
+<div id="sscNsBoardOut"></div>
+</div>
+
+<div class="nspanel" id="sscNsPanel-weekly" hidden>
+<h4>📝 সাপ্তাহিক মডেল টেস্ট — ২৫ প্রশ্ন, ২৫ মিনিট</h4>
+<p class="prepnote">প্রতি সপ্তাহে নতুন সেট। উত্তর দিলেই ঠিক-ভুল আর কারণ জানবে। শেষে ভুলগুলোর তালিকা পাবে — সেগুলো আবার পড়লেই নম্বর বাড়বে। শুক্রবারে দিলে সবচেয়ে ভালো হয়।</p>
+<div id="sscNsWeeklyLast"></div>
+<div id="sscNsPredict"></div>
+<div class="prepbtns"><button type="button" class="prepbtn" id="sscNsWeeklyStart">▶️ এই সপ্তাহের মডেল টেস্ট শুরু</button></div>
+<div id="sscNsWeeklyBox"></div>
+</div>
+
+<div class="nspanel" id="sscNsPanel-offline" hidden>
+<h4>📴 অফলাইন প্যাক — নেট ছাড়াও পড়ো</h4>
+<p class="prepnote">বাজারে বা স্কুলে Wi-Fi পেলে একবার ডাউনলোড করে রাখো। তারপর বাড়িতে নেট না থাকলেও ফাইলটা খুলে পড়তে পারবে। শুধু ভিডিও ক্লাস দেখতে নেট লাগবে।</p>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="sscNsOfflineFile">⬇️ অফলাইন প্যাক ফাইল ডাউনলোড</button>
+<button type="button" class="prepbtn ghost" id="sscNsOfflinePrint">🖨️ সব নোট প্রিন্ট / PDF</button>
+<button type="button" class="prepbtn ghost" id="sscNsOfflineSave">📴 সাইট অফলাইনে সেভ করো</button>
+<button type="button" class="prepbtn ghost" id="sscNsLowData">📶 কম ডেটা মোড চালু/বন্ধ</button>
+</div>
+<p class="prepnote" id="sscNsOfflineMsg" role="status"></p>
+<ul class="checklist">
+<li>ডাউনলোড করা ফাইলে থাকবে: আজকের প্ল্যান, সব বিষয়ের সূত্র-নোট আর অধ্যায়ের তালিকা।</li>
+<li>ভিডিও দেখতে হলে Wi-Fi পেলে YouTube অ্যাপে ক্লাসটা ডাউনলোড করে রাখো — পরে নেট ছাড়া দেখা যাবে।</li>
+<li>ডেটা বাঁচাতে কম ডেটা মোড চালু রাখো; কুইজ আর নোটে খুব কম ডেটা লাগে।</li>
+</ul>
+</div>
+
+<div class="nspanel" id="sscNsPanel-scholar" hidden>
+<h4>🎓 SSC বৃত্তির খবর ও মনে করানো</h4>
+<p class="prepnote">SSC ফলাফলের ভিত্তিতে বোর্ড/শিক্ষা মন্ত্রণালয়ের মাধ্যমে মেধাবৃত্তি দেওয়া হয়। কবে বিজ্ঞপ্তি আসবে, কত টাকা — এগুলো প্রতি বছর বদলায়, তাই অনুমান করে বলছি না। ফল বের হলেই স্কুল/কলেজ অফিস আর নিজ বোর্ডের ওয়েবসাইটে খোঁজ নাও।</p>
+<div class="guidegrid">
+<div class="guidecard"><h4>🏛️ সরকারি মেধাবৃত্তি</h4><p>ফলাফলের মেধার ভিত্তিতে বোর্ডের মাধ্যমে তালিকা হয়। নাম এলে স্কুল/কলেজ থেকেই সাধারণত জানানো হয় — অফিসে যোগাযোগ রাখো।</p></div>
+<div class="guidecard"><h4>🤲 উপবৃত্তি / শিক্ষা সহায়তা</h4><p>অসচ্ছল ও মেধাবী শিক্ষার্থীদের জন্য সরকারি সহায়তার ব্যবস্থা আছে। শর্ত ও সময় বিজ্ঞপ্তি অনুযায়ী বদলায় — অফিসিয়াল বিজ্ঞপ্তি ছাড়া কোথাও টাকা দিও না।</p></div>
+<div class="guidecard"><h4>⚠️ প্রতারণা থেকে সাবধান</h4><p>বৃত্তির নামে কেউ টাকা, OTP বা পাসওয়ার্ড চাইলে সেটা প্রতারণা। আবেদন শুধু স্কুল/কলেজ অফিস বা অফিসিয়াল ওয়েবসাইটেই করো।</p></div>
+</div>
+<h4 style="margin:14px 0 6px">📋 কাগজপত্র গুছিয়ে রাখো</h4>
+<ul class="checklist">
+<li>ফলাফলের মার্কশিট / ট্রান্সক্রিপ্টের কপি</li>
+<li>প্রবেশপত্র ও রেজিস্ট্রেশন কার্ডের কপি</li>
+<li>পাসপোর্ট সাইজ ছবি</li>
+<li>অভিভাবকের মোবাইল ব্যাংকিং / ব্যাংক তথ্য (অফিস চাইলে)</li>
+<li>স্কুল/কলেজের প্রত্যয়নপত্র (অফিস থেকে নিতে হয়)</li>
+</ul>
+<p class="prepnote">এগুলো সাধারণত লাগে — আসল তালিকা বিজ্ঞপ্তি আর অফিস থেকে মিলিয়ে নাও।</p>
+<div class="prepgrid"><label>কবে মনে করিয়ে দেব?<input type="date" id="sscNsScholarDate"></label></div>
+<div class="prepbtns">
+<button type="button" class="prepbtn" id="sscNsScholarRemind">🔔 বৃত্তির খবর মনে করাও</button>
+<button type="button" class="prepbtn ghost" id="sscNsScholarAsk">💬 Rei-কে বৃত্তির খবর জিজ্ঞেস করো</button>
+</div>
+<p class="prepnote" id="sscNsScholarMsg" role="status"></p>
+</div>
+</div>
+<!--/NOSCHOOL-->
 <div class="modegrid">
+<button type="button" class="modecard" data-ns-jump="ssc"><span class="mi" aria-hidden="true">🏡</span><b>শিক্ষক ছাড়াই পড়া</b><span>ক্লাস · নোট · MCQ · আজকের প্ল্যান</span></button>
+
 <button type="button" class="modecard" data-goto-s="sdaily"><span class="mi" aria-hidden="true">📝</span><b>আজকের প্রশ্ন খেলা</b><span>প্রতিদিন নতুন ১০ প্রশ্ন</span></button>
 <button type="button" class="modecard" data-goto-s="ssyllabus"><span class="mi" aria-hidden="true">📚</span><b>কোন অধ্যায় শেষ হলো</b><span>বিষয়ভিত্তিক অধ্যায়ের তালিকা</span></button>
 <button type="button" class="modecard" data-goto-s="spractice"><span class="mi" aria-hidden="true">✍️</span><b>অধ্যায়ের প্রশ্ন অনুশীলন</b><span>সৃজনশীল + বিষয়ভিত্তিক MCQ</span></button>
@@ -9511,6 +9914,1063 @@ wireLevel("ssc",SSC_Q,FORMULAS_S,SSC_SYLLABUS.map(function(s){return s[0];}),
  function(s){var f=SSC_SYLLABUS.filter(function(x){return x[0]===s;})[0];return f?f[1]:[];},
  ["গণিত","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান","বাংলা","English","ICT","বাংলাদেশ ও বিশ্বপরিচয়"]);
 
+/* ---------- শিক্ষক ছাড়াই পড়া: অধ্যায়, আজকের প্ল্যান, doubt, বোর্ড ধাপ, সাপ্তাহিক টেস্ট, অফলাইন, catch-up ---------- */
+var NS_BOARD={
+ssc:[
+["গণিত — দূরত্ব ও উচ্চতা","একটি গাছের ছায়ার দৈর্ঘ্য 10 m। সূর্যের উন্নতি কোণ 60°। (ক) tan θ-এর সংজ্ঞা দাও। (খ) গাছের উচ্চতা নির্ণয় করো। (গ) কোণ 45° হলে ছায়া কত হবে, তুলনা করো।",
+ ["ছবি আঁকো: গাছ খাড়া, ছায়া মাটিতে, সূর্যের রশ্মি তির্যক — একটি সমকোণী ত্রিভুজ হলো।",
+  "সূত্র লেখো: tan θ = লম্ব ÷ ভূমি = গাছের উচ্চতা ÷ ছায়া।",
+  "মান বসাও: tan 60° = h ÷ 10, অর্থাৎ h = 10 × tan 60° = 10√3।",
+  "হিসাব করো: h ≈ 10 × 1.732 = 17.32 m। এককসহ উত্তর লেখো।",
+  "কোণ 45° হলে: ছায়া = h ÷ tan 45° = 17.32 ÷ 1 = 17.32 m — ছায়া আগের চেয়ে লম্বা হলো।"],
+ "উত্তর: গাছের উচ্চতা প্রায় 17.32 m; কোণ কমলে ছায়া লম্বা হয়।",
+ "সাধারণ ভুল: tan-এর বদলে sin বসানো, আর একক (m) না লেখা।"],
+["পদার্থবিজ্ঞান — গতি","একটি গাড়ি স্থির অবস্থা থেকে 2 m/s² ত্বরণে চলতে শুরু করল। (ক) ত্বরণ কাকে বলে? (খ) 5 সেকেন্ড পর বেগ কত? (গ) এই সময়ে কত দূর যাবে?",
+ ["দেওয়া আছে লেখো: আদিবেগ u = 0, ত্বরণ a = 2 m/s², সময় t = 5 s।",
+  "বেগের সূত্র: v = u + at। মান বসাও: v = 0 + 2 × 5 = 10 m/s।",
+  "দূরত্বের সূত্র: s = ut + ½at²।",
+  "মান বসাও: s = 0 + ½ × 2 × 5² = 25 m।",
+  "যাচাই: বেগ-সময় লেখচিত্রের ত্রিভুজের ক্ষেত্রফল = ½ × 5 × 10 = 25 m — মিলেছে।"],
+ "উত্তর: 5 সেকেন্ড পর বেগ 10 m/s, দূরত্ব 25 m।",
+ "সাধারণ ভুল: t²-এর জায়গায় t বসানো। সূত্র লিখে তারপর মান বসাও।"],
+["রসায়ন — মোলের হিসাব","25 g CaCO₃-কে উত্তপ্ত করা হলো। (ক) মোল কাকে বলে? (খ) কত মোল CaCO₃ নেওয়া হয়েছে? (গ) উৎপন্ন CO₂-এর আয়তন (STP-তে) কত?",
+ ["আগে মোলার ভর বের করো: Ca = 40, C = 12, O = 16×3 = 48; মোট 100 g/mol।",
+  "সূত্র: মোল সংখ্যা n = ভর ÷ মোলার ভর = 25 ÷ 100 = 0.25 mol।",
+  "বিক্রিয়া লেখো: CaCO₃ → CaO + CO₂। অর্থাৎ 1 mol CaCO₃ থেকে 1 mol CO₂।",
+  "তাই CO₂-ও 0.25 mol। STP-তে 1 mol গ্যাস = 22.4 L।",
+  "আয়তন = 0.25 × 22.4 = 5.6 L।"],
+ "উত্তর: 0.25 mol CaCO₃ থেকে STP-তে 5.6 L CO₂ পাওয়া যাবে।",
+ "সাধারণ ভুল: O₃-এর ভর 16 ধরা (আসলে 48), আর 22.4 দিয়ে গুণ ভুলে যাওয়া।"],
+["জীববিজ্ঞান — কোষ","উদ্ভিদকোষে একটি বিশেষ অঙ্গাণু আছে যা প্রাণীকোষে নেই। (ক) অঙ্গাণুটির নাম কী? (খ) এর কাজ বর্ণনা করো। (গ) ‘এই অঙ্গাণু ছাড়া প্রাণের অস্তিত্ব কঠিন হতো’ — বিশ্লেষণ করো।",
+ ["(ক) এক লাইনে উত্তর: ক্লোরোপ্লাস্ট।",
+  "(খ) কাজ লেখো: এতে ক্লোরোফিল থাকে; সূর্যের আলো ধরে সালোকসংশ্লেষণে খাদ্য (গ্লুকোজ) তৈরি করে।",
+  "সমীকরণ দাও: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।",
+  "(গ) যুক্তি সাজাও: উদ্ভিদের তৈরি খাদ্যের ওপর সব প্রাণী নির্ভরশীল; আবার বাতাসের অক্সিজেনও এখান থেকেই আসে।",
+  "শেষ লাইনে সিদ্ধান্ত: তাই ক্লোরোপ্লাস্ট ছাড়া খাদ্য ও অক্সিজেন দুটোই বন্ধ হয়ে প্রাণ টিকত না।"],
+ "মূল কথা: ক্লোরোপ্লাস্ট = খাদ্য কারখানা + অক্সিজেনের উৎস।",
+ "সাধারণ ভুল: (গ)-তে শুধু বর্ণনা লেখা; বিশ্লেষণে ‘কেন’ তার যুক্তি আর সিদ্ধান্ত লাগবে।"],
+["English — Paragraph লেখা","Write a paragraph on ‘A Village Fair’ in about 150 words.",
+ ["প্রথম বাক্যে বিষয় বলো: A village fair is a joyful gathering held in our village every year.",
+  "কখন ও কোথায়: It is held on the school field during Pahela Boishakh.",
+  "কী কী থাকে: There are stalls of toys, sweets and handicrafts; children ride the nagordola.",
+  "মানুষের ভিড় ও অনুভূতি: People of all ages come and enjoy together. I feel very happy there.",
+  "শেষ বাক্যে মতামত: A village fair keeps our tradition alive. — মোট ১২–১৫ বাক্য হলেই যথেষ্ট।"],
+ "কাঠামো: ভূমিকা → সময়-জায়গা → বর্ণনা → অনুভূতি → শেষ কথা।",
+ "সাধারণ ভুল: হুবহু মুখস্থ লেখা বসানো। নিজের গ্রামের মেলার কথা নিজের ভাষায় লেখো।"],
+["বাংলা — গদ্য (মানবধর্ম)","‘মানবধর্ম’ প্রবন্ধের আলোকে: (ক) লেখক কে? (খ) ‘মানুষের ধর্মই মানবধর্ম’ বলতে কী বোঝানো হয়েছে? (গ) বর্তমান সমাজে এই শিক্ষার প্রাসঙ্গিকতা মূল্যায়ন করো।",
+ ["(ক) এক লাইনে উত্তর: লালন শাহ।",
+  "(খ) মূল কথা: জাত-ধর্মের ভেদাভেদের ঊর্ধ্বে মানুষ হিসেবে মানুষের প্রতি ভালোবাসা ও সেবাই প্রকৃত ধর্ম।",
+  "উদাহরণ দাও: ক্ষুধার্তকে খাবার, অসুস্থকে সেবা — এখানে ধর্ম দেখা হয় না।",
+  "(গ) বর্তমানের সঙ্গে মেলাও: সাম্প্রদায়িকতা ও হিংসার সময়ে এই শিক্ষা সম্প্রীতির পথ দেখায়।",
+  "সিদ্ধান্ত: মানুষকে মানুষ হিসেবে দেখলেই সমাজে শান্তি আসবে।"],
+ "মূল কথা: ধর্মের নামে ভাগ নয়, মানবতাই সবার ওপরে।",
+ "সাধারণ ভুল: (খ) আর (গ)-তে একই কথা ঘুরিয়ে লেখা। (গ)-তে আজকের উদাহরণ দাও।"]
+],
+hsc:[
+["পদার্থবিজ্ঞান — গতিবিদ্যা","একটি বস্তু স্থির অবস্থা থেকে 2 m/s² সমত্বরণে চলতে শুরু করল। (ক) ত্বরণ কাকে বলে? (খ) 5 সেকেন্ডে বেগ কত? (গ) 5 সেকেন্ডে সরণ কত? (ঘ) বেগ দ্বিগুণ হলে গতিশক্তি কত গুণ হবে?",
+ ["দেওয়া আছে: u = 0, a = 2 m/s², t = 5 s।",
+  "(খ) v = u + at = 0 + 2×5 = 10 m/s।",
+  "(গ) s = ut + ½at² = 0 + ½×2×25 = 25 m।",
+  "(ঘ) গতিশক্তি Eₖ = ½mv² — বেগের বর্গের সমানুপাতিক।",
+  "বেগ দ্বিগুণ (2v) হলে Eₖ হবে ½m(2v)² = 4 × ½mv², অর্থাৎ 4 গুণ।"],
+ "উত্তর: v = 10 m/s, s = 25 m, গতিশক্তি 4 গুণ।",
+ "সাধারণ ভুল: বেগ দ্বিগুণ হলে শক্তিও দ্বিগুণ ভাবা — আসলে বর্গের কারণে 4 গুণ।"],
+["রসায়ন — pH","ল্যাবে 0.01 M HCl দ্রবণ তৈরি করা হলো। (ক) pH কাকে বলে? (খ) দ্রবণটির pH কত? (গ) সমআয়তন 0.01 M NaOH মেশালে pH কত হবে?",
+ ["HCl শক্তিশালী এসিড, পুরোপুরি বিয়োজিত হয়: [H⁺] = 0.01 M = 10⁻² M।",
+  "সূত্র: pH = −log[H⁺] = −log(10⁻²) = 2।",
+  "NaOH মেশালে বিক্রিয়া: HCl + NaOH → NaCl + H₂O।",
+  "মোল সমান হলে এসিড ও ক্ষার পুরোপুরি প্রশমিত হয়।",
+  "তাই দ্রবণ নিরপেক্ষ: pH = 7।"],
+ "উত্তর: pH = 2; প্রশমনের পর pH = 7।",
+ "সাধারণ ভুল: log-এর চিহ্ন ভুল করা। ঘনমাত্রা 10⁻ⁿ হলে pH = n।"],
+["উচ্চতর গণিত — অন্তরীকরণ","f(x) = x³ − 3x। (ক) f(−1)-এর মান কত? (খ) f′(x) নির্ণয় করো। (গ) স্থির বিন্দু বের করো। (ঘ) সর্বোচ্চ/সর্বনিম্ন মান বিশ্লেষণ করো।",
+ ["(ক) f(−1) = (−1)³ − 3(−1) = −1 + 3 = 2।",
+  "(খ) f′(x) = 3x² − 3।",
+  "(গ) স্থির বিন্দুতে f′(x) = 0, অর্থাৎ 3x² − 3 = 0, x² = 1, x = ±1।",
+  "(ঘ) x = −1-এ f = 2 (সর্বোচ্চ), x = 1-এ f = 1 − 3 = −2 (সর্বনিম্ন)।",
+  "যাচাই: f′′(x) = 6x; x = −1-এ ঋণাত্মক (সর্বোচ্চ), x = 1-এ ধনাত্মক (সর্বনিম্ন)।"],
+ "উত্তর: স্থির বিন্দু x = −1 (মান 2) ও x = 1 (মান −2)।",
+ "সাধারণ ভুল: শুধু x বের করে মান না বের করা। দুটোই লাগবে।"],
+["জীববিজ্ঞান — হরমোন","রক্তে গ্লুকোজ বেড়ে গেলে একটি হরমোন নিঃসৃত হয়। (ক) হরমোনটির নাম কী? (খ) কোথা থেকে নিঃসৃত হয়? (গ) এটি কীভাবে গ্লুকোজ নিয়ন্ত্রণ করে? (ঘ) এর অভাবে কী হয়?",
+ ["(ক) ইনসুলিন। (খ) অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহানসের β কোষ থেকে।",
+  "(গ) ইনসুলিন কোষে গ্লুকোজ ঢুকতে সাহায্য করে, ফলে রক্তের গ্লুকোজ কমে।",
+  "অতিরিক্ত গ্লুকোজ যকৃতে গ্লাইকোজেন হিসেবে জমা হয়।",
+  "(ঘ) ইনসুলিন কম হলে রক্তে গ্লুকোজ বেড়ে ডায়াবেটিস হয়।",
+  "সিদ্ধান্ত: ইনসুলিনই রক্তের গ্লুকোজের ভারসাম্য রাখে।"],
+ "মূল কথা: ইনসুলিন ↓ রক্তের গ্লুকোজ; অভাব = ডায়াবেটিস।",
+ "সাধারণ ভুল: গ্লুকাগনের সঙ্গে গুলিয়ে ফেলা — গ্লুকাগন গ্লুকোজ বাড়ায়।"],
+["ICT — সংখ্যা পদ্ধতি","(101101)₂ একটি বাইনারি সংখ্যা। (ক) দশমিক মান কত? (খ) হেক্সাডেসিমালে রূপান্তর করো। (গ) কম্পিউটারে বাইনারি কেন ব্যবহার হয়?",
+ ["ডানদিক থেকে ঘাত বসাও: 1×2⁵ + 0×2⁴ + 1×2³ + 1×2² + 0×2¹ + 1×2⁰।",
+  "হিসাব: 32 + 0 + 8 + 4 + 0 + 1 = 45।",
+  "হেক্সার জন্য 4 বিট করে ভাগ করো: 0010 1101।",
+  "0010 = 2, 1101 = D, তাই হেক্সা = (2D)₁₆।",
+  "(গ) কম্পিউটারের সার্কিটে মাত্র দুটি অবস্থা (চালু/বন্ধ) সহজে বোঝা যায়, তাই বাইনারি।"],
+ "উত্তর: দশমিক 45, হেক্সাডেসিমাল 2D।",
+ "সাধারণ ভুল: বামদিক থেকে ঘাত শুরু করা। ঘাত ডানদিকের 2⁰ থেকে।"],
+["English — Creative Writing","Your college library has limited books but many students. (a) Why is a library important? (b) Suggest two ways to improve it. (c) How can digital libraries help rural students?",
+ ["(a) মূল কথা: A library is the storehouse of knowledge; students can read beyond textbooks.",
+  "(b) পরামর্শ ১: The college should buy more copies of popular books.",
+  "(b) পরামর্শ ২: A reading room with longer hours will help more students.",
+  "(c) গ্রামের ছাত্রদের জন্য: Digital libraries give free books through a mobile phone, so distance is no longer a problem.",
+  "শেষ বাক্য: With both paper and digital books, every student can learn equally."],
+ "কাঠামো: গুরুত্ব → দুটি পরামর্শ → গ্রামের ছাত্রদের উপকার → সিদ্ধান্ত।",
+ "সাধারণ ভুল: (b)-তে একটা পরামর্শ দিয়ে থামা — দুটোই আলাদা করে লেখো।"]
+]};
+
+function nsStore(key,fallback){
+ try{var v=JSON.parse(localStorage.getItem(key)||"null");return v==null?fallback:v;}
+ catch(e){return fallback;}
+}
+function nsSave(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function nsWeekKey(d){
+ d=d||new Date();
+ var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ var day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+ var yearStart=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+ var week=Math.ceil((((t-yearStart)/86400000)+1)/7);
+ return t.getUTCFullYear()+"-W"+week;
+}
+
+function noschoolWire(level,bank,formulas,subjects,chaptersOf,planSubjects){
+ var L=level==="hsc"?"HSC":"SSC";
+ var subjSel=$(level+"NsSubj"),chapSel=$(level+"NsChapter");
+ if(!subjSel||!chapSel)return;
+ var todayRendered=false;
+
+ /* ---- panel switching ---- */
+ function openPanel(name,scroll){
+  ["chapter","today","doubt","board","weekly","offline","scholar"].forEach(function(n){
+   var p=$(level+"NsPanel-"+n);if(p)p.hidden=n!==name;
+  });
+  document.querySelectorAll('[data-ns-open="'+level+'"]').forEach(function(b){
+   if(b.classList.contains("nscard"))
+    b.setAttribute("aria-pressed",b.getAttribute("data-ns-panel")===name?"true":"false");
+  });
+  if(name==="today"&&!todayRendered){todayRendered=true;renderToday();renderCatch();}
+  if(name==="weekly")renderWeeklyLast();
+  if(scroll){
+   var p=$(level+"NsPanel-"+name);
+   if(p)p.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+ }
+ document.querySelectorAll('[data-ns-open="'+level+'"]').forEach(function(b){
+  b.addEventListener("click",function(){openPanel(b.getAttribute("data-ns-panel"),true);});
+ });
+ document.querySelectorAll('[data-ns-jump="'+level+'"]').forEach(function(b){
+  b.addEventListener("click",function(){
+   var hub=$(level+"NoSchool");
+   if(hub)hub.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+ });
+
+ /* ---- syllabus done state (existing storage) ---- */
+ function isDone(subj,chapter){
+  if(level==="ssc"){
+   var si=subjects.indexOf(subj),ci=chaptersOf(subj).indexOf(chapter);
+   var done=nsStore("admission-ssc-syllabus-v1",{});
+   return !!done[si+"-"+ci];
+  }
+  var arr=nsStore("admission-hsc-syllabus-v1",[]);
+  return arr.indexOf(subj+"|"+chapter)>=0;
+ }
+ function markDone(subj,chapter){
+  if(level==="ssc"){
+   var si=subjects.indexOf(subj),ci=chaptersOf(subj).indexOf(chapter);
+   var done=nsStore("admission-ssc-syllabus-v1",{});
+   done[si+"-"+ci]=true;nsSave("admission-ssc-syllabus-v1",done);
+  }else{
+   var arr=nsStore("admission-hsc-syllabus-v1",[]);
+   var k=subj+"|"+chapter;
+   if(arr.indexOf(k)<0)arr.push(k);
+   nsSave("admission-hsc-syllabus-v1",arr);
+  }
+ }
+ function allChapters(){
+  var out=[];
+  subjects.forEach(function(s){
+   chaptersOf(s).forEach(function(c){out.push({subj:s,chapter:c,done:isDone(s,c)});});
+  });
+  return out;
+ }
+ function weakSet(){
+  var w=nsStore("admission-"+level+"-weak",{}),out={};
+  Object.keys(w).forEach(function(k){if(w[k]==="weak")out[k]=true;});
+  return out;
+ }
+ function priorityRemaining(){
+  var weak=weakSet();
+  var core=planSubjects;
+  return allChapters().filter(function(x){return !x.done;}).sort(function(a,b){
+   var aw=weak[a.subj+"|"+a.chapter]?0:1,bw=weak[b.subj+"|"+b.chapter]?0:1;
+   if(aw!==bw)return aw-bw;
+   function coreRank(s){
+    for(var i=0;i<core.length;i++)
+     if(s===core[i]||s.indexOf(core[i])===0||core[i].indexOf(s)===0)return i;
+    return 99;
+   }
+   return coreRank(a.subj)-coreRank(b.subj);
+  });
+ }
+ function syllabusSubjectFor(planSubj){
+  for(var i=0;i<subjects.length;i++)
+   if(subjects[i]===planSubj||subjects[i].indexOf(planSubj)===0)return subjects[i];
+  return subjects[0];
+ }
+ function nextChapterFor(planSubj){
+  var s=syllabusSubjectFor(planSubj),chs=chaptersOf(s);
+  for(var i=0;i<chs.length;i++)if(!isDone(s,chs[i]))return {subj:s,chapter:chs[i]};
+  var day=Math.floor(Date.now()/86400000);
+  return {subj:s,chapter:chs[day%chs.length]};
+ }
+
+ /* ---- chapter panel: class + note + MCQ ---- */
+ function formulaKey(subj){
+  if(formulas[subj])return subj;
+  var base=subj.replace(/ ১ম| ২য়/g,"");
+  if(formulas[base])return base;
+  if(subj.indexOf("বাংলা")===0&&formulas["বাংলা ব্যাকরণ"])return "বাংলা ব্যাকরণ";
+  if(subj==="English"&&formulas["English Grammar"])return "English Grammar";
+  if(subj==="উচ্চতর গণিত"&&formulas["গণিত"])return "গণিত";
+  return null;
+ }
+ function bankSubject(subj){
+  var base=subj.replace(/ ১ম| ২য়/g,"");
+  var pool=bank.filter(function(q){return q[0]===base;});
+  if(pool.length)return base;
+  if(subj.indexOf("বাংলা")===0&&bank.some(function(q){return q[0]==="বাংলা";}))return "বাংলা";
+  if(subj==="উচ্চতর গণিত"&&bank.some(function(q){return q[0]==="গণিত";}))return "গণিত";
+  return null;
+ }
+ fillSel(subjSel,subjects);
+ function fillChapters(){
+  fillSel(chapSel,chaptersOf(subjSel.value));
+ }
+ function renderChapter(){
+  var subj=subjSel.value,chapter=chapSel.value;
+  var out=$(level+"NsChapterOut");
+  var fk=formulaKey(subj);
+  var done=isDone(subj,chapter);
+  var noteHtml;
+  var chapterGuide;
+  if(/গণিত/.test(subj))chapterGuide="এই অধ্যায়ের প্রতিটি সূত্র খাতায় লিখে বইয়ের উদাহরণগুলো নিজে করো; অঙ্কে কোন সূত্র কেন বসালে, পাশে লিখে রাখো।";
+  else if(/পদার্থ/.test(subj))chapterGuide="রাশি, একক আর সূত্র আলাদা করে লেখো; প্রতিটি অঙ্কে ‘দেওয়া আছে → সূত্র → মান বসানো → উত্তর (এককসহ)’ এই ধাপ মানো।";
+  else if(/রসায়ন/.test(subj))chapterGuide="বিক্রিয়ার সমীকরণ, সংকেত আর হিসাবের ধাপ খাতায় লেখো; মোল/ঘনমাত্রার অঙ্কে একক মিলিয়ে নাও।";
+  else if(/জীববিজ্ঞান/.test(subj))chapterGuide="চিত্র এঁকে অংশগুলোর নাম লেখো; সংজ্ঞা এক লাইনে, কাজ পয়েন্ট আকারে সাজাও।";
+  else if(/বাংলা/.test(subj))chapterGuide="লেখক/কবির নাম, মূলভাব আর গুরুত্বপূর্ণ লাইন খাতায় লেখো; নিজের ভাষায় সারাংশ বানাও।";
+  else if(subj==="English")chapterGuide="নিয়মটা এক লাইনে লিখে নিজে ৫টা বাক্য বানাও; ভুল হলে নিয়মের সঙ্গে মিলিয়ে ঠিক করো।";
+  else if(subj==="ICT")chapterGuide="নতুন শব্দগুলোর অর্থ আর উদাহরণ লেখো; হিসাব/রূপান্তর থাকলে ধাপে ধাপে করো।";
+  else chapterGuide="বই পড়ে মূল পয়েন্টগুলো পয়েন্ট আকারে খাতায় লেখো; তারিখ/নাম/সংজ্ঞা আলাদা করে চিহ্নিত করো।";
+  var chapterNote='<p><b>এই অধ্যায়ের নোট — '+esc(chapter)+':</b> '+esc(chapterGuide)+'</p>'+
+   '<ul><li>ক্লাস দেখার সময় কঠিন জায়গাগুলো খাতায় টুকে রাখো।</li>'+
+   '<li>অধ্যায় শেষে বই বন্ধ করে নিজের ভাষায় ৫ লাইনে সারাংশ লেখো।</li>'+
+   '<li>যা বুঝলে না, নিচের বাটনে Rei-কে জিজ্ঞেস করো।</li></ul>';
+  if(fk){
+   noteHtml=chapterNote+'<p class="prepnote"><b>'+esc(fk)+' বিষয়ের সব সূত্র</b> (পুরো বিষয়ের — শুধু এই অধ্যায়ের নয়, পরীক্ষার আগে ঝালাইয়ের জন্য):</p><ul>'+formulas[fk].slice(0,6).map(function(f){
+    return '<li><b>'+esc(f[0])+':</b> '+esc(f[1])+'</li>';}).join("")+'</ul>'+
+    '<div class="prepbtns"><button type="button" class="prepbtn ghost" id="'+level+
+    'NsNotePng">⬇️ এই বিষয়ের নোট ছবি ডাউনলোড</button></div>';
+  }else{
+   noteHtml=chapterNote+'<ul><li>বইয়ের এই অধ্যায়টা একবার মন দিয়ে পড়ো।</li>'+
+    '<li>কঠিন শব্দ আর সংজ্ঞাগুলো খাতায় লিখে রাখো।</li>'+
+    '<li>অধ্যায় শেষে নিজের ভাষায় ৫ লাইনে সারাংশ লেখো — এটাই তোমার নোট।</li></ul>';
+  }
+  out.innerHTML=
+   '<div class="nsstep"><h5>১) 🎬 ফ্রি ক্লাস দেখো — '+esc(subj)+' · '+esc(chapter)+'</h5>'+
+   '<p class="prepnote">যার বোঝানো সহজ লাগে তার ক্লাসই দেখো। Wi-Fi পেলে ভিডিও ডাউনলোড করে রাখো, পরে নেট ছাড়া দেখতে পারবে।</p>'+
+   '<div class="vidrow"><span class="vch">🎬 '+esc(chapter)+'</span>'+
+   VIDEO_CHANNELS.map(function(c){
+    return '<a href="'+ytSearch(L+" "+subj+" "+chapter+" "+c[1])+
+     '" target="_blank" rel="noopener">▶️ '+esc(c[0])+'</a>';}).join("")+'</div></div>'+
+   '<div class="nsstep"><h5>২) 📄 নোট পড়ো — মূল সূত্র ও পয়েন্ট</h5>'+noteHtml+'</div>'+
+   '<div class="nsstep"><h5>৩) 📝 MCQ দিয়ে যাচাই করো</h5>'+
+   '<p class="prepnote">ক্লাস আর নোট শেষ হলে ১০টা প্রশ্নে নিজেকে যাচাই করো। ভুল হলে কারণ বুঝিয়ে দেওয়া হবে।</p>'+
+   '<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+
+   'NsMcqStart">▶️ এই অধ্যায়ের MCQ শুরু (১০টি)</button>'+
+   '<button type="button" class="prepbtn ghost" id="'+level+
+   'NsChapterDoubt">💬 বুঝতে পারছি না — Rei-কে জিজ্ঞেস করি</button></div></div>'+
+   '<div class="nsstep"><h5>৪) ✅ অধ্যায় শেষ?</h5>'+
+   (done?'<p>🎉 এই অধ্যায় শেষ বলে টিক দেওয়া আছে। পরের অধ্যায়ে যাও!</p>'
+        :'<p class="prepnote">ক্লাস + নোট + MCQ শেষ হলে টিক দাও — আজকের প্ল্যান আর ধরিয়ে দেওয়ার হিসাব এখান থেকেই হবে।</p>')+
+   '<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+'NsMarkDone">'+
+   (done?"➡️ পরের অধ্যায়ে যাও":"✅ অধ্যায় শেষ — টিক দাও")+'</button></div></div>';
+  var png=$(level+"NsNotePng");
+  if(png)png.addEventListener("click",function(){
+   notePng($(level+"PdfCanvas"),L,fk,formulas[fk]||[]);});
+  $(level+"NsMcqStart").addEventListener("click",function(){startChapterMcq(subj);});
+  $(level+"NsChapterDoubt").addEventListener("click",function(){
+   var inp=$(level+"NsDoubtInput");
+   if(inp)inp.value=L+" "+subj+" — "+chapter+" অধ্যায়টা বুঝতে পারছি না। সহজ করে বুঝিয়ে দাও।";
+   openPanel("doubt",true);
+  });
+  $(level+"NsMarkDone").addEventListener("click",function(){
+   markDone(subj,chapter);
+   var chs=chaptersOf(subj),idx=chs.indexOf(chapter);
+   if(idx+1<chs.length){chapSel.value=chs[idx+1];}
+   renderChapter();
+   if(todayRendered){renderToday();renderCatch();}
+   var hub=$(level+"NsPanel-chapter");
+   if(hub)hub.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+ }
+ function startChapterMcq(subj){
+  var bs=bankSubject(subj),box=$(level+"NsMcqBox");
+  var pool=bs?bank.filter(function(q){return q[0]===bs;}):bank;
+  if(!bs)box.innerHTML='<p class="prepnote">এই বিষয়ের আলাদা MCQ এখনো নেই — মিশ্র প্রশ্ন দিচ্ছি।</p>';
+  else box.innerHTML="";
+  var quizBox=document.createElement("div");box.appendChild(quizBox);
+  runQuiz(quizBox,shuffled(pool).slice(0,10),(bs||subj)+" MCQ শেষ! ভুলগুলো খাতায় লিখে রাখো।");
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ subjSel.addEventListener("change",function(){fillChapters();renderChapter();});
+ chapSel.addEventListener("change",renderChapter);
+ fillChapters();renderChapter();
+ function presetChapter(planSubj){
+  var s=syllabusSubjectFor(planSubj);
+  subjSel.value=s;fillChapters();
+  var nc=nextChapterFor(planSubj);
+  chapSel.value=nc.chapter;
+  renderChapter();openPanel("chapter",true);
+ }
+
+ /* ---- today plan + catch-up ---- */
+ function todayTasks(){
+  var now=new Date(),dayIdx=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+  var hours=parseInt(($(level+"NsHours")||{}).value||"3",10);
+  var scale=hours/3;
+  function mins(m){return Math.max(10,Math.round(m*scale/5)*5);}
+  var s1=planSubjects[dayIdx%planSubjects.length];
+  var s2=planSubjects[(dayIdx+3)%planSubjects.length];
+  if(s2===s1)s2=planSubjects[(dayIdx+1)%planSubjects.length];
+  var c1=nextChapterFor(s1),c2=nextChapterFor(s2);
+  var friday=now.getDay()===5;
+  var tasks=[
+   {id:"class",icon:"🎬",title:s1+" — "+c1.chapter+" ক্লাস দেখো",
+    detail:"অধ্যায়ের ফ্রি ক্লাসটা দেখো, কঠিন জায়গায় থামিয়ে খাতায় লেখো।",mins:mins(40),action:"chapter1",subj:s1},
+   {id:"note",icon:"📄",title:c1.chapter+" নোট পড়ো + বইয়ের উদাহরণ করো",
+    detail:"সূত্র/মূল পয়েন্ট পড়ে বইয়ের উদাহরণগুলো নিজে করো।",mins:mins(45),action:"chapter1",subj:s1},
+   {id:"mcq",icon:"📝",title:s1+" MCQ ১০টা দাও",
+    detail:"ভুল হলে কারণটা ভুলের খাতায় লিখে রাখো।",mins:mins(25),action:"mcq1",subj:s1}
+  ];
+  if(friday){
+   tasks.push({id:"weekly",icon:"🏆",title:"সাপ্তাহিক মডেল টেস্ট দাও (২৫ প্রশ্ন)",
+    detail:"আজ শুক্রবার — ঘড়ি ধরে টেস্ট দাও, শেষে ভুলগুলো দেখো।",mins:25,action:"weekly"});
+  }else{
+   tasks.push({id:"second",icon:"📚",title:s2+" — "+c2.chapter+" পড়ো",
+    detail:"দ্বিতীয় বিষয়ের একটা অধ্যায় ধরো: ক্লাস বা বই, যেটা সহজ লাগে।",mins:mins(40),action:"chapter2",subj:s2});
+  }
+  tasks.push({id:"vocab",icon:"📖",title:"English ১০টা শব্দ শেখো",
+   detail:"অর্থসহ খাতায় লিখে নিজের বাক্য বানাও।",mins:mins(15),action:"vocab"});
+  tasks.push({id:"revise",icon:"🔁",title:"গতকালের পড়া ১০ মিনিট ঝালাই",
+   detail:"ভুলের খাতা আর গতকালের নোটে চোখ বুলাও।",mins:10,action:"revise"});
+  return tasks;
+ }
+ function moveMissedToBacklog(){
+  var key="admission-"+level+"-today-v1";
+  var prev=nsStore(key,null),today=dateKey();
+  if(prev&&prev.date&&prev.date!==today&&prev.tasks){
+   var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+   prev.tasks.forEach(function(t){
+    if((prev.done||[]).indexOf(t.id)<0&&
+       !backlog.some(function(b){return b.title===t.title;}))
+     backlog.push({title:t.title,date:prev.date});
+   });
+   nsSave("admission-"+level+"-backlog-v1",backlog.slice(-20));
+  }
+ }
+ function renderToday(){
+  moveMissedToBacklog();
+  var out=$(level+"NsTodayOut"),tasks=todayTasks(),today=dateKey();
+  var key="admission-"+level+"-today-v1";
+  var state=nsStore(key,{});
+  if(state.date!==today)state={date:today,done:[]};
+  state.tasks=tasks.map(function(t){return {id:t.id,title:t.title};});
+  nsSave(key,state);
+  var days=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+  var totalMins=tasks.reduce(function(a,t){return a+t.mins;},0);
+  var doneCount=tasks.filter(function(t){return state.done.indexOf(t.id)>=0;}).length;
+  var pct=tasks.length?Math.round(doneCount*100/tasks.length):0;
+  out.innerHTML='<p class="prepnote">📅 আজ '+days[new Date().getDay()]+' · মোট প্রায় '+
+   bn(totalMins)+' মিনিটের পড়া · শেষ হয়েছে <b>'+bn(doneCount)+'/'+bn(tasks.length)+'</b></p>'+
+   '<div class="prepbar"><span style="width:'+pct+'%"></span></div>'+
+   tasks.map(function(t){
+    var done=state.done.indexOf(t.id)>=0;
+    return '<div class="nstask'+(done?" done":"")+'"><div class="nt"><b>'+t.icon+" "+
+     esc(t.title)+'</b><span>'+esc(t.detail)+' · ⏱️ '+bn(t.mins)+' মিনিট</span></div>'+
+     '<button type="button" class="prepbtn ghost" data-ns-go="'+t.action+'" data-ns-subj="'+
+     esc(t.subj||"")+'">▶️ শুরু করো</button>'+
+     '<button type="button" class="prepbtn nsdonebtn" data-ns-done="'+t.id+'" aria-pressed="'+
+     done+'">'+(done?"✅ হয়ে গেছে":"হয়ে গেলে চাপ দাও")+'</button></div>';
+   }).join("")+
+   (doneCount===tasks.length
+    ?'<div class="nsstatus good">🎉 আজকের সব পড়া শেষ! তুমি পারো — কাল আবার নতুন প্ল্যান আসবে।</div>'
+    :'<p class="prepnote">সব একসঙ্গে করতে হবে না। একটা করে শেষ করো, তারপর “হয়ে গেলে চাপ দাও” বাটনে চাপ দাও।</p>');
+  out.querySelectorAll("[data-ns-done]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var st=nsStore(key,{date:today,done:[],tasks:state.tasks});
+    var id=b.getAttribute("data-ns-done"),i=st.done.indexOf(id);
+    if(i>=0)st.done.splice(i,1);else st.done.push(id);
+    nsSave(key,st);renderToday();renderCatch();
+   });
+  });
+  out.querySelectorAll("[data-ns-go]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var act=b.getAttribute("data-ns-go"),subj=b.getAttribute("data-ns-subj");
+    if(act==="chapter1"||act==="chapter2")presetChapter(subj);
+    else if(act==="mcq1"){presetChapter(subj);startChapterMcq(syllabusSubjectFor(subj));}
+    else if(act==="weekly")openPanel("weekly",true);
+    else if(act==="vocab"){
+     if(level==="ssc")gotoPanel('[data-spanel="svocab"]',"spanel-svocab");
+     else gotoPanel('[data-hpanel="hpanel-vocab"]',"hpanel-vocab");
+    }else if(act==="revise"){
+     if(level==="ssc")gotoPanel('[data-spanel="sweak"]',"spanel-sweak");
+     else gotoPanel('[data-hpanel="hpanel-weak"]',"hpanel-weak");
+    }
+   });
+  });
+ }
+ if($(level+"NsHours"))$(level+"NsHours").addEventListener("change",function(){
+  if(todayRendered)renderToday();
+ });
+
+ function examDateVal(){
+  var inp=$(level+"NsExamDate");
+  if(inp&&inp.value)return inp.value;
+  try{return localStorage.getItem("admission-"+level+"-exam-date")||"";}catch(e){return "";}
+ }
+ function renderCatch(){
+  var out=$(level+"NsCatchOut");if(!out)return;
+  var all=allChapters(),done=all.filter(function(x){return x.done;}).length;
+  var remain=all.length-done,pct=all.length?Math.round(done*100/all.length):0;
+  var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+  var dateStr=examDateVal(),daysLeft=null,perDay=null,statusHtml="";
+  if(dateStr){
+   daysLeft=Math.ceil((new Date(dateStr+"T09:00:00")-new Date())/86400000);
+   if(daysLeft<0){
+    statusHtml='<div class="nsstatus warn">পরীক্ষার তারিখ পার হয়ে গেছে — নতুন তারিখ বসাও।</div>';
+    daysLeft=null;
+   }else{
+    var studyDays=daysLeft>21?daysLeft-7:Math.max(1,daysLeft);
+    perDay=remain?Math.ceil(remain/studyDays):0;
+    if(remain===0)
+     statusHtml='<div class="nsstatus good">🎉 সব অধ্যায় শেষ! এখন শুধু রিভিশন আর মডেল টেস্ট দাও। পরীক্ষা বাকি '+bn(daysLeft)+' দিন।</div>';
+    else if(perDay<=1)
+     statusHtml='<div class="nsstatus good">✅ তুমি ঠিক পথে আছো। পরীক্ষা বাকি '+bn(daysLeft)+
+      ' দিন, বাকি অধ্যায় '+bn(remain)+'টা — প্রতিদিন ১টা করে শেষ করলেই পরীক্ষার আগের সপ্তাহ রিভিশনের জন্য ফাঁকা থাকবে।</div>';
+    else if(perDay===2)
+     statusHtml='<div class="nsstatus warn">⚡ একটু চাপ আছে, কিন্তু সম্ভব। পরীক্ষা বাকি '+bn(daysLeft)+
+      ' দিন, বাকি অধ্যায় '+bn(remain)+'টা — প্রতিদিন ২টা অধ্যায় ধরো, গুরুত্বপূর্ণগুলো আগে। নিচের “ধরিয়ে দাও” প্ল্যানটা মানো।</div>';
+    else
+     statusHtml='<div class="nsstatus warn">🚀 পিছিয়ে আছো, কিন্তু হাল ছেড়ো না। পরীক্ষা বাকি '+bn(daysLeft)+
+      ' দিন, বাকি অধ্যায় '+bn(remain)+'টা। সব শেষ করার চেয়ে গুরুত্বপূর্ণ অধ্যায় আগে শেষ করো — নিচে সাজিয়ে দিয়েছি। প্রতিদিন বাড়তি ৩০ মিনিট দিলেই ধীরে ধীরে ধরে ফেলবে।</div>';
+   }
+  }else{
+   statusHtml='<div class="nsstatus">📅 উপরে পরীক্ষার তারিখ বসাও — তাহলে প্রতিদিন কয়টা অধ্যায় শেষ করতে হবে, হিসাব করে প্ল্যান বদলে দেব। এখন বাকি অধ্যায় <b>'+
+    bn(remain)+'টা</b>। প্রতিদিন ১টা করে করলে প্রায় '+bn(Math.ceil(remain/7))+' সপ্তাহে শেষ।</div>';
+  }
+  var motivations=[
+   "একদিন মিস মানেই শেষ না — আজ থেকে আবার শুরু করলেই হলো। 🌱",
+   "অল্প অল্প করে প্রতিদিন পড়লেই বড় পাহাড়ও শেষ হয়। 💪",
+   "গ্রামে থাকা তোমার দুর্বলতা না — নিয়মিত পড়াই তোমার শক্তি। 🏡",
+   "আজকের ৩০ মিনিটই কালকের ভালো ফল। ⏱️"];
+  var mot=motivations[Math.floor(Date.now()/86400000)%motivations.length];
+  out.innerHTML='<p class="prepnote">সব অধ্যায়ের অগ্রগতি: <b>'+bn(done)+'/'+bn(all.length)+
+   '</b> ('+bn(pct)+'%)'+(backlog.length?' · মিসের তালিকায় <b>'+bn(backlog.length)+'</b>টা পড়া জমেছে':'')+'</p>'+
+   '<div class="prepbar"><span style="width:'+pct+'%"></span></div>'+statusHtml+
+   '<p class="prepnote">'+mot+'</p>';
+  renderBacklog();
+ }
+ function renderBacklog(){
+  var out=$(level+"NsBacklogOut");if(!out)return;
+  var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+  if(!backlog.length){
+   out.innerHTML='<p class="prepnote">✅ মিসের তালিকা খালি — কোনো পড়া জমে নেই।</p>';return;
+  }
+  out.innerHTML='<h4 style="margin:14px 0 6px">📌 মিস হওয়া পড়া (নিজে নিজে এখানে এসেছে)</h4>'+
+   backlog.map(function(b,i){
+    return '<div class="nsbacklog"><span>'+esc(b.title)+
+     (b.date?' <small>('+esc(b.date)+' মিস)</small>':"")+'</span>'+
+     '<button type="button" class="prepbtn" data-ns-backlog-done="'+i+'">✅ শেষ করেছি</button></div>';
+   }).join("");
+  out.querySelectorAll("[data-ns-backlog-done]").forEach(function(btn){
+   btn.addEventListener("click",function(){
+    var list=nsStore("admission-"+level+"-backlog-v1",[]);
+    list.splice(+btn.getAttribute("data-ns-backlog-done"),1);
+    nsSave("admission-"+level+"-backlog-v1",list);
+    renderCatch();
+   });
+  });
+ }
+ function renderCatchPlan(){
+  var out=$(level+"NsCatchPlanOut");
+  var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+  var priority=priorityRemaining();
+  var dateStr=examDateVal();
+  var daysLeft=dateStr?Math.max(1,Math.ceil((new Date(dateStr+"T09:00:00")-new Date())/86400000)):7;
+  var planDays=Math.min(7,Math.max(3,daysLeft));
+  var weak=weakSet();
+  var items=[];
+  backlog.forEach(function(b){items.push({title:b.title,kind:"মিস হওয়া পড়া"});});
+  priority.forEach(function(x){
+   items.push({title:x.subj+" — "+x.chapter,
+    kind:weak[x.subj+"|"+x.chapter]?"দুর্বল অধ্যায় — আগে ধরো":"গুরুত্বপূর্ণ অধ্যায়"});
+  });
+  if(!items.length){
+   out.innerHTML='<div class="nsstatus good">🎉 ধরার কিছু নেই — সব শেষ! এখন রিভিশন আর মডেল টেস্ট চালিয়ে যাও।</div>';
+   return;
+  }
+  var dayNames=["আজ","আগামীকাল","পরশু"];
+  var rows="";
+  for(var d=0;d<planDays;d++){
+   var item=items[d];
+   if(!item)break;
+   rows+='<div class="nstask"><div class="nt"><b>'+(dayNames[d]||bn(d+1)+" দিন পর")+
+    " · বাড়তি ৩০ মিনিট</b><span>"+esc(item.title)+" ("+esc(item.kind)+
+    ") — ২০ মিনিট ক্লাস/নোট + ১০ মিনিট MCQ</span></div></div>";
+  }
+  out.innerHTML='<h4 style="margin:14px 0 6px">🚀 সহজ ধরিয়ে-দেওয়ার প্ল্যান</h4>'+
+   '<p class="prepnote">প্রতিদিনের সাধারণ প্ল্যানের সঙ্গে শুধু <b>বাড়তি ৩০ মিনিট</b> যোগ করো। দুর্বল আর গুরুত্বপূর্ণ অধ্যায় আগে সাজানো হয়েছে। একদিন মিস হলে পরের দিন থেকে আবার শুরু — নিজেকে বকা নয়।</p>'+rows+
+   (items.length>planDays?'<p class="prepnote">এরপর আরও '+bn(items.length-planDays)+
+    'টা অধ্যায় বাকি থাকবে — এই '+bn(planDays)+' দিন শেষ হলে আবার “ধরিয়ে দাও” চাপ দাও, নতুন প্ল্যান বানিয়ে দেব।</p>':"");
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ var examInp=$(level+"NsExamDate");
+ if(examInp){
+  examInp.value=examDateVal();
+  examInp.addEventListener("change",function(){
+   try{localStorage.setItem("admission-"+level+"-exam-date",examInp.value);}catch(e){}
+   var other=$(level+"ExamDate");
+   if(other){other.value=examInp.value;other.dispatchEvent(new Event("change",{bubbles:true}));}
+   renderCatch();
+  });
+ }
+ if($(level+"NsMissAdd"))$(level+"NsMissAdd").addEventListener("click",function(){
+  var inp=$(level+"NsMissInput"),v=inp.value.trim();if(!v)return;
+  var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+  backlog.push({title:v,date:dateKey()});
+  nsSave("admission-"+level+"-backlog-v1",backlog.slice(-20));
+  inp.value="";renderCatch();
+ });
+ if($(level+"NsCatchBtn"))$(level+"NsCatchBtn").addEventListener("click",renderCatchPlan);
+
+ /* restart without guilt + 15-minute tiny target */
+ if($(level+"NsRestart"))$(level+"NsRestart").addEventListener("click",function(){
+  nsSave("admission-"+level+"-backlog-v1",[]);
+  nsSave("admission-"+level+"-today-v1",{date:dateKey(),done:[],tasks:[]});
+  $(level+"NsCatchPlanOut").innerHTML=
+   '<div class="nsstatus good">🌱 নতুন করে শুরু হলো। পুরনো মিসের হিসাব মুছে দিয়েছি — আজ থেকে শুধু আজকের প্ল্যানটাই তোমার কাজ। একটা একটা করে শেষ করো।</div>';
+  renderToday();renderCatch();
+ });
+ var tinyTimer=null;
+ if($(level+"NsTiny"))$(level+"NsTiny").addEventListener("click",function(){
+  var out=$(level+"NsTinyOut");
+  var next=priorityRemaining()[0];
+  var title=next?next.subj+" — "+next.chapter:"আজকের নোট";
+  var left=15*60;
+  function draw(){
+   var m=Math.floor(left/60),s=left%60;
+   out.innerHTML='<div class="nsstatus"><b>⏱️ শুধু ১৫ মিনিট:</b> '+esc(title)+
+    ' — ক্লাসের প্রথম অংশ বা নোটটা পড়ো।<div class="nsweekclock'+(left<=60?" urgent":"")+'">'+
+    bn((m<10?"0":"")+m+":"+(s<10?"0":"")+s)+'</div>'+
+    '<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+
+    'NsTinyDone">✅ ১৫ মিনিট হয়ে গেছে</button></div></div>';
+   var b=$(level+"NsTinyDone");
+   if(b)b.addEventListener("click",function(){
+    if(tinyTimer)clearInterval(tinyTimer);tinyTimer=null;
+    out.innerHTML='<div class="nsstatus good">🎉 ১৫ মিনিট শেষ! দেখলে তো, শুরু করলেই হয়। ইচ্ছে হলে আরও ১৫ মিনিট, না হলে আজ এটুকুই যথেষ্ট।</div>';
+   });
+  }
+  if(tinyTimer)clearInterval(tinyTimer);
+  draw();
+  tinyTimer=setInterval(function(){
+   left--;if(left<=0){clearInterval(tinyTimer);tinyTimer=null;left=0;}
+   draw();
+   if(left===0)out.innerHTML='<div class="nsstatus good">🎉 ১৫ মিনিট শেষ! ছোট লক্ষ্য পূরণ — এভাবেই বড় লক্ষ্য হয়।</div>';
+  },1000);
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+
+ /* friend streak reminder + parent report (share text only) */
+ function shareBox(text){
+  var out=$(level+"NsShareOut");
+  out.innerHTML='<div class="prepout"><pre style="white-space:pre-wrap;margin:0;font:inherit">'+
+   esc(text)+'</pre><div class="prepbtns">'+
+   '<a class="prepbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+
+   encodeURIComponent(text)+'">💬 WhatsApp-এ পাঠাও</a>'+
+   '<button type="button" class="prepbtn ghost" id="'+level+'NsShareCopy">📋 লেখা কপি করো</button></div></div>';
+  var b=$(level+"NsShareCopy");
+  if(b)b.addEventListener("click",function(){
+   if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){b.textContent="✅ কপি হয়েছে";},
+     function(){b.textContent="কপি হয়নি — লেখাটা ধরে কপি করো";});
+  });
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ if($(level+"NsFriend"))$(level+"NsFriend").addEventListener("click",function(){
+  var streak=nsStore("admission-"+level+"-streak",{});
+  var todayState=nsStore("admission-"+level+"-today-v1",{});
+  var doneToday=todayState.date===dateKey()?(todayState.done||[]).length:0;
+  shareBox("🔥 বন্ধু, আমি আজ "+L+" পড়া শুরু করেছি"+
+   (doneToday?" — আজকের প্ল্যানের "+doneToday+"টা কাজ শেষ":"")+
+   (streak.count?"। আমার রিভিশন streak "+streak.count+" দিন":"")+
+   "!\nতুইও আজ অন্তত ১৫ মিনিট পড়ে ফেল। কাল আবার দুজনে মিলিয়ে দেখব কে এগিয়ে। 💪\n"+
+   "পড়ার প্ল্যান এখানে: https://admission-info-bd.netlify.app/");
+ });
+ if($(level+"NsParent"))$(level+"NsParent").addEventListener("click",function(){
+  var all=allChapters(),done=all.filter(function(x){return x.done;}).length;
+  var streak=nsStore("admission-"+level+"-streak",{});
+  var backlog=nsStore("admission-"+level+"-backlog-v1",[]);
+  var weekly=nsStore("admission-"+level+"-weekly-v1",null);
+  var todayState=nsStore("admission-"+level+"-today-v1",{});
+  var doneToday=todayState.date===dateKey()?(todayState.done||[]).length:0;
+  var dateStr=examDateVal();
+  var daysLeft=dateStr?Math.ceil((new Date(dateStr+"T09:00:00")-new Date())/86400000):null;
+  shareBox("📋 "+L+" পড়ার অগ্রগতি রিপোর্ট ("+dateKey()+")\n"+
+   "📚 অধ্যায় শেষ: "+done+"/"+all.length+" ("+(all.length?Math.round(done*100/all.length):0)+"%)\n"+
+   "🗓️ আজকের প্ল্যানের কাজ শেষ: "+doneToday+"টা\n"+
+   "🔥 রিভিশন streak: "+(streak.count||0)+" দিন\n"+
+   "📌 মিসের তালিকায় বাকি: "+backlog.length+"টা পড়া\n"+
+   (weekly?"📝 সর্বশেষ সাপ্তাহিক মডেল টেস্ট: "+weekly.score+"/"+weekly.total+"\n":"")+
+   (daysLeft!=null&&daysLeft>=0?"⏳ পরীক্ষা বাকি: "+daysLeft+" দিন\n":"")+
+   "— ভর্তি তথ্য ২০২৬–২৭ থেকে পাঠানো");
+ });
+
+ /* ---- doubt ---- */
+ var doubtInp=$(level+"NsDoubtInput");
+ document.querySelectorAll("#"+level+"NsDoubtChips [data-doubt-example]").forEach(function(b){
+  b.addEventListener("click",function(){
+   if(doubtInp){doubtInp.value=b.getAttribute("data-doubt-example");doubtInp.focus();}
+  });
+ });
+ function doubtText(){
+  var v=doubtInp?doubtInp.value.trim():"";
+  return v?("Rei, আমার "+L+" doubt: "+v):"";
+ }
+ if($(level+"NsDoubtSend"))$(level+"NsDoubtSend").addEventListener("click",function(){
+  var text=doubtText(),msg=$(level+"NsDoubtMsg");
+  if(!text){if(msg)msg.textContent="আগে উপরের ঘরে তোমার প্রশ্নটা লেখো।";if(doubtInp)doubtInp.focus();return;}
+  var fab=$("chatFab");if(fab)fab.click();
+  setTimeout(function(){
+   var inp=$("chatInput");
+   if(inp){inp.value=text.slice(0,500);inp.focus();
+    inp.dispatchEvent(new Event("input",{bubbles:true}));}
+  },400);
+ });
+ if($(level+"NsDoubtCopy"))$(level+"NsDoubtCopy").addEventListener("click",function(){
+  var text=doubtText(),msg=$(level+"NsDoubtMsg");
+  if(!text){if(msg)msg.textContent="আগে উপরের ঘরে তোমার প্রশ্নটা লেখো।";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){
+    if(msg)msg.textContent="✅ প্রশ্ন কপি হয়েছে — চ্যাটে পেস্ট করে পাঠাও।";},
+    function(){if(msg)msg.textContent=text;});
+  }else if(msg)msg.textContent=text;
+ });
+
+
+ /* doubt: photo of math + voice question */
+ (function(){
+  var photoInp=$(level+"NsDoubtPhoto"),photoBox=$(level+"NsDoubtPhotoBox");
+  var msg=$(level+"NsDoubtMsg");
+  if(photoInp)photoInp.addEventListener("change",function(){
+   var f=this.files&&this.files[0];
+   if(!f||!/^image\//.test(f.type))return;
+   var url=URL.createObjectURL(f);
+   photoBox.innerHTML='<div class="nsstep"><h5>📷 তোমার অঙ্কের ছবি</h5>'+
+    '<img src="'+url+'" alt="খাতার অঙ্কের ছবি" style="max-width:100%;border-radius:12px">'+
+    '<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+
+    'NsPhotoSend">💬 ছবিসহ Rei-কে পাঠাও</button></div>'+
+    '<p class="prepnote">চ্যাট খুললে ছবিটা তৈরি থাকবে — সঙ্গে প্রশ্ন লিখে পাঠিয়ে দিলেই Rei ধাপে ধাপে সমাধান করে দেবে।</p></div>';
+   var send=$(level+"NsPhotoSend");
+   if(send)send.addEventListener("click",function(){
+    var fab=$("chatFab");if(fab)fab.click();
+    setTimeout(function(){
+     var inp=$("chatInput");
+     var text=doubtText()||("Rei, ছবির এই "+L+" অঙ্কটা ধাপে ধাপে সমাধান করে দাও।");
+     if(inp){inp.value=text.slice(0,500);inp.dispatchEvent(new Event("input",{bubbles:true}));}
+     var chatFile=$("chatFileInput"),ok=false;
+     try{
+      var dt=new DataTransfer();dt.items.add(f);
+      chatFile.files=dt.files;
+      chatFile.dispatchEvent(new Event("change",{bubbles:true}));
+      ok=chatFile.files.length>0;
+     }catch(e){ok=false;}
+     if(!ok&&msg)msg.textContent="ছবিটা নিজে থেকে চ্যাটে যায়নি — চ্যাটের 📎 বাটনে চাপ দিয়ে ছবিটা বেছে পাঠাও।";
+     if(inp)inp.focus();
+    },450);
+   });
+   photoBox.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  var voiceBtn=$(level+"NsDoubtVoice");
+  if(voiceBtn)voiceBtn.addEventListener("click",function(){
+   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){
+    if(msg)msg.textContent="🎤 এই ফোনের ব্রাউজারে মুখে বলা যাচ্ছে না — প্রশ্নটা লিখে দাও, অথবা ছবি তুলে পাঠাও।";
+    return;
+   }
+   try{
+    var rec=new SR();
+    rec.lang="bn-BD";rec.interimResults=false;rec.maxAlternatives=1;
+    voiceBtn.textContent="🔴 শুনছি… এখন বলো";
+    rec.onresult=function(ev){
+     var text=ev.results[0][0].transcript||"";
+     if(doubtInp){doubtInp.value=(doubtInp.value?doubtInp.value+" ":"")+text;doubtInp.focus();}
+     if(msg)msg.textContent="✅ তোমার কথা লেখা হয়েছে — ঠিক আছে কি না দেখে Rei-কে পাঠাও।";
+    };
+    rec.onerror=function(){
+     if(msg)msg.textContent="🎤 শোনা যায়নি — আবার চেষ্টা করো, অথবা লিখে দাও।";
+    };
+    rec.onend=function(){voiceBtn.textContent="🎤 মুখে বলে প্রশ্ন করো";};
+    rec.start();
+   }catch(e){
+    voiceBtn.textContent="🎤 মুখে বলে প্রশ্ন করো";
+    if(msg)msg.textContent="🎤 মুখে বলা চালু হয়নি — প্রশ্নটা লিখে দাও।";
+   }
+  });
+ })();
+
+
+ /* khata check via photo */
+ (function(){
+  var inp=$(level+"NsKhataPhoto"),box=$(level+"NsKhataBox"),msg=$(level+"NsDoubtMsg");
+  if(!inp||!box)return;
+  inp.addEventListener("change",function(){
+   var f=this.files&&this.files[0];
+   if(!f||!/^image\//.test(f.type))return;
+   var url=URL.createObjectURL(f);
+   box.innerHTML='<img src="'+url+'" alt="লেখা খাতার ছবি" style="max-width:100%;border-radius:12px;margin-top:10px">'+
+    '<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+
+    'NsKhataSend">💬 খাতা চেক করতে Rei-কে পাঠাও</button></div>';
+   var send=$(level+"NsKhataSend");
+   if(send)send.addEventListener("click",function(){
+    var fab=$("chatFab");if(fab)fab.click();
+    setTimeout(function(){
+     var chatInp=$("chatInput");
+     var text="Rei, আমার "+L+" খাতাটা চেক করে দাও: ভুলগুলো ধরিয়ে দাও, কত নম্বর পেতে পারি বলো, আর কী ঠিক করলে নম্বর বাড়বে বুঝিয়ে দাও।";
+     if(chatInp){chatInp.value=text;chatInp.dispatchEvent(new Event("input",{bubbles:true}));}
+     var chatFile=$("chatFileInput"),ok=false;
+     try{
+      var dt=new DataTransfer();dt.items.add(f);
+      chatFile.files=dt.files;
+      chatFile.dispatchEvent(new Event("change",{bubbles:true}));
+      ok=chatFile.files.length>0;
+     }catch(e){ok=false;}
+     if(!ok&&msg)msg.textContent="খাতার ছবিটা নিজে থেকে চ্যাটে যায়নি — চ্যাটের 📎 বাটনে চাপ দিয়ে ছবিটা বেছে পাঠাও।";
+     if(chatInp)chatInp.focus();
+    },450);
+   });
+   box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+ })();
+
+ /* study buddy match post */
+ (function(){
+  var sel=$(level+"NsBuddySubj"),timeSel=$(level+"NsBuddyTime"),btn=$(level+"NsBuddyBtn");
+  if(!sel||!btn)return;
+  fillSel(sel,planSubjects);
+  var saved=nsStore("admission-"+level+"-buddy",null);
+  if(saved){if(saved.subj)sel.value=saved.subj;if(saved.time&&timeSel)timeSel.value=saved.time;}
+  btn.addEventListener("click",function(){
+   nsSave("admission-"+level+"-buddy",{subj:sel.value,time:timeSel?timeSel.value:"সন্ধ্যায়"});
+   var weak=Object.keys(weakSet()).length;
+   var text="🤝 পড়ার বন্ধু খুঁজছি! আমি "+L+" শিক্ষার্থী। "+sel.value+
+    " বিষয়ে একসঙ্গে পড়তে চাই, সময়: "+(timeSel?timeSel.value:"সন্ধ্যায়")+
+    "। প্রতিদিন একসঙ্গে প্ল্যান মিলিয়ে পড়ব, সপ্তাহে একটা মডেল টেস্ট দেব"+
+    (weak?"। আমার "+weak+"টা অধ্যায়ে দুর্বলতা আছে, সেগুলো ধরতে সাহায্য লাগবে":"")+
+    "। কেউ রাজি থাকলে উত্তর দাও!";
+   shareBox(text);
+   var out=$(level+"NsShareOut");
+   if(out){
+    var row=document.createElement("div");row.className="prepbtns";
+    row.innerHTML='<button type="button" class="prepbtn" id="'+level+'NsBuddyChat">💬 আড্ডা চ্যাটে পোস্ট করো</button>';
+    out.appendChild(row);
+    row.querySelector("button").addEventListener("click",function(){
+     var fab=$("chatFab");if(fab)fab.click();
+     setTimeout(function(){
+      var inp=$("chatInput");
+      if(inp){inp.value=text.slice(0,500);inp.focus();
+       inp.dispatchEvent(new Event("input",{bubbles:true}));}
+     },400);
+    });
+   }
+  });
+ })();
+
+ /* scholarship reminder */
+ (function(){
+  var dateInp=$(level+"NsScholarDate"),msg=$(level+"NsScholarMsg");
+  var key="admission-"+level+"-scholar-reminder";
+  function showStatus(){
+   if(!msg)return;
+   var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+   if(!saved){msg.textContent="";return;}
+   if(saved<=dateKey())
+    msg.textContent="🔔 বৃত্তির খোঁজ নেওয়ার সময় হয়েছে! স্কুল/কলেজ অফিস আর বোর্ডের ওয়েবসাইটে বিজ্ঞপ্তি এসেছে কি না দেখো।";
+   else
+    msg.textContent="✅ মনে করানোর তারিখ সেভ আছে: "+saved+"। ওই দিন এই পেজ খুললেই এখানে মনে করিয়ে দেব।";
+  }
+  if(dateInp){
+   var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+   if(saved)dateInp.value=saved;
+   else{
+    var d=new Date();d.setDate(d.getDate()+7);
+    dateInp.value=dateKey(d);
+   }
+  }
+  if($(level+"NsScholarRemind"))$(level+"NsScholarRemind").addEventListener("click",function(){
+   var v=dateInp?dateInp.value:"";
+   if(!v){if(msg)msg.textContent="আগে তারিখ বসাও।";return;}
+   try{localStorage.setItem(key,v);}catch(e){}
+   if("Notification" in window&&Notification.permission==="default"){
+    Notification.requestPermission().catch(function(){});
+   }
+   showStatus();
+   if(msg)msg.textContent+=" ফল বের হলে Rei-কেও আড্ডা চ্যাটে জিজ্ঞেস করতে পারো।";
+  });
+  if($(level+"NsScholarAsk"))$(level+"NsScholarAsk").addEventListener("click",function(){
+   var fab=$("chatFab");if(fab)fab.click();
+   setTimeout(function(){
+    var inp=$("chatInput");
+    if(inp){inp.value="Rei, "+L+" বৃত্তির কোনো নতুন বিজ্ঞপ্তি এসেছে কি? আবেদন করতে কী কী লাগবে?";
+     inp.focus();inp.dispatchEvent(new Event("input",{bubbles:true}));}
+   },400);
+  });
+  showStatus();
+ })();
+
+ /* ---- board step-by-step ---- */
+ var boardSel=$(level+"NsBoardSel"),boardItems=NS_BOARD[level]||[];
+ if(boardSel){
+  boardSel.innerHTML=boardItems.map(function(b,i){
+   return '<option value="'+i+'">'+esc(b[0])+'</option>';}).join("");
+  function renderBoard(){
+   var b=boardItems[+boardSel.value||0],shown=0;
+   var out=$(level+"NsBoardOut");
+   function draw(){
+    out.innerHTML='<div class="prepout"><b>'+esc(b[0])+'</b><p>'+esc(b[1])+'</p></div>'+
+     b[2].slice(0,shown).map(function(step,i){
+      return '<div class="nsstep"><h5>ধাপ '+bn(i+1)+'</h5><p style="margin:0">'+esc(step)+'</p></div>';
+     }).join("")+
+     (shown<b[2].length
+      ?'<div class="prepbtns"><button type="button" class="prepbtn" id="'+level+'NsBoardNext">'+
+       (shown===0?"👀 প্রথম ধাপ দেখাও":"➡️ পরের ধাপ দেখাও")+'</button></div>'
+      :'<div class="nsstatus good">✅ '+esc(b[3])+'</div>'+
+       '<div class="nsstatus warn">⚠️ '+esc(b[4])+'</div>'+
+       '<div class="vidrow"><span class="vch">🎬 এই বিষয়ের বোর্ড সলভ ক্লাস</span>'+
+       VIDEO_CHANNELS.map(function(c){
+        return '<a href="'+ytSearch(L+" "+b[0].split(" —")[0]+" board question solve "+c[1])+
+         '" target="_blank" rel="noopener">▶️ '+esc(c[0])+'</a>';}).join("")+'</div>'+
+       '<div class="prepbtns"><button type="button" class="prepbtn ghost" id="'+level+
+       'NsBoardAgain">↺ আবার প্রথম থেকে</button></div>');
+    var next=$(level+"NsBoardNext");
+    if(next)next.addEventListener("click",function(){shown++;draw();});
+    var again=$(level+"NsBoardAgain");
+    if(again)again.addEventListener("click",function(){shown=0;draw();});
+   }
+   draw();
+  }
+  boardSel.addEventListener("change",renderBoard);
+  renderBoard();
+ }
+
+ /* ---- weekly model test ---- */
+ function renderPrediction(){
+  var box=$(level+"NsPredict");if(!box)return;
+  var hist=nsStore("admission-"+level+"-weekly-history-v1",[]);
+  var last=nsStore("admission-"+level+"-weekly-v1",null);
+  if(!hist.length&&last)hist=[last];
+  if(!hist.length){
+   box.innerHTML='<div class="nsstatus">🔮 <b>ফল/GPA অনুমান:</b> একটা মডেল টেস্ট দিলেই তোমার স্কোর থেকে সম্ভাব্য ফলের অনুমান দেখাব।</div>';
+   return;
+  }
+  var pcts=hist.map(function(h){return h.total?h.score*100/h.total:0;});
+  var avg=pcts.reduce(function(a,b){return a+b;},0)/pcts.length;
+  var recent=pcts[pcts.length-1];
+  var blended=Math.round(avg*0.6+recent*0.4);
+  var gp=blended>=80?5:blended>=70?4:blended>=60?3.5:blended>=50?3:blended>=40?2:blended>=33?1:0;
+  var grade=blended>=80?"A+":blended>=70?"A":blended>=60?"A−":blended>=50?"B":blended>=40?"C":blended>=33?"D":"F";
+  var trend=pcts.length<2?"আরও টেস্ট দিলে অনুমান ঠিক হবে"
+   :(recent>pcts[0]+5?"📈 উন্নতি হচ্ছে — এভাবেই চালিয়ে যাও!"
+    :recent<pcts[0]-5?"📉 স্কোর কমেছে — ভুলের তালিকা ধরে আবার পড়ো, ধরিয়ে দেওয়ার প্ল্যানটা মানো।"
+    :"➡️ স্কোর স্থির আছে — দুর্বল অধ্যায় ধরলে বাড়বে।");
+  var nextTarget=blended>=80?null:(blended>=70?80:blended>=60?70:blended>=50?60:blended>=40?50:40);
+  box.innerHTML='<div class="nsstatus '+(blended>=60?"good":"warn")+'">🔮 <b>ফল/GPA অনুমান</b> ('+
+   bn(hist.length)+'টা মডেল টেস্টের ভিত্তিতে): গড় স্কোর <b>'+bn(Math.round(avg))+
+   '%</b> · এই ধারা থাকলে সম্ভাব্য গ্রেড <b>'+grade+'</b> (গ্রেড পয়েন্ট প্রায় <b>'+bn(gp.toFixed(1))+
+   '</b>)।<br>'+trend+
+   (nextTarget?'<br>পরের ধাপ: স্কোর <b>'+bn(nextTarget)+'%</b> তুললেই গ্রেড বাড়বে — সপ্তাহে অন্তত একটা টেস্ট দাও।'
+              :'<br>🎉 A+ ধারায় আছো — রিভিশন ধরে রাখলেই হবে।')+
+   '<br><small>এটা শুধু অনুমান, গ্যারান্টি নয় — আসল ফল নির্ভর করে সব বিষয়ের প্রস্তুতির ওপর।</small></div>';
+ }
+ function renderWeeklyLast(){
+  renderPrediction();
+  var box=$(level+"NsWeeklyLast");if(!box)return;
+  var last=nsStore("admission-"+level+"-weekly-v1",null);
+  box.innerHTML=last
+   ?'<p class="prepnote">গতবারের ফল: <b>'+bn(last.score)+'/'+bn(last.total)+'</b> ('+
+    esc(last.week)+')'+(last.week===nsWeekKey()?" — এই সপ্তাহের টেস্ট দেওয়া হয়ে গেছে, আবার দিলে নতুন করে অনুশীলন হবে।":"")+'</p>'
+   :'<p class="prepnote">এখনো মডেল টেস্ট দাওনি — আজই প্রথমটা দাও!</p>';
+ }
+ var weeklyTimer=null;
+ if($(level+"NsWeeklyStart"))$(level+"NsWeeklyStart").addEventListener("click",function(){
+  var box=$(level+"NsWeeklyBox");
+  var qs=shuffled(bank,hashStr(level+"weekly|"+nsWeekKey())).slice(0,25);
+  var i=0,score=0,mistakes=[],left=25*60,finished=false,answered=0;
+  if(weeklyTimer)clearInterval(weeklyTimer);
+  function finish(){
+   if(finished)return;finished=true;
+   if(weeklyTimer)clearInterval(weeklyTimer);weeklyTimer=null;
+   nsSave("admission-"+level+"-weekly-v1",
+    {week:nsWeekKey(),score:score,total:qs.length,date:dateKey()});
+   var hist=nsStore("admission-"+level+"-weekly-history-v1",[]);
+   hist.push({week:nsWeekKey(),score:score,total:qs.length,date:dateKey()});
+   nsSave("admission-"+level+"-weekly-history-v1",hist.slice(-8));
+   renderWeeklyLast();
+   var bySubj={};
+   mistakes.forEach(function(q){bySubj[q[0]]=(bySubj[q[0]]||0)+1;});
+   var weakList=Object.keys(bySubj).sort(function(a,b){return bySubj[b]-bySubj[a];});
+   box.innerHTML='<div class="prepout"><b>🏆 সাপ্তাহিক মডেল টেস্ট শেষ!</b>'+
+    '<p>স্কোর: <b>'+bn(score)+'/'+bn(qs.length)+'</b> · উত্তর দিয়েছ '+bn(answered)+'টা প্রশ্নের</p>'+
+    (mistakes.length
+     ?'<p>ভুল হয়েছে <b>'+bn(mistakes.length)+'</b>টা — বেশি ভুল: <b>'+weakList.map(esc).join(", ")+
+      '</b>। নিচের ভুলগুলো পড়ে খাতায় লিখে রাখো, আগামী সপ্তাহে নম্বর বাড়বেই।</p>'
+     :'<p>🎉 একটাও ভুল নেই — অসাধারণ!</p>')+'</div>'+
+    mistakes.map(function(q){
+     return '<div class="nsstep"><h5>❌ '+esc(q[0])+'</h5><p style="margin:0 0 6px"><b>'+esc(q[1])+
+      '</b></p><p style="margin:0">সঠিক উত্তর: <b>'+esc(q[2][q[3]])+'</b> — '+esc(q[4]||"")+'</p></div>';
+    }).join("")+
+    '<div class="prepbtns">'+
+    (weakList.length?'<button type="button" class="prepbtn" id="'+level+
+     'NsWeeklyFix">📚 ভুল বিষয়টা এখনই পড়ি ('+esc(weakList[0])+')</button>':"")+
+    '<button type="button" class="prepbtn ghost" id="'+level+'NsWeeklyAgain">↺ আবার টেস্ট দাও</button></div>';
+   var fix=$(level+"NsWeeklyFix");
+   if(fix)fix.addEventListener("click",function(){presetChapter(weakList[0]);});
+   var again=$(level+"NsWeeklyAgain");
+   if(again)again.addEventListener("click",function(){$(level+"NsWeeklyStart").click();});
+   box.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function show(){
+   if(i>=qs.length){finish();return;}
+   var q=qs[i],m=Math.floor(left/60),s=left%60;
+   box.innerHTML='<div class="nsweekclock'+(left<=120?" urgent":"")+'">⏱️ '+
+    bn((m<10?"0":"")+m+":"+(s<10?"0":"")+s)+'</div>'+
+    '<p class="prepnote">প্রশ্ন '+bn(i+1)+'/'+bn(qs.length)+' · '+esc(q[0])+' · স্কোর '+bn(score)+'</p>'+
+    '<p class="quizq">'+esc(q[1])+'</p><div class="quizopts">'+
+    q[2].map(function(o,j){
+     return '<button type="button" class="quizopt" data-j="'+j+'">'+esc(o)+'</button>';}).join("")+
+    '</div><div class="quizfb" hidden></div>';
+   box.querySelectorAll(".quizopt").forEach(function(b){
+    b.addEventListener("click",function(){
+     var j=+b.getAttribute("data-j"),ok=j===q[3];answered++;
+     if(ok)score++;else mistakes.push(q);
+     box.querySelectorAll(".quizopt").forEach(function(x,k){
+      x.disabled=true;
+      if(k===q[3])x.classList.add("right");else if(k===j)x.classList.add("wrong");
+     });
+     var fb=box.querySelector(".quizfb");fb.hidden=false;
+     fb.innerHTML=(ok?"✅ সঠিক! ":"❌ ভুল। সঠিক উত্তর: <b>"+esc(q[2][q[3]])+"</b> ")+
+      esc(q[4]||"")+' <button type="button" class="prepbtn" id="'+level+'NsWeeklyNext">'+
+      (i+1<qs.length?"পরের প্রশ্ন →":"ফল দেখো")+'</button>';
+     fb.querySelector("#"+level+"NsWeeklyNext").addEventListener("click",function(){i++;show();});
+    });
+   });
+  }
+  weeklyTimer=setInterval(function(){
+   left--;
+   var clock=box.querySelector(".nsweekclock");
+   if(clock){
+    var m=Math.floor(Math.max(0,left)/60),s=Math.max(0,left)%60;
+    clock.textContent="⏱️ "+bn((m<10?"0":"")+m+":"+(s<10?"0":"")+s);
+    clock.classList.toggle("urgent",left<=120);
+   }
+   if(left<=0)finish();
+  },1000);
+  show();
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ renderWeeklyLast();
+
+ /* ---- offline pack ---- */
+ function offlineHtml(){
+  var tasks=todayTasks();
+  var all=allChapters();
+  var parts=['<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">',
+   '<meta name="viewport" content="width=device-width,initial-scale=1">',
+   '<title>'+L+' অফলাইন প্যাক</title>',
+   '<style>body{font-family:sans-serif;line-height:1.7;margin:18px;color:#12241c}',
+   'h1{font-size:24px}h2{margin-top:28px;border-bottom:2px solid #046a38;padding-bottom:4px}',
+   'li{margin:6px 0}.done{text-decoration:line-through;color:#666}</style></head><body>',
+   '<h1>📴 '+L+' অফলাইন প্যাক</h1><p>তৈরি: '+dateKey()+' · নেট ছাড়াই এই ফাইল পড়া যাবে। ভিডিও ক্লাসের জন্য নেট লাগবে।</p>',
+   '<h2>🗓️ আজকের প্ল্যান</h2><ul>'];
+  tasks.forEach(function(t){
+   parts.push('<li><b>'+esc(t.icon+" "+t.title)+'</b> — '+esc(t.detail)+' ('+t.mins+' মিনিট)</li>');
+  });
+  parts.push('</ul><h2>📐 সব বিষয়ের সূত্র ও নোট</h2>');
+  Object.keys(formulas).forEach(function(s){
+   parts.push('<h3>'+esc(s)+'</h3><ul>');
+   formulas[s].forEach(function(f){
+    parts.push('<li><b>'+esc(f[0])+':</b> '+esc(f[1])+'</li>');
+   });
+   parts.push('</ul>');
+  });
+  parts.push('<h2>📚 অধ্যায়ের তালিকা</h2>');
+  subjects.forEach(function(s){
+   parts.push('<h3>'+esc(s)+'</h3><ul>');
+   chaptersOf(s).forEach(function(c){
+    parts.push('<li'+(isDone(s,c)?' class="done"':"")+'>'+(isDone(s,c)?"✅ ":"⬜ ")+esc(c)+'</li>');
+   });
+   parts.push('</ul>');
+  });
+  parts.push('<p>💬 Doubt হলে নেট পেলে সাইটের আড্ডা চ্যাটে Rei-কে জিজ্ঞেস করো: https://admission-info-bd.netlify.app/</p>');
+  parts.push('</body></html>');
+  return parts.join("\n");
+ }
+ if($(level+"NsOfflineFile"))$(level+"NsOfflineFile").addEventListener("click",function(){
+  var blob=new Blob([offlineHtml()],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=L.toLowerCase()+"-offline-pack.html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  var msg=$(level+"NsOfflineMsg");
+  if(msg)msg.textContent="✅ অফলাইন প্যাক ডাউনলোড হয়েছে। ফাইলটা ফোনে রেখে দাও — নেট ছাড়া খুললেই আজকের প্ল্যান, সব নোট আর অধ্যায়ের তালিকা পাবে।";
+ });
+ if($(level+"NsOfflinePrint"))$(level+"NsOfflinePrint").addEventListener("click",function(){
+  var html=Object.keys(formulas).map(function(s){
+   return '<div class="notesheet"><h4>📄 '+esc(L)+' '+esc(s)+' নোট শিট</h4><ul>'+
+    formulas[s].map(function(f){return '<li><b>'+esc(f[0])+':</b> '+esc(f[1])+'</li>';}).join("")+
+    '</ul></div>';}).join("");
+  printSheets(html);
+ });
+ if($(level+"NsOfflineSave"))$(level+"NsOfflineSave").addEventListener("click",function(){
+  var btn=$("offlineBtn");if(btn)btn.click();
+  var msg=$(level+"NsOfflineMsg");
+  if(msg)msg.textContent="✅ সাইট অফলাইনে সেভ করার চেষ্টা হয়েছে। হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করে রাখলে নেট ছাড়াও খুলতে সুবিধা হবে।";
+ });
+ if($(level+"NsLowData"))$(level+"NsLowData").addEventListener("click",function(){
+  var btn=$(level+"LowDataBtn");if(btn)btn.click();
+  var msg=$(level+"NsOfflineMsg");
+  if(msg)msg.textContent=document.body.classList.contains("lowdata")
+   ?"📶 কম ডেটা মোড চালু — ছবি বন্ধ, ডেটা বাঁচবে।"
+   :"📶 কম ডেটা মোড বন্ধ হলো।";
+ });
+
+ /* render today/catch when this mode becomes active */
+ var modeBtn=$(level==="hsc"?"modeHsc":"modeSsc");
+ if(modeBtn)modeBtn.addEventListener("click",function(){
+  if(!todayRendered){todayRendered=true;renderToday();renderCatch();}
+ });
+ if(document.body.getAttribute("data-mode")===level){
+  todayRendered=true;renderToday();renderCatch();
+ }
+}
+noschoolWire("hsc",HSC_Q,FORMULAS_H,Object.keys(HSC_SYLLABUS),
+ function(s){return HSC_SYLLABUS[s]||[];},
+ ["পদার্থবিজ্ঞান","উচ্চতর গণিত","রসায়ন","জীববিজ্ঞান","বাংলা","English","ICT"]);
+noschoolWire("ssc",SSC_Q,FORMULAS_S,SSC_SYLLABUS.map(function(s){return s[0];}),
+ function(s){var f=SSC_SYLLABUS.filter(function(x){return x[0]===s;})[0];return f?f[1]:[];},
+ ["গণিত","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান","বাংলা","English","ICT","বাংলাদেশ ও বিশ্বপরিচয়"]);
+
+
+
 
 
 /* সহজ ব্যবহার: voice guide, low data, big font, one-tap home */
@@ -9529,6 +10989,7 @@ wireLevel("ssc",SSC_Q,FORMULAS_S,SSC_SYLLABUS.map(function(s){return s[0];}),
   }catch(e){return false;}
  }
  var guide="আসসালামু আলাইকুম। এই পেজে তোমার পড়ার সবকিছু আছে। "+
+  "শিক্ষক ছাড়াই পড়া অংশে আজ কী পড়বে, অধ্যায়ের ক্লাস, নোট আর প্রশ্ন সব একসঙ্গে পাবে। "+
   "নিচের বড় কার্ডগুলোর যেকোনো একটায় চাপ দাও। "+
   "আজকের প্রশ্ন খেলা দিয়ে শুরু করো, প্রতিদিন মাত্র দশটা প্রশ্ন। "+
   "যে অধ্যায় বুঝতে পারছ না, বিনামূল্যে ভিডিও ক্লাস কার্ডে গিয়ে সেই অধ্যায়ের ক্লাস দেখো। "+
